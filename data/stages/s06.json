@@ -1,0 +1,199 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "S06",
+  "mode": "fast-track",
+  "title": "DOM Manipulation and Events",
+  "summary": "Connect your JavaScript state to live HTML safely, respond to user actions with event delegation, and avoid tangled DOM spaghetti.",
+  "prerequisites": { "required": ["S02", "S05"], "recommended": ["S03"] },
+  "estimatedScope": "3–4 focused sessions",
+  "learningObjectives": [
+    "Query elements safely and confirm references are not null before using them",
+    "Create and update DOM nodes dynamically using createElement and textContent (avoiding XSS)",
+    "Attach event listeners cleanly and use event delegation for dynamic lists",
+    "Follow the single-source-of-truth loop: update state → re-render UI"
+  ],
+  "essentialConcepts": [
+    "DOM tree as JS objects representing the live document",
+    "querySelector vs. querySelectorAll (NodeList)",
+    "createElement, append, classList, dataset, textContent vs. innerHTML risk",
+    "addEventListener, event.target, closest(), preventDefault()",
+    "State → render() separation and event delegation"
+  ],
+  "whatCanBePostponed": [
+    "Virtual DOM internals, Shadow DOM, and Web Components",
+    "MutationObserver and IntersectionObserver",
+    "Complex drag-and-drop pointer physics"
+  ],
+  "lessons": [
+    {
+      "id": "S06-L01",
+      "title": "Querying & Rendering DOM Nodes Safely",
+      "summary": "Turn JS arrays and objects into live HTML elements using textContent — never unsanitized innerHTML.",
+      "tags": ["javascript", "dom", "queryselector", "createelement", "textcontent", "xss", "render"],
+      "understand": {
+        "paragraphs": [
+          "When the browser parses index.html, it creates a live tree of objects called the DOM (Document Object Model). JavaScript can read, create, update, or remove any branch of that tree — and the screen updates instantly.",
+          "Two rules keep DOM code safe and sane from day one. First, load scripts with defer (or type=\"module\") so the HTML actually exists before querySelector runs. Second, insert dynamic text with textContent — NEVER innerHTML! If a learner types <img src=x onerror=alert(1)> into a note box, innerHTML executes it as HTML/JavaScript (an XSS vulnerability), while textContent renders harmless literal characters.",
+          "BuildLab's entire UI (js/utils/dom.js) follows this exact rule: construct real elements with document.createElement, set text with textContent, and append them cleanly."
+        ],
+        "visual": {
+          "type": "flow",
+          "nodes": ["JS State (array/object)", "render() builds nodes", "DOM updates on screen"],
+          "caption": "Never store truth inside scraped HTML text — keep data in JS and let render() reflect it."
+        },
+        "keyPoints": [
+          "querySelector returns the FIRST matching Element (or null); querySelectorAll returns a NodeList (use for...of or Array.from()).",
+          "Replace container contents safely with container.replaceChildren(...nodes) or a while (firstChild) loop.",
+          "Use classList.toggle('is-active', condition) instead of writing inline style strings everywhere."
+        ],
+        "postpone": [
+          "DocumentFragment micro-optimizations (modern browsers handle small lists effortlessly).",
+          "Frontend frameworks — understanding direct DOM rendering makes React (E06) click immediately later."
+        ]
+      },
+      "experiment": {
+        "intro": "Try rendering a safe list from a JS array, including a deliberate HTML-injection test string.",
+        "recommendedPlayground": "mdn-playground",
+        "examples": [
+          {
+            "title": "Safe DOM rendering vs. HTML injection payload",
+            "language": "javascript",
+            "code": "const notes = [\n  'Read S02 semantics first',\n  '<img src=x onerror=\"alert(1)\"> — treated as harmless text!',\n];\n\nfunction renderNotes(container, list) {\n  const items = list.map((noteText) => {\n    const li = document.createElement('li');\n    li.textContent = noteText; // SAFE: never parses HTML tags\n    return li;\n  });\n  container.replaceChildren(...items);\n}\n\nconst ul = document.querySelector('#notes-list');\nif (ul) renderNotes(ul, notes);",
+            "explanation": "Add <ul id=\"notes-list\"></ul> to the HTML pane in MDN Playground and run. Notice the second item displays the exact literal characters without executing anything."
+          }
+        ]
+      },
+      "build": {
+        "exercises": [
+          {
+            "title": "Dynamic Bookmark / Lesson List (BuildLab Tie-In: BTP-08)",
+            "prompt": "Render a list of 4 mock lessons from a JS array, each showing its ID badge, title, and a status pill driven by a done boolean.",
+            "steps": [
+              "Create a single renderLessons(container, items) function using createElement and textContent.",
+              "Add a filter toggle button ('Show incomplete only') that calls renderLessons with items.filter(...).",
+              "Test adding a title containing <b>bold?</b> and confirm the tags appear literally."
+            ],
+            "hints": [
+              "Add <script defer src=\"./app.js\"></script> inside <head> (or place type=\"module\").",
+              "Keep the original items array unchanged when filtering."
+            ]
+          }
+        ],
+        "odinProjects": [
+          {
+            "title": "Project: Etch-a-Sketch",
+            "url": "https://www.theodinproject.com/lessons/foundations-etch-a-sketch",
+            "extension": "Add keyboard arrow-key cursor drawing and an undo-last-stroke button."
+          }
+        ]
+      },
+      "verify": {
+        "criteria": [
+          "Zero innerHTML assignments appear anywhere in my JS file.",
+          "Script runs reliably without querySelector returning null on load.",
+          "Calling renderLessons multiple times replaces prior DOM nodes instead of duplicating them."
+        ],
+        "commonMistakes": [
+          "Calling .map() directly on querySelectorAll(...) (NodeList lacks .map — use for...of or Array.from()).",
+          "Forgetting to clear old children before re-rendering, causing lists to double on every click.",
+          "Using innerHTML to build HTML strings from user text."
+        ]
+      },
+      "reflect": {
+        "questions": [
+          "Why does textContent eliminate an entire class of security bugs compared to innerHTML?",
+          "Why is it cleaner to keep your items array in JS instead of reading <li> text back out of the DOM?"
+        ]
+      },
+      "externalResources": [
+        { "title": "DOM Manipulation and Events (The Odin Project)", "url": "https://www.theodinproject.com/lessons/foundations-dom-manipulation-and-events", "source": "The Odin Project (External)" },
+        { "title": "Revisiting Rock Paper Scissors (The Odin Project)", "url": "https://www.theodinproject.com/lessons/foundations-revisiting-rock-paper-scissors", "source": "The Odin Project (External)" }
+      ]
+    },
+    {
+      "id": "S06-L02",
+      "title": "Events, Bubbling & Event Delegation",
+      "summary": "Respond cleanly to clicks and keys — even on buttons created dynamically after page load.",
+      "tags": ["javascript", "events", "addeventlistener", "delegation", "closest", "state"],
+      "understand": {
+        "paragraphs": [
+          "Events let your page react to users: click, input, submit, change, keydown. When you click a <button> inside a <ul>, that click event starts at the button and 'bubbles' upward through every parent element up to document.",
+          "Event delegation uses bubbling to your advantage. Instead of attaching 50 separate click listeners to 50 dynamically re-rendered buttons, attach ONE listener to the stable parent container (<ul>). Inside the handler, inspect event.target.closest('button[data-id]') to find which item was clicked.",
+          "Because the parent stays alive across re-renders, dynamically added items automatically work with zero duplicate listeners or memory leaks."
+        ],
+        "visual": {
+          "type": "flow",
+          "nodes": ["User Action", "Update JS State", "Re-render DOM", "Parent Listener Ready"],
+          "caption": "Pass a function reference to addEventListener (handleClick), never a call result (handleClick())."
+        },
+        "keyPoints": [
+          "Use event.target.closest('button') so clicking an icon or <span> INSIDE a button still finds the button reliably.",
+          "Always attach actions to real <button> elements so keyboard Enter/Space fire click events automatically.",
+          "Store compact item identifiers in data-id attributes (read via btn.dataset.id)."
+        ],
+        "postpone": [
+          "Capture-phase event tricks and custom synthetic Event dispatch.",
+          "Global keyboard shortcut chord managers."
+        ]
+      },
+      "experiment": {
+        "intro": "Attach one listener to a parent list and toggle completion state on any item cleanly.",
+        "recommendedPlayground": "mdn-playground",
+        "examples": [
+          {
+            "title": "Delegated checklist toggle (state → render loop)",
+            "language": "javascript",
+            "code": "const items = [\n  { id: 't1', label: 'Practice querySelector', done: false },\n  { id: 't2', label: 'Use event delegation', done: false },\n];\n\nconst listEl = document.querySelector('#task-list');\n\nfunction render() {\n  const nodes = items.map((item) => {\n    const li = document.createElement('li');\n    const btn = document.createElement('button');\n    btn.type = 'button';\n    btn.dataset.id = item.id;\n    btn.setAttribute('aria-pressed', String(item.done));\n    btn.textContent = `${item.done ? '✓' : '○'} ${item.label}`;\n    li.appendChild(btn);\n    return li;\n  });\n  listEl.replaceChildren(...nodes);\n}\n\nlistEl.addEventListener('click', (event) => {\n  const btn = event.target.closest('button[data-id]');\n  if (!btn || !listEl.contains(btn)) return;\n\n  const item = items.find((entry) => entry.id === btn.dataset.id);\n  if (!item) return;\n  item.done = !item.done;\n  render();\n});\n\nrender();",
+            "explanation": "Notice one listener survives every render() call. Clicking the button updates items[] first, then re-renders — clean single source of truth."
+          }
+        ]
+      },
+      "build": {
+        "exercises": [
+          {
+            "title": "Interactive Stage Checklist Widget",
+            "prompt": "Extend your S06-L01 list so clicking any lesson toggles its status (Not started → Done) via ONE delegated listener, plus updates a live 'X of Y completed' counter.",
+            "steps": [
+              "Keep a single state array in JS memory and store data-id on each toggle <button>.",
+              "Add a 'Reset all' button updating the array and calling render().",
+              "Verify Tab + Enter/Space toggles every item without touching the mouse."
+            ],
+            "hints": [
+              "Return early if event.target.closest('button[data-id]') is null (e.g., user clicked empty padding).",
+              "Update aria-pressed on toggle buttons so assistive tech hears the state change."
+            ]
+          }
+        ],
+        "odinProjects": [
+          {
+            "title": "Project: Calculator",
+            "url": "https://www.theodinproject.com/lessons/foundations-calculator",
+            "extension": "Wire one delegated listener on the keypad container, add full keyboard input (0–9, operators, Enter, Escape), and handle divide-by-zero cleanly."
+          }
+        ]
+      },
+      "verify": {
+        "criteria": [
+          "Only ONE click listener is attached to the list/keypad container — zero listeners attached inside render().",
+          "Clicking empty container space does nothing and logs zero errors.",
+          "Keyboard Tab + Enter/Space operates every interactive control smoothly."
+        ],
+        "commonMistakes": [
+          "Writing addEventListener('click', handleClick()) with parentheses — invoking the function immediately instead of passing it.",
+          "Checking event.target.tagName === 'BUTTON' directly, which fails when a child <span> inside the button is clicked.",
+          "Mutating the DOM without updating JS state, causing the next re-render to undo the user's click."
+        ]
+      },
+      "reflect": {
+        "questions": [
+          "What bug happens if you call addEventListener inside render() every time state updates?",
+          "Why does BuildLab keep state inside JS objects and only call render() afterward?"
+        ]
+      },
+      "externalResources": [
+        { "title": "DOM Manipulation and Events (The Odin Project)", "url": "https://www.theodinproject.com/lessons/foundations-dom-manipulation-and-events", "source": "The Odin Project (External)" },
+        { "title": "Project: Calculator (The Odin Project)", "url": "https://www.theodinproject.com/lessons/foundations-calculator", "source": "The Odin Project (External)" }
+      ]
+    }
+  ]
+}

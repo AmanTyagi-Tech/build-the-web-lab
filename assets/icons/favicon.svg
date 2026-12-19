@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <rect width="32" height="32" rx="5" fill="#1a1916"/>
+  <rect x="2" y="2" width="28" height="28" rx="4" fill="none" stroke="#62b8c7" stroke-width="1.5"/>
+  <text x="16" y="21.5" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="14" font-weight="700" fill="#f6f4ee">BL</text>
+</svg>

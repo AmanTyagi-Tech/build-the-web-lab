@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="BuildLab — a local-first, project-based web development and software engineering learning workspace built with HTML, CSS, and vanilla JavaScript.">
+    <meta name="color-scheme" content="light dark">
+    <title>BuildLab — Web Development &amp; Software Engineering Workbench</title>
+    <link rel="icon" type="image/svg+xml" href="./assets/icons/favicon.svg">
+    <link rel="stylesheet" href="./css/tokens.css">
+    <link rel="stylesheet" href="./css/base.css">
+    <link rel="stylesheet" href="./css/layout.css">
+    <link rel="stylesheet" href="./css/components.css">
+    <script type="module" src="./js/app.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <header class="topbar" role="banner">
+      <div class="topbar-start">
+        <button
+          id="nav-toggle"
+          class="icon-btn nav-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="sidebar"
+          aria-label="Toggle curriculum navigation"
+        >
+          <span class="nav-toggle-bars" aria-hidden="true"></span>
+        </button>
+        <a class="brand" href="#/">
+          <span class="brand-mark" aria-hidden="true">BL</span>
+          <span class="brand-name">BuildLab</span>
+          <span class="brand-version">v0.2</span>
+        </a>
+      </div>
+
+      <div class="topbar-search" role="search">
+        <label class="sr-only" for="global-search">Search curriculum, lessons, and projects</label>
+        <input
+          id="global-search"
+          class="search-input"
+          type="search"
+          placeholder="Search lessons, stages, projects… (/)"
+          autocomplete="off"
+          aria-controls="search-results-panel"
+          aria-expanded="false"
+        >
+        <div
+          id="search-results-panel"
+          class="search-popover"
+          hidden
+          role="region"
+          aria-label="Search results"
+        ></div>
+      </div>
+
+      <div class="topbar-end">
+        <span id="mode-indicator" class="mode-pill">Fast Track</span>
+        <button
+          id="theme-toggle"
+          class="icon-btn theme-btn"
+          type="button"
+          aria-label="Switch color theme"
+          title="Switch color theme (System / Light / Dark)"
+        >
+          <span id="theme-label">Theme: Auto</span>
+        </button>
+      </div>
+    </header>
+
+    <div id="sidebar-backdrop" class="sidebar-backdrop" hidden></div>
+
+    <div class="app-shell">
+      <aside id="sidebar" class="sidebar" aria-label="Curriculum sidebar">
+        <nav id="sidebar-nav" aria-label="Primary curriculum navigation">
+          <p class="loading-muted">Loading curriculum…</p>
+        </nav>
+      </aside>
+
+      <div class="workspace-column">
+        <main id="main-content" class="main-content" tabindex="-1">
+          <div class="initial-state">
+            <h1>Loading BuildLab</h1>
+            <p>Preparing curriculum modules from local static data files.</p>
+          </div>
+        </main>
+
+        <footer class="site-footer" role="contentinfo">
+          <p class="footer-line">
+            <strong>BuildLab</strong> is an independent open learning project
+            (code: <a href="./LICENSE">MIT</a> · original content:
+            <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0<span class="sr-only"> (opens in new tab)</span></a>).
+          </p>
+          <p class="footer-line">
+            External lesson and project links reference
+            <a href="https://www.theodinproject.com/" target="_blank" rel="noopener noreferrer">The Odin Project<span class="sr-only"> (opens in new tab)</span></a>
+            (curriculum licensed under
+            <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC-SA 4.0<span class="sr-only"> (opens in new tab)</span></a>,
+            created by Erik Trautman and contributors). Not affiliated with or endorsed by The Odin Project.
+          </p>
+        </footer>
+      </div>
+    </div>
+
+    <div id="live-announcer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+
+    <noscript>
+      <div class="noscript-banner">
+        <strong>JavaScript is required for the interactive BuildLab workspace.</strong>
+        You can still read all v0.1/v0.2 documentation directly inside the <code>docs/</code> directory
+        (starting with <code>README.md</code> and <code>docs/CURRICULUM.md</code>).
+      </div>
+    </noscript>
+  </body>
+</html>

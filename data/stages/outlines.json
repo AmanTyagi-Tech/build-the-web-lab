@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "stages": [
+    {
+      "id": "S07",
+      "title": "Forms and Browser APIs",
+      "summary": "Build accessible HTML forms with native and JS validation, and use built-in Browser APIs (Clipboard, URL hash, Blob downloads, File reading).",
+      "prerequisites": { "required": ["S02", "S04", "S06"] },
+      "estimatedScope": "Outline · Full lessons in v0.7",
+      "learningObjectives": [
+        "Pair every form input with explicit labels and semantic constraints",
+        "Handle form submission and Constraint Validation cleanly in JS",
+        "Use Clipboard, URL hash, Blob download, and native disclosure/dialog APIs"
+      ],
+      "essentialConcepts": ["<form> & <label for>", "FormData & preventDefault()", "Constraint Validation API", "Clipboard & Blob APIs", "URL hash state"],
+      "whatCanBePostponed": ["WebGL, WebRTC, Service Workers, IndexedDB, Payment Request API"]
+    },
+    {
+      "id": "S08",
+      "title": "Local Storage and JSON",
+      "summary": "Serialize application state with JSON, persist data safely in localStorage, handle corruption gracefully, and support portable backups.",
+      "prerequisites": { "required": ["S05", "S06"] },
+      "estimatedScope": "Outline · Full lessons in v0.7",
+      "learningObjectives": [
+        "Convert between JS objects and valid JSON strings",
+        "Design versioned localStorage schemas wrapped in try/catch",
+        "Validate imported JSON defensively before mutating state"
+      ],
+      "essentialConcepts": ["JSON.stringify / parse", "localStorage limits & origin scope", "schemaVersion", "Graceful corruption recovery"],
+      "whatCanBePostponed": ["IndexedDB, cookies/SameSite server auth, cloud databases"]
+    },
+    {
+      "id": "S09",
+      "title": "Asynchronous JavaScript and Fetch API",
+      "summary": "Understand non-blocking execution, Promises, async/await, and loading local JSON or public HTTP APIs with proper UI states.",
+      "prerequisites": { "required": ["S05", "S06", "S08"] },
+      "estimatedScope": "Outline · Full lessons in v0.7",
+      "learningObjectives": [
+        "Explain why JS represents future values as Promises",
+        "Use fetch() with async/await and explicit response.ok checks",
+        "Render clear loading, empty, success, and error UI states"
+      ],
+      "essentialConcepts": ["Promises & event loop intuition", "async / await & try/catch", "fetch() & HTTP status codes", "CORS & secret-key safety"],
+      "whatCanBePostponed": ["WebSockets, GraphQL, building custom backend APIs"]
+    },
+    {
+      "id": "S10",
+      "title": "Modular Code and Application Organization",
+      "summary": "Split growing scripts into focused native ES modules separating data, state/storage, pure logic, and DOM rendering.",
+      "prerequisites": { "required": ["S06", "S08"] },
+      "estimatedScope": "Outline · Full lessons in v0.7",
+      "learningObjectives": [
+        "Organize browser JS with native import/export and .js extensions",
+        "Keep pure business logic free of document/window coupling",
+        "Structure small apps with factory functions before complex OOP"
+      ],
+      "essentialConcepts": ["Native ES modules", "Separation of concerns", "Pure & factory functions", "Avoiding circular imports"],
+      "whatCanBePostponed": ["Webpack/Vite config, TypeScript, React state libraries"]
+    },
+    {
+      "id": "S11",
+      "title": "Debugging and Testing",
+      "summary": "Diagnose bugs systematically with DevTools breakpoints and write deterministic unit assertions covering edge cases.",
+      "prerequisites": { "required": ["S05", "S06"] },
+      "estimatedScope": "Outline · Full lessons in v0.7",
+      "learningObjectives": [
+        "Step through code with DevTools breakpoints and watch expressions",
+        "Apply Arrange-Act-Assert to pure JS helpers",
+        "Maintain regression tests and manual smoke-test checklists"
+      ],
+      "essentialConcepts": ["Bug reproduction", "Breakpoints & call stack", "Unit test assertions", "Edge-case thinking"],
+      "whatCanBePostponed": ["Mocking frameworks, Playwright E2E suites, CI matrices"]
+    },
+    {
+      "id": "S12",
+      "title": "Git and GitHub Workflow",
+      "summary": "Consolidate the Git habits started in S01: feature branches, line-by-line diff review, remotes, PR self-review, and conflict resolution.",
+      "prerequisites": { "required": ["S01"] },
+      "estimatedScope": "Outline · Full lessons in v0.7",
+      "learningObjectives": [
+        "Work safely on branches and review git diff before every commit",
+        "Resolve simple merge conflicts calmly",
+        "Protect secrets and temporary files with .gitignore"
+      ],
+      "essentialConcepts": ["Branches & switch -c", "git diff & log review", "Remotes & Pull Requests", "Safe reverts & .gitignore"],
+      "whatCanBePostponed": ["Interactive rebase gymnastics, git bisect, monorepo GitOps"]
+    },
+    {
+      "id": "S13",
+      "title": "Accessibility and Security Fundamentals",
+      "summary": "Build keyboard- and screen-reader-friendly interfaces and eliminate common client-side XSS, link, and sandbox vulnerabilities.",
+      "prerequisites": { "required": ["S02", "S04", "S06", "S07"] },
+      "estimatedScope": "Outline · Full lessons in v0.7",
+      "learningObjectives": [
+        "Audit contrast, landmarks, labels, and keyboard navigation (WCAG 2.2 AA basics)",
+        "Prevent DOM XSS and unsafe URL schemes",
+        "Keep preview iframes isolated with sandbox=\"allow-scripts\" only"
+      ],
+      "essentialConcepts": ["WCAG 2.2 AA", "Keyboard & focus management", "XSS & textContent", "URL allowlisting & CSP"],
+      "whatCanBePostponed": ["Formal VPAT legal audits, OAuth/JWT server security"]
+    },
+    {
+      "id": "S14",
+      "title": "Deployment of Browser Applications",
+      "summary": "Publish static web apps cleanly to GitHub Pages, verify relative subpath assets over HTTPS, and run post-deploy checks.",
+      "prerequisites": { "required": ["S04", "S06", "S12", "S13"] },
+      "estimatedScope": "Outline · Full lessons in v0.7",
+      "learningObjectives": [
+        "Deploy static sites via GitHub Pages using relative ./ paths",
+        "Verify live HTTPS URLs in incognito with zero 404s or console errors",
+        "Handle case-sensitive Linux paths and .nojekyll cleanly"
+      ],
+      "essentialConcepts": ["Static hosting", "Subpath relative URLs", ".nojekyll & Linux casing", "Post-deploy smoke checks"],
+      "whatCanBePostponed": ["Docker, Kubernetes, cloud VPS administration"]
+    }
+  ]
+}

@@ -1,0 +1,272 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "S05",
+  "mode": "fast-track",
+  "title": "JavaScript Fundamentals",
+  "summary": "Write clear, testable JavaScript logic using values, conditionals, functions, problem decomposition, arrays, loops, and objects — before touching the DOM.",
+  "prerequisites": { "required": ["S01"], "recommended": [] },
+  "estimatedScope": "4–5 focused sessions",
+  "learningObjectives": [
+    "Store and compare values safely using const/let, strict equality (===), and conditionals",
+    "Break a problem into plain-English steps before writing code",
+    "Write small, single-purpose functions that return values cleanly",
+    "Transform and query lists of objects using arrays, loops, map, filter, and find",
+    "Read ReferenceError, TypeError, and SyntaxError messages in DevTools Console"
+  ],
+  "essentialConcepts": [
+    "const (default) vs. let (reassignable), avoiding var",
+    "Primitive types: string, number, boolean, null, undefined",
+    "Strict equality (=== / !==) and if / else / early returns",
+    "Functions: parameters, return vs. console.log, arrow functions",
+    "Arrays & objects (key-value modeling, non-mutating transforms)"
+  ],
+  "whatCanBePostponed": [
+    "Prototypal inheritance chains, this binding edge cases, and OOP class hierarchies (E02)",
+    "Bitwise operators, proxies, generators, and BigInt",
+    "Installing Node.js — browser Console and Playcode run everything in S05 immediately"
+  ],
+  "lessons": [
+    {
+      "id": "S05-L01",
+      "title": "Values, Types, Conditionals & Reading Errors",
+      "summary": "Predict what expressions evaluate to, prefer strict equality, and treat error messages as exact diagnostic clues.",
+      "tags": ["javascript", "variables", "const", "let", "types", "conditionals", "errors"],
+      "understand": {
+        "paragraphs": [
+          "JavaScript programs transform data values step by step. Use const by default so a variable name cannot be accidentally reassigned; reach for let only when a value genuinely needs to change (like a score counter). Skip var entirely — its loose scoping causes subtle bugs.",
+          "Always compare with strict equality (=== and !==). Loose equality (==) silently converts types in surprising ways (0 == '' is true, whereas 0 === '' is false). Clear types save hours of confusing debugging.",
+          "Error messages are friends, not failures. A SyntaxError means the browser could not parse the grammar; a ReferenceError means you misspelled or used a name before defining it; a TypeError means you tried to do something impossible on a value (like calling a method on null or undefined). Read the FIRST error line and filename:line number first."
+        ],
+        "keyPoints": [
+          "Prefer template literals (`Stage ${id}: ${title}`) over tangled string + concatenation.",
+          "Use explicit falsy/empty checks (value === '' or !value.trim()) when user input arrives as strings.",
+          "In DevTools Console, you can test any small JS expression instantaneously without reloading."
+        ],
+        "postpone": [
+          "Memorizing JavaScript's entire loose-coercion table — simply use === and explicit Number()/String() conversions.",
+          "Regex gymnastics beyond simple string methods (.includes, .startsWith, .trim)."
+        ]
+      },
+      "experiment": {
+        "intro": "Run this snippet in DevTools Console or Playcode, then change status and minutes to see every branch execute.",
+        "recommendedPlayground": "playcode",
+        "examples": [
+          {
+            "title": "Strict comparisons & descriptive status labeling",
+            "language": "javascript",
+            "code": "const stageId = 'S05';\nconst completedCount = 0;\nconst totalCount = 3;\n\nlet label = 'In progress';\nif (completedCount === 0) {\n  label = 'Not started';\n} else if (completedCount === totalCount) {\n  label = 'Completed';\n}\n\nconsole.log(`${stageId}: ${label} (${completedCount}/${totalCount})`);\n\n// Compare strict vs loose equality:\nconsole.log('0 === \"\" ->', 0 === '');   // false (predictable)\nconsole.log('0 ==  \"\" ->', 0 == '');    // true  (surprising)",
+            "explanation": "Try intentionally removing a quote or misspelling stageID to observe SyntaxError vs. ReferenceError and read the line number reported."
+          }
+        ]
+      },
+      "build": {
+        "exercises": [
+          {
+            "title": "Password / Input Gate Check (Console Only)",
+            "prompt": "Write a small snippet that checks a string input and logs clear feedback for: empty string, shorter than 8 characters, missing a digit, or acceptable.",
+            "steps": [
+              "Trim surrounding whitespace first with .trim().",
+              "Handle edge cases top-to-bottom using clean if / else if branches.",
+              "Test all 4 cases plus a whitespace-only string '   '."
+            ],
+            "hints": [
+              "Check empty FIRST before checking length < 8.",
+              "To check for a digit without complex regex, /\\d/.test(value) returns true or false."
+            ]
+          }
+        ],
+        "odinProjects": []
+      },
+      "verify": {
+        "criteria": [
+          "I used const by default and === / !== for all comparisons.",
+          "My check handles whitespace-only strings cleanly instead of accepting them.",
+          "I intentionally caused and read at least one ReferenceError and one TypeError in Console."
+        ],
+        "commonMistakes": [
+          "Writing a single = (assignment) inside an if (...) condition instead of === (comparison).",
+          "Ignoring the very first error in Console and staring at cascading errors below it.",
+          "Reading input values as numbers when prompt/input actually gives strings ('10' + 5 === '105')."
+        ]
+      },
+      "reflect": {
+        "questions": [
+          "Why does BuildLab forbid == in beginner examples when === handles both value and type?",
+          "When you hit a TypeError: cannot read properties of undefined, what is the very first thing you should inspect?"
+        ]
+      },
+      "externalResources": [
+        { "title": "Variables and Operators (The Odin Project)", "url": "https://www.theodinproject.com/lessons/foundations-variables-and-operators", "source": "The Odin Project (External)" },
+        { "title": "Data Types and Conditionals (The Odin Project)", "url": "https://www.theodinproject.com/lessons/foundations-data-types-and-conditionals", "source": "The Odin Project (External)" },
+        { "title": "Understanding Errors (The Odin Project)", "url": "https://www.theodinproject.com/lessons/foundations-understanding-errors", "source": "The Odin Project (External)" }
+      ]
+    },
+    {
+      "id": "S05-L02",
+      "title": "Functions & Problem Decomposition",
+      "summary": "Break fuzzy tasks into plain-English steps, then turn each step into a focused function that returns a value.",
+      "tags": ["javascript", "functions", "return", "decomposition", "pseudocode", "clean-code"],
+      "understand": {
+        "paragraphs": [
+          "Writing code before understanding the problem is the single biggest time sink for beginners. Decomposition means writing 4–6 lines of plain English first: what are the inputs, what transformations happen, what is the expected output, and what edge cases exist?",
+          "A good function does one clear job, accepts explicit parameters instead of relying on hidden global variables, and RETURNS a value. Notice the critical difference between console.log(x) and return x: console.log prints a note for human eyes and hands back undefined; return hands the actual value back to the caller so other code can use or test it.",
+          "Small pure functions (same input → same output, no hidden side effects) are dramatically easier to debug, reuse, and verify — both by you and later with unit tests in S11."
+        ],
+        "visual": {
+          "type": "flow",
+          "nodes": ["Inputs (parameters)", "Single Focused Transform", "Return Value (output)"],
+          "caption": "Separate computing an answer (pure function) from displaying it (console.log or DOM update)."
+        },
+        "keyPoints": [
+          "Early returns flatten nested if/else pyramids and make edge cases immediately visible.",
+          "Name functions after actions (getProgressLabel, isSafeUrl, calculateScore).",
+          "Stop and trace a function on paper with a concrete input whenever it behaves strangely."
+        ],
+        "postpone": [
+          "Closures, currying, and higher-order composition jargon.",
+          "Using AI to generate entire functions before you write the plain-English steps yourself."
+        ]
+      },
+      "experiment": {
+        "intro": "Run these pure functions in Playcode or Console. Notice how easy it is to test edge cases without touching HTML.",
+        "recommendedPlayground": "playcode",
+        "examples": [
+          {
+            "title": "Pure helper function with early return",
+            "language": "javascript",
+            "code": "function formatCompletion(done, total) {\n  if (total <= 0) return 'No lessons yet';\n  if (done < 0 || done > total) return 'Invalid count';\n\n  const percent = Math.round((done / total) * 100);\n  return `${done}/${total} (${percent}%)`;\n}\n\nconsole.log(formatCompletion(0, 6));   // 0/6 (0%)\nconsole.log(formatCompletion(3, 6));   // 3/6 (50%)\nconsole.log(formatCompletion(0, 0));   // No lessons yet\nconsole.log(formatCompletion(9, 6));   // Invalid count",
+            "explanation": "Because formatCompletion returns a string instead of calling console.log internally, BuildLab can test it OR drop its output straight into a DOM element later."
+          }
+        ]
+      },
+      "build": {
+        "exercises": [
+          {
+            "title": "Rock Paper Scissors Logic (Decomposed First)",
+            "prompt": "Before writing JS, write 4 lines of pseudocode for decideRound(player, computer), then implement it as a pure function returning 'win', 'lose', 'tie', or 'invalid'.",
+            "steps": [
+              "Normalize inputs with .trim().toLowerCase().",
+              "Handle invalid choices and ties with early returns first.",
+              "Verify all 9 valid pairings plus 1 invalid input in Console."
+            ],
+            "hints": [
+              "An object mapping each winning move ({ rock: 'scissors', paper: 'rock', scissors: 'paper' }) avoids long repeated if chains.",
+              "Test return values explicitly: console.log(decideRound('rock', 'scissors') === 'win')."
+            ]
+          }
+        ],
+        "odinProjects": [
+          {
+            "title": "Project: Rock Paper Scissors",
+            "url": "https://www.theodinproject.com/lessons/foundations-rock-paper-scissors",
+            "extension": "Store round-by-round history as objects and compute win/loss/tie counts from that array instead of loose counters."
+          }
+        ]
+      },
+      "verify": {
+        "criteria": [
+          "I wrote plain-English steps before typing the function.",
+          "My function returns a value cleanly without mutating global variables.",
+          "All valid cases plus at least 2 invalid/edge cases return the expected result."
+        ],
+        "commonMistakes": [
+          "Putting console.log() inside a function instead of return, then wondering why the caller receives undefined.",
+          "Stuffing input reading, math calculation, and printing inside one giant 80-line function.",
+          "Repeating identical conditional code instead of spotting a clean lookup object."
+        ]
+      },
+      "reflect": {
+        "questions": [
+          "How does writing pseudocode first help when you later ask AI for a hint?",
+          "Why can a function that returns a value be reused in both a Console script and a webpage?"
+        ]
+      },
+      "externalResources": [
+        { "title": "Function Basics (The Odin Project)", "url": "https://www.theodinproject.com/lessons/foundations-function-basics", "source": "The Odin Project (External)" },
+        { "title": "Problem Solving (The Odin Project)", "url": "https://www.theodinproject.com/lessons/foundations-problem-solving", "source": "The Odin Project (External)" },
+        { "title": "Clean Code (The Odin Project)", "url": "https://www.theodinproject.com/lessons/foundations-clean-code", "source": "The Odin Project (External)" }
+      ]
+    },
+    {
+      "id": "S05-L03",
+      "title": "Arrays, Loops & Plain Objects",
+      "summary": "Model real curriculum items as arrays of objects — the exact data pattern powering BuildLab's search, filters, and lesson rendering.",
+      "tags": ["javascript", "arrays", "objects", "loops", "filter", "map", "find", "data-modeling"],
+      "understand": {
+        "paragraphs": [
+          "Real apps rarely juggle lone numbers — they manage collections of structured records: books in a library, tasks in a todo list, or stages in BuildLab. An object ({ id: 'S05', title: 'JS Fundamentals', ready: true }) groups related properties under clear names. An array ([item1, item2]) keeps an ordered list of them.",
+          "Master three non-mutating array methods and you will handle 80% of frontend data work cleanly: .filter() keeps matching items, .map() transforms every item into a new shape, and .find() returns the first matching item (or undefined if missing).",
+          "Always guard against undefined when .find() misses! Checking if (!stage) prevents the classic beginner TypeError crash."
+        ],
+        "keyPoints": [
+          "Use for...of when looping step-by-step; use .filter() / .map() / .find() when producing derived lists or lookups.",
+          "Check .filter() and .map() return NEW arrays — they leave your original array untouched.",
+          "In BuildLab (BTP-07), every stage, project, and lesson is modeled as clean objects inside JSON arrays."
+        ],
+        "postpone": [
+          "Complex nested .reduce() one-liners that hurt readability — a simple for...of loop is clearer.",
+          "Object constructors, prototypes, and ES classes (covered in E02)."
+        ]
+      },
+      "experiment": {
+        "intro": "Notice how these 3 helper functions mirror BuildLab's own stage lookup and search logic.",
+        "recommendedPlayground": "playcode",
+        "examples": [
+          {
+            "title": "Modeling & querying mini curriculum data (BTP-07 pattern)",
+            "language": "javascript",
+            "code": "const stages = [\n  { id: 'S01', title: 'Getting Started', completed: true },\n  { id: 'S02', title: 'HTML Semantics', completed: true },\n  { id: 'S03', title: 'CSS Fundamentals', completed: false },\n  { id: 'S04', title: 'Layout & Responsive', completed: false },\n];\n\nconst getStageById = (list, id) => list.find((s) => s.id === id);\nconst getRemaining = (list) => list.filter((s) => !s.completed);\nconst getTitles = (list) => list.map((s) => `${s.id}: ${s.title}`);\n\nconst found = getStageById(stages, 'S03');\nconsole.log('Lookup S03:', found ? found.title : 'Not found');\nconsole.log('Remaining:', getTitles(getRemaining(stages)));\nconsole.log('Missing S99:', getStageById(stages, 'S99')); // undefined",
+            "explanation": "Notice how chaining filter() then map() never alters the original stages array."
+          }
+        ]
+      },
+      "build": {
+        "exercises": [
+          {
+            "title": "Mini Curriculum Filter Utility",
+            "prompt": "Create an array of 6 mock project objects ({ id, title, difficulty, done }) and write three helper functions: getByDifficulty, countRemaining, and searchByTitle.",
+            "steps": [
+              "Make searchByTitle case-insensitive using .toLowerCase() and .includes().",
+              "Handle empty query '' by returning all items.",
+              "Verify original mock array stays unchanged after every call."
+            ],
+            "hints": [
+              "For countRemaining, list.filter((item) => !item.done).length is concise and clear.",
+              "Test searching for 'zzzx' and confirm you get [] (empty array), not an error."
+            ]
+          }
+        ],
+        "odinProjects": [
+          {
+            "title": "Project: Rock Paper Scissors",
+            "url": "https://www.theodinproject.com/lessons/foundations-rock-paper-scissors",
+            "extension": "Model each round as { round, player, computer, outcome } and derive final tallies using .filter()."
+          }
+        ]
+      },
+      "verify": {
+        "criteria": [
+          "Every helper returns a derived value without mutating the source array.",
+          "Lookups using .find() safely handle undefined when an ID does not exist.",
+          "Case-insensitive search handles uppercase, lowercase, and empty queries cleanly."
+        ],
+        "commonMistakes": [
+          "Forgetting .map() returns a NEW array and ignoring its return value.",
+          "Using obj.missingKey.subKey without checking if obj.missingKey exists first.",
+          "Assuming .sort() returns a copy — in JS, .sort() mutates the array in place unless copied first ([...list].sort(...))."
+        ]
+      },
+      "reflect": {
+        "questions": [
+          "Why does storing data as clean objects in an array make building search and filters straightforward later?",
+          "When would you pick a plain for...of loop over .reduce()?"
+        ]
+      },
+      "externalResources": [
+        { "title": "Loops and Arrays (The Odin Project)", "url": "https://www.theodinproject.com/lessons/foundations-loops-and-arrays", "source": "The Odin Project (External)" },
+        { "title": "Object Basics (The Odin Project)", "url": "https://www.theodinproject.com/lessons/foundations-object-basics", "source": "The Odin Project (External)" },
+        { "title": "JavaScript Developer Tools (The Odin Project)", "url": "https://www.theodinproject.com/lessons/foundations-javascript-developer-tools", "source": "The Odin Project (External)" }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,191 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "S03",
+  "mode": "fast-track",
+  "title": "CSS Fundamentals",
+  "summary": "Predict which style rule wins, size boxes reliably with border-box, and organize colors and spacing using CSS custom properties.",
+  "prerequisites": { "required": ["S02"], "recommended": [] },
+  "estimatedScope": "2–3 focused sessions",
+  "learningObjectives": [
+    "Link external stylesheets cleanly and inspect applied rules in DevTools",
+    "Predict CSS rule winners using origin, specificity, and source order",
+    "Calculate element sizes predictably with box-sizing: border-box",
+    "Centralize repeated colors, spacing, and typography inside :root custom properties"
+  ],
+  "essentialConcepts": [
+    "Selectors: element, class, ID, descendant, :hover, :focus-visible",
+    "Cascade: importance, specificity (ID > class > element), source order",
+    "Inheritance (text properties inherit; margin/border do not)",
+    "Box model: content, padding, border, margin, block vs. inline",
+    "CSS units (rem, ch, %, px) and custom properties (--token)"
+  ],
+  "whatCanBePostponed": [
+    "CSS preprocessors (Sass/Less) and utility frameworks (Tailwind)",
+    "Keyframe animations and 3D transforms (E01)",
+    "Memorizing every rare CSS property — look properties up as needed"
+  ],
+  "lessons": [
+    {
+      "id": "S03-L01",
+      "title": "Selectors, the Cascade & Specificity",
+      "summary": "Stop guessing why a CSS rule didn't apply — learn the exact tie-breaking order browsers use.",
+      "tags": ["css", "cascade", "specificity", "selectors", "inheritance", "devtools"],
+      "understand": {
+        "paragraphs": [
+          "When two CSS rules target the same element and set the same property (like color), the browser does not guess. It runs a strict tie-breaker called the cascade: more specific selector wins (ID > class/attribute/pseudo-class > element). If specificity ties, whichever rule appears later in the stylesheet wins.",
+          "Some properties inherit down the tree from parent to child — fonts and text color flow into paragraphs automatically. Box properties like border, padding, and margin never inherit, because you wouldn't want every word inside a bordered card to sprout its own border.",
+          "Keep specificity low and flat by styling primarily with single classes (.card-title, .callout-warn). That way you almost never need ID selectors in CSS or emergency !important overrides."
+        ],
+        "keyPoints": [
+          "Score mental model: (IDs, classes/pseudo-classes, elements). One class (0,1,0) always beats ten elements (0,0,10).",
+          "Use DevTools → Elements → Styles to see struck-through rules and prove which selector won.",
+          "Always style :focus-visible instead of removing outlines with outline: none."
+        ],
+        "postpone": [
+          "CSS @layer cascade layers and :has()/:where() advanced selectors (E01).",
+          "BEM naming dogma — simple readable class names are plenty for small apps."
+        ]
+      },
+      "experiment": {
+        "intro": "Paste this into MDN Playground or a local file and predict the color of each paragraph BEFORE running it.",
+        "recommendedPlayground": "mdn-playground",
+        "examples": [
+          {
+            "title": "Specificity tie-breaker challenge",
+            "language": "css",
+            "code": "/* Element selector: (0, 0, 1) */\np {\n  color: #4f4b43;\n}\n\n/* Class selector: (0, 1, 0) — beats element even if placed earlier */\n.highlight {\n  color: #0f5966;\n  font-weight: 600;\n}\n\n/* Same specificity as .highlight (0, 1, 0), later rule wins */\n.note {\n  color: #8a5610;\n}\n\n/* Keyboard focus stays visible for everyone */\na:focus-visible,\nbutton:focus-visible {\n  outline: 2px solid #0f5966;\n  outline-offset: 2px;\n}",
+            "explanation": "If a paragraph has class=\"highlight note\", .note wins on color because both are (0,1,0) and .note appears later. Its font-weight stays 600 from .highlight because .note does not override font-weight."
+          }
+        ]
+      },
+      "build": {
+        "exercises": [
+          {
+            "title": "Resolve a Specificity Clash Without !important",
+            "prompt": "Create a small HTML page with 3 paragraphs (plain, .card-text, and .card-text.is-alert) and style all three intentionally using only class and element selectors.",
+            "steps": [
+              "Inspect the third paragraph in DevTools Styles panel and confirm which rule is crossed out.",
+              "Add one :hover and one :focus-visible rule on a link or button.",
+              "Test keyboard Tab to confirm the focus ring is unmistakable."
+            ],
+            "hints": [
+              "In DevTools Styles, rules closer to the top have higher priority.",
+              "Try swapping the order of .card-text and .is-alert to see source order flip the result."
+            ]
+          }
+        ],
+        "odinProjects": []
+      },
+      "verify": {
+        "criteria": [
+          "I can predict whether an element, class, or later duplicate class wins without running the code first.",
+          "My stylesheet contains zero !important declarations.",
+          "I checked crossed-out rules inside DevTools → Elements → Styles."
+        ],
+        "commonMistakes": [
+          "Reaching for !important every time a rule refuses to apply.",
+          "Over-qualifying selectors like div.wrapper ul.nav li a.active instead of .nav-link.",
+          "Deleting focus outlines without providing an equally visible alternative."
+        ]
+      },
+      "reflect": {
+        "questions": [
+          "Why does styling with classes instead of IDs keep CSS easier to maintain as a project grows?",
+          "Which CSS properties surprised you by inheriting or not inheriting?"
+        ]
+      },
+      "externalResources": [
+        { "title": "Intro to CSS (The Odin Project)", "url": "https://www.theodinproject.com/lessons/foundations-intro-to-css", "source": "The Odin Project (External)" },
+        { "title": "The Cascade (The Odin Project)", "url": "https://www.theodinproject.com/lessons/foundations-the-cascade", "source": "The Odin Project (External)" },
+        { "title": "Inspecting HTML and CSS (The Odin Project)", "url": "https://www.theodinproject.com/lessons/foundations-inspecting-html-and-css", "source": "The Odin Project (External)" }
+      ]
+    },
+    {
+      "id": "S03-L02",
+      "title": "The Box Model, Units & Design Tokens",
+      "summary": "Make element sizing predictable with border-box, pick readable units, and build a reusable token palette like BuildLab's tokens.css.",
+      "tags": ["css", "box-model", "border-box", "units", "rem", "ch", "custom-properties", "tokens"],
+      "understand": {
+        "paragraphs": [
+          "Every HTML element renders as a rectangular box made of four concentric layers: content, padding (inner space), border (visible edge), and margin (outer gap separating neighboring boxes). By default (content-box), width: 300px plus 20px padding unexpectedly becomes 340px wide.",
+          "Adding *, *::before, *::after { box-sizing: border-box; } at the top of your stylesheet switches width calculations to include padding and border, preventing endless layout math surprises.",
+          "CSS custom properties (--bg-surface, --space-4, --accent) declared on :root act like named variables for your entire app. Change a value in one place — or override it inside a dark-mode block — and every card, heading, and button updates consistently."
+        ],
+        "visual": {
+          "type": "box-model",
+          "caption": "Inspect this exact diagram on any element inside DevTools → Elements → Computed."
+        },
+        "keyPoints": [
+          "Use rem for font sizes and spacing so user browser font-size preferences remain respected; use ch (e.g., max-width: 68ch) for comfortable reading line length.",
+          "Block elements start on a new line and fill available width (p, section, h2); inline elements sit inside text flow and ignore vertical margin/width (span, a, strong).",
+          "Keep repeated colors, borders, and spacing inside a small :root block (just like BuildLab's css/tokens.css)."
+        ],
+        "postpone": [
+          "Full color-science systems (OKLCH palettes) and fluid typography clamp math tables.",
+          "Huge multi-file reset frameworks — a 10-line reset is clearer when learning."
+        ]
+      },
+      "experiment": {
+        "intro": "Build a clean token file and apply it to a readable note card. Inspect the computed box size in DevTools.",
+        "recommendedPlayground": "codepen",
+        "examples": [
+          {
+            "title": "Starter design tokens + border-box reset (BTP-05 pattern)",
+            "language": "css",
+            "code": "*, *::before, *::after {\n  box-sizing: border-box;\n}\n\n:root {\n  --bg-page: #f6f4ee;\n  --bg-card: #fffdf8;\n  --ink: #1a1916;\n  --accent: #0f5966;\n  --border: #dcd6c9;\n  --space-sm: 0.5rem;\n  --space-md: 1rem;\n  --space-lg: 1.5rem;\n}\n\nbody {\n  margin: 0;\n  background: var(--bg-page);\n  color: var(--ink);\n  font-family: ui-sans-serif, system-ui, sans-serif;\n  line-height: 1.6;\n}\n\n.note-card {\n  max-width: 65ch;\n  margin: var(--space-lg) auto;\n  padding: var(--space-md) var(--space-lg);\n  background: var(--bg-card);\n  border: 1px solid var(--border);\n  border-left: 3px solid var(--accent);\n}",
+            "explanation": "Try switching border-box to content-box in DevTools and adding width: 320px — watch the total rendered width jump when padding and borders are added outside."
+          }
+        ]
+      },
+      "build": {
+        "exercises": [
+          {
+            "title": "Mini Token System (BuildLab Tie-In: BTP-05)",
+            "prompt": "Restyle your S02 HTML notes page using a separate tokens.css and style.css containing zero hard-coded hex colors outside :root.",
+            "steps": [
+              "Define 5–6 semantic tokens (--bg, --surface, --ink, --accent, --border) and 3 spacing tokens.",
+              "Add max-width: 68ch and line-height: 1.6 to reading text.",
+              "Style two callout variants (Note and Warning) by changing only border and background tokens."
+            ],
+            "hints": [
+              "Load tokens.css BEFORE style.css in <head> so custom properties are defined first.",
+              "Avoid fixed height on text boxes — let content dictate vertical height naturally."
+            ]
+          }
+        ],
+        "odinProjects": [
+          {
+            "title": "Project: Recipes (CSS Restyle Practice)",
+            "url": "https://www.theodinproject.com/lessons/foundations-recipes",
+            "extension": "Give your Recipes pages a shared style.css with :root color/spacing tokens and a readable 65ch ingredient column."
+          }
+        ]
+      },
+      "verify": {
+        "criteria": [
+          "box-sizing: border-box is set once at the top of my stylesheet.",
+          "Repeated colors and spacing values come from var(--...) tokens rather than magic numbers.",
+          "Text contrast between --ink and --surface feels crisp and readable (check contrast ratio in DevTools color picker >= 4.5:1)."
+        ],
+        "commonMistakes": [
+          "Setting fixed height: 200px on cards so longer text spills out the bottom.",
+          "Expecting vertical margin on an inline <span> or <a> to push surrounding lines apart.",
+          "Forgetting margin collapse between two stacked block paragraphs."
+        ]
+      },
+      "reflect": {
+        "questions": [
+          "Why does naming a variable --ink-primary work better than naming it --dark-brown if you later add dark mode?",
+          "How does max-width: 68ch improve reading comfort compared to full-width paragraphs on a wide monitor?"
+        ]
+      },
+      "externalResources": [
+        { "title": "The Box Model (The Odin Project)", "url": "https://www.theodinproject.com/lessons/foundations-the-box-model", "source": "The Odin Project (External)" },
+        { "title": "Block and Inline (The Odin Project)", "url": "https://www.theodinproject.com/lessons/foundations-block-and-inline", "source": "The Odin Project (External)" },
+        { "title": "CSS Units (The Odin Project)", "url": "https://www.theodinproject.com/lessons/node-path-intermediate-html-and-css-css-units", "source": "The Odin Project (External)" },
+        { "title": "Custom Properties (The Odin Project)", "url": "https://www.theodinproject.com/lessons/node-path-intermediate-html-and-css-custom-properties", "source": "The Odin Project (External)" },
+        { "title": "Default Styles (The Odin Project)", "url": "https://www.theodinproject.com/lessons/node-path-intermediate-html-and-css-default-styles", "source": "The Odin Project (External)" }
+      ]
+    }
+  ]
+}

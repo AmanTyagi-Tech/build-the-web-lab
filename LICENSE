@@ -1,0 +1,76 @@
+BuildLab Dual Licensing & Third-Party Notice
+==============================================
+
+BuildLab uses different licenses for its original source code and its original
+educational content. Third-party external resources referenced by link retain
+their own separate licenses.
+
+------------------------------------------------------------------------------
+1. ORIGINAL APPLICATION SOURCE CODE — MIT License
+------------------------------------------------------------------------------
+Applies to original BuildLab software code, including:
+- index.html
+- css/
+- js/
+- tests/
+- .github/ workflows and build/validation scripts
+
+Copyright (c) 2026 Aman Tyagi (BuildLab contributors)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+------------------------------------------------------------------------------
+2. ORIGINAL BUILDLAB EDUCATIONAL CONTENT — CC BY 4.0
+------------------------------------------------------------------------------
+Applies to original BuildLab written prose, explanations, checklists,
+exercises, hints, reflection questions, prompt templates, and diagrams in:
+- docs/
+- data/ (original BuildLab-authored text and metadata)
+- README.md
+
+This original content is licensed under the Creative Commons Attribution 4.0
+International License (CC BY 4.0).
+
+Full license text: https://creativecommons.org/licenses/by/4.0/legalcode
+Summary:           https://creativecommons.org/licenses/by/4.0/
+
+You may share and adapt this original educational content for any purpose,
+provided you give appropriate credit to BuildLab (Aman Tyagi), provide a link
+to the license, and indicate if changes were made.
+
+Note: Factual external reference metadata (official titles and URLs pointing
+to third-party sites) does not transfer ownership of those external resources.
+
+------------------------------------------------------------------------------
+3. THIRD-PARTY EXTERNAL CURRICULUM — THE ODIN PROJECT (CC BY-NC-SA 4.0)
+------------------------------------------------------------------------------
+BuildLab is an independent learning project and is NOT affiliated with,
+sponsored by, or endorsed by The Odin Project.
+
+Links to lessons and projects on https://www.theodinproject.com/ point to an
+external curriculum created by Erik Trautman and The Odin Project contributors.
+The Odin Project curriculum repository
+(https://github.com/TheOdinProject/curriculum) is separately licensed under:
+
+Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International
+(CC BY-NC-SA 4.0): https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+BuildLab follows a strict Link-and-Reference Only policy: it does NOT copy,
+mirror, or republish The Odin Project's lesson prose or complete assignment
+descriptions. All Odin Project materials remain governed by CC BY-NC-SA 4.0.

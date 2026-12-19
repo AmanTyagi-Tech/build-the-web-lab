@@ -72,13 +72,20 @@ If a future version of BuildLab ever intentionally adapts or includes text from 
 
 ---
 
-## 5. Planned License for BuildLab's Own Original Work
+## 5. Adopted License for BuildLab's Own Original Work (Approved `v0.2`)
 
-Before publishing the repository publicly in `v0.2` (to be confirmed by the project owner during `v0.1` review):
-- **Recommended for original BuildLab source code (`index.html`, `css/`, `js/`, `tests/`):** **MIT License** (simple, permissive, standard for open educational tools).
-- **Recommended for original BuildLab documentation & lesson prose (`docs/`, `data/` original text):** **CC BY 4.0** or **MIT License** (note: if any TOP material were ever adapted, that portion *must* stay CC BY-NC-SA 4.0 instead).
+BuildLab applies a clear split-scope license documented in [LICENSE](../LICENSE):
+
+| Scope | Files / Directories | License |
+| :--- | :--- | :--- |
+| **Original Application Source Code** | `index.html`, `css/`, `js/`, `tests/`, `.github/`, validation scripts | **MIT License** |
+| **Original BuildLab Educational Content** | `README.md`, `docs/`, original BuildLab prose/examples/exercises/prompts inside `data/` | **CC BY 4.0** ([creativecommons.org/licenses/by/4.0](https://creativecommons.org/licenses/by/4.0/)) |
+| **Third-Party External Curriculum (Link-Only)** | Official lesson/project titles and URLs pointing to The Odin Project | **CC BY-NC-SA 4.0** ([creativecommons.org/licenses/by-nc-sa/4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/)) — preserved separately; zero copied Odin prose or full assignment descriptions |
+
 - **Required attribution footer inside the app UI (`v0.2+`):**
-  > *"BuildLab is an independent open learning project. External lessons and project links reference [The Odin Project](https://www.theodinproject.com/) (curriculum licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/), created by Erik Trautman and contributors). BuildLab is not affiliated with or endorsed by The Odin Project."*
+  > *"BuildLab is an independent open learning project (code: MIT · original content: CC BY 4.0). External lessons and project links reference [The Odin Project](https://www.theodinproject.com/) (curriculum licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/), created by Erik Trautman and contributors). BuildLab is not affiliated with or endorsed by The Odin Project."*
+
+> **Important boundary:** If any future contribution ever adapts text directly from The Odin Project instead of linking to it, that adapted file **must** be isolated and distributed under **CC BY-NC-SA 4.0** (non-commercial, attribution, ShareAlike) — never under MIT or CC BY 4.0.
 
 ---
 

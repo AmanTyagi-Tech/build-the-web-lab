@@ -17,7 +17,7 @@
 - [x] All 20 Build-the-Platform milestones (`BTP-01`–`BTP-20`) include all 7 mappings plus objectives, tasks, acceptance criteria, and verification.
 - [x] All 18 AI-Assisted Engineering topics (`AI-01`–`AI-18`) covered with copyable/editable prompt templates and zero API dependency.
 - [x] Consistent canonical IDs (`S01`–`S14`, `E01`–`E07`, `PRJ-*`, `BTP-01`–`BTP-20`, `AI-01`–`AI-18`) across every document.
-- [ ] **Owner Review Sign-Off:** User approves `v0.1` blueprint (and confirms license choice for BuildLab's original code/docs) before starting `v0.2`.
+- [x] **Owner Review Sign-Off:** User approved `v0.1` blueprint, confirmed MIT (code) / CC BY 4.0 (original content) / CC BY-NC-SA 4.0 (TOP external notice), and initialized Git in `build-the-web-lab/` (`91f6853`).
 
 ---
 

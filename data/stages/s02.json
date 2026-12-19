@@ -1,0 +1,195 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "S02",
+  "mode": "fast-track",
+  "title": "HTML Fundamentals and Semantics",
+  "summary": "Write clean, valid, accessible HTML documents where every tag describes the meaning of its content — before touching CSS.",
+  "prerequisites": { "required": ["S01"], "recommended": [] },
+  "estimatedScope": "2–3 focused sessions",
+  "learningObjectives": [
+    "Author a valid HTML5 boilerplate with lang, UTF-8 charset, and responsive viewport",
+    "Structure pages with semantic landmarks and a logical, non-skipping heading outline",
+    "Choose the right native element (e.g., button vs. link, list vs. paragraph)",
+    "Connect multiple pages and images reliably with relative paths and meaningful alt text"
+  ],
+  "essentialConcepts": [
+    "Doctype, <html lang=\"en\">, <head> metadata vs. visible <body>",
+    "Semantic landmarks: header, nav, main, section, article, aside, footer",
+    "Headings (h1–h6), paragraphs, strong/em, ul/ol/li",
+    "<a> links vs. <button> actions",
+    "<img> with src, alt, and relative paths (./ and ../)"
+  ],
+  "whatCanBePostponed": [
+    "Memorizing all 110+ HTML elements before building anything",
+    "Complex video/audio encoding codecs and <canvas>",
+    "Detailed WAI-ARIA roles and states (covered in S13 after native HTML is solid)"
+  ],
+  "lessons": [
+    {
+      "id": "S02-L01",
+      "title": "Document Boilerplate & Semantic Landmarks",
+      "summary": "Describe what each part of a page IS (header, nav, article, button), not just how you want it to look.",
+      "tags": ["html", "semantics", "boilerplate", "landmarks", "headings", "accessibility"],
+      "understand": {
+        "paragraphs": [
+          "HTML builds a tree of meaning — not a visual drawing. When a screen reader, search engine, or CSS file inspects your page, it reads tags like <main>, <nav>, <h1>, and <button>. Replacing everything with generic <div> tags throws away built-in keyboard navigation, focus behavior, and structure.",
+          "Think of a printed technical handbook: one document title (<h1>), major chapters (<h2>), subsections (<h3>), a navigation index (<nav>), the core reading area (<main>), and publication credits (<footer>). Headings express outline level, never font size — CSS handles size later.",
+          "A crucial habit for beginners: use <a href=\"...\"> when clicking navigates to another URL or section; use <button type=\"button\"> when clicking triggers an action on the current page (opening a menu, copying code, toggling state)."
+        ],
+        "visual": {
+          "type": "flow",
+          "nodes": ["<header>", "<nav>", "<main> (<h1> + <section>)", "<footer>"],
+          "caption": "Even with zero CSS, semantic landmarks make the document outline readable in DevTools and assistive tech."
+        },
+        "keyPoints": [
+          "Always include <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"> so mobile browsers do not shrink your page.",
+          "Keep one clear <h1> per page and do not jump from <h1> straight to <h4> just for smaller text.",
+          "Native <button> works with Enter, Space, and Tab automatically — a clickable <div> does not."
+        ],
+        "postpone": [
+          "Custom meta OpenGraph/SEO cards and favicon bundles.",
+          "Tables, SVG markup, and complex form controls (forms arrive in S07; tables/SVG in E01)."
+        ]
+      },
+      "experiment": {
+        "intro": "Copy this valid semantic page skeleton and inspect its outline with zero CSS applied. Notice how readable it already is.",
+        "recommendedPlayground": "mdn-playground",
+        "examples": [
+          {
+            "title": "Semantic study-note page (zero CSS)",
+            "language": "html",
+            "code": "<!doctype html>\n<html lang=\"en\">\n  <head>\n    <meta charset=\"utf-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n    <title>HTML Semantics — Study Note</title>\n  </head>\n  <body>\n    <header>\n      <h1>Web Engineering Notes</h1>\n      <nav aria-label=\"Main\">\n        <ul>\n          <li><a href=\"#notes\">Notes</a></li>\n          <li><a href=\"#checklist\">Checklist</a></li>\n        </ul>\n      </nav>\n    </header>\n\n    <main>\n      <article id=\"notes\">\n        <h2>Why Semantics Matter</h2>\n        <p>Meaningful tags give you <strong>free keyboard and screen-reader behavior</strong>.</p>\n      </article>\n      <section id=\"checklist\">\n        <h2>Quick Check</h2>\n        <ol>\n          <li>One primary heading per page</li>\n          <li>No skipped heading levels</li>\n        </ol>\n      </section>\n    </main>\n\n    <footer>\n      <p>Written as a plain HTML exercise.</p>\n    </footer>\n  </body>\n</html>",
+            "explanation": "In MDN Playground or your browser, test Tab navigation across the links — focus order follows your HTML source order naturally."
+          }
+        ]
+      },
+      "build": {
+        "exercises": [
+          {
+            "title": "Semantic Lesson Shell (BuildLab Tie-In: BTP-04)",
+            "prompt": "Create a single file named lesson-draft.html using zero CSS that models one BuildLab lesson with all five sections: Understand, Experiment, Build, Verify, and Reflect.",
+            "steps": [
+              "Start with the complete HTML5 boilerplate (lang, charset, viewport, descriptive <title>).",
+              "Use <header>, <nav>, <main>, five <section> elements with <h2> headings, and <footer>.",
+              "Add an in-page jump menu inside <nav> linking to #understand through #reflect."
+            ],
+            "hints": [
+              "Each section needs an id attribute matching the href=\"#...\" inside your <nav>.",
+              "Ask yourself before typing any <div>: is there already a semantic tag for this role?"
+            ]
+          }
+        ],
+        "odinProjects": [
+          {
+            "title": "Project: Recipes",
+            "url": "https://www.theodinproject.com/lessons/foundations-recipes",
+            "extension": "Add <figure>/<figcaption>, an internal jump-link table of contents, and a prep-time <dl> metadata block."
+          }
+        ]
+      },
+      "verify": {
+        "criteria": [
+          "Every jump link inside <nav> scrolls cleanly to its matching <section id=\"...\">.",
+          "Inspecting the document shows zero unnecessary <div> wrappers around landmarks or headings.",
+          "Headings descend logically (h1 → h2 → h3) with no skipped levels."
+        ],
+        "commonMistakes": [
+          "Choosing <h4> instead of <h2> simply because <h2> looks too big without CSS.",
+          "Forgetting to close a tag, causing later sections to nest accidentally inside the previous one.",
+          "Putting an entire paragraph or block list inside a <p> tag."
+        ]
+      },
+      "reflect": {
+        "questions": [
+          "If all CSS failed to load on a website you built, would a reader still understand what is navigation, what is main content, and what is a button?",
+          "Why does BuildLab separate <button> from <a> before adding JavaScript?"
+        ]
+      },
+      "externalResources": [
+        { "title": "HTML Boilerplate (The Odin Project)", "url": "https://www.theodinproject.com/lessons/foundations-html-boilerplate", "source": "The Odin Project (External)" },
+        { "title": "Working with Text (The Odin Project)", "url": "https://www.theodinproject.com/lessons/foundations-working-with-text", "source": "The Odin Project (External)" },
+        { "title": "Lists (The Odin Project)", "url": "https://www.theodinproject.com/lessons/foundations-lists", "source": "The Odin Project (External)" }
+      ]
+    },
+    {
+      "id": "S02-L02",
+      "title": "Links, Images & Relative Paths",
+      "summary": "Connect multiple HTML pages and local images reliably so sites work on both localhost and GitHub Pages.",
+      "tags": ["html", "links", "images", "alt", "paths", "relative"],
+      "understand": {
+        "paragraphs": [
+          "Real projects span multiple files and folders. Relative paths tell the browser how to find another file starting FROM the file currently open: ./ means 'this same folder', ../ means 'go up one folder', and pages/about.html means 'enter the pages subfolder'.",
+          "Avoid root-absolute paths starting with a bare slash like /images/cat.png during static projects. On http://localhost:8000/ that looks at the root, but on GitHub Pages (https://user.github.io/build-the-web-lab/) a leading slash skips the repository name and triggers a 404!",
+          "For images, always supply a descriptive alt attribute describing what matters in context — or alt=\"\" (empty string) when an image is purely decorative, so screen readers skip redundant chatter. For external links that open in a new tab, pair target=\"_blank\" with rel=\"noopener noreferrer\"."
+        ],
+        "keyPoints": [
+          "Relative links (./about.html, ../index.html) stay portable across folders, local servers, and GitHub Pages subpaths.",
+          "External links with target=\"_blank\" must always include rel=\"noopener noreferrer\".",
+          "Write concise alt text explaining purpose, never 'image of' or 'picture of'."
+        ],
+        "postpone": [
+          "Responsive <picture> / srcset art direction (covered in E01).",
+          "Image compression pipelines and WebP/AVIF build scripts."
+        ]
+      },
+      "experiment": {
+        "intro": "Study this small multi-page folder layout and trace each href/src path from the file containing it.",
+        "recommendedPlayground": "codepen",
+        "examples": [
+          {
+            "title": "Folder layout & portable relative links",
+            "language": "html",
+            "code": "<!-- Folder tree:\n  site/\n    index.html\n    pages/\n      guide.html\n    images/\n      diagram.png\n-->\n\n<!-- Inside site/index.html -->\n<a href=\"./pages/guide.html\">Read the guide</a>\n<img src=\"./images/diagram.png\" alt=\"Request flow from browser to static server\" width=\"480\" height=\"240\">\n\n<!-- Inside site/pages/guide.html -->\n<a href=\"../index.html\">Back to home</a>\n<img src=\"../images/diagram.png\" alt=\"Request flow from browser to static server\">\n\n<!-- External link in a new tab -->\n<a href=\"https://www.theodinproject.com/\" target=\"_blank\" rel=\"noopener noreferrer\">The Odin Project (opens in new tab)</a>",
+            "explanation": "Notice how site/index.html uses ./ while site/pages/guide.html steps up one level with ../ first. Adding width and height also prevents layout shift while images load."
+          }
+        ]
+      },
+      "build": {
+        "exercises": [
+          {
+            "title": "3-Page Relative-Link Notes Site",
+            "prompt": "Build a tiny 3-page site with index.html at root and two topic pages inside a pages/ subfolder, plus one image or inline SVG diagram.",
+            "steps": [
+              "Link from index.html to both pages inside pages/ using ./pages/...",
+              "Link back from each subfolder page to ../index.html and cross-link to the sibling page.",
+              "Verify every link works on python3 -m http.server 8000 with zero 404 entries in DevTools → Network."
+            ],
+            "hints": [
+              "If a link breaks from inside pages/guide.html, trace one step at a time: where am I, and how many ../ jumps reach the target?",
+              "Check exact uppercase/lowercase filenames so Linux hosts match macOS."
+            ]
+          }
+        ],
+        "odinProjects": [
+          {
+            "title": "Project: Recipes",
+            "url": "https://www.theodinproject.com/lessons/foundations-recipes",
+            "extension": "Keep all recipe detail pages inside a recipes/ subfolder and verify every back-link uses ../index.html."
+          }
+        ]
+      },
+      "verify": {
+        "criteria": [
+          "Every internal link and image loads with HTTP 200 in DevTools → Network.",
+          "Zero href or src values begin with a bare leading /.",
+          "Every meaningful <img> has accurate alt text, and any target=\"_blank\" anchor includes rel=\"noopener noreferrer\"."
+        ],
+        "commonMistakes": [
+          "Hardcoding local machine paths like /Users/name/Desktop/photo.jpg (fails on everyone else's computer and online).",
+          "Using spaces or mismatched capitalization in filenames (My Page.HTML).",
+          "Forgetting ../ when linking back up from a subfolder."
+        ]
+      },
+      "reflect": {
+        "questions": [
+          "Why does a bare leading slash /css/style.css break when hosted at https://username.github.io/my-repo/?",
+          "What makes alt text genuinely helpful vs. noisy for a screen-reader user?"
+        ]
+      },
+      "externalResources": [
+        { "title": "Links and Images (The Odin Project)", "url": "https://www.theodinproject.com/lessons/foundations-links-and-images", "source": "The Odin Project (External)" },
+        { "title": "Elements and Tags (The Odin Project)", "url": "https://www.theodinproject.com/lessons/foundations-elements-and-tags", "source": "The Odin Project (External)" }
+      ]
+    }
+  ]
+}

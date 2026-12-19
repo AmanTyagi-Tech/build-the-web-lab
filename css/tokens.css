@@ -1,0 +1,151 @@
+/* BuildLab Design System Tokens (v0.2)
+ * Palette: Warm engineering paper (light) / Graphite desk (dark)
+ * Zero external font dependencies — offline-first system typography.
+ */
+
+:root {
+  color-scheme: light;
+
+  /* Surfaces */
+  --bg-app: #f6f4ee;
+  --bg-surface: #fffdf8;
+  --bg-sidebar: #f0ede5;
+  --bg-inset: #ebe7dd;
+  --bg-code: #f2efe7;
+  --bg-hover: #e8e3d8;
+
+  /* Ink */
+  --ink-primary: #1a1916;
+  --ink-secondary: #4f4b43;
+  --ink-muted: #666158;
+  --ink-code: #1f2933;
+
+  /* Borders */
+  --border-subtle: #dcd6c9;
+  --border-strong: #bfb7a7;
+
+  /* Primary Blueprint Accent */
+  --accent: #0f5966;
+  --accent-hover: #0a424c;
+  --accent-soft: #e2eff1;
+  --accent-ink: #ffffff;
+
+  /* Semantic Status */
+  --status-done: #1f6a44;
+  --status-done-soft: #e4f1ea;
+  --status-progress: #8a5610;
+  --status-progress-soft: #f7ecdc;
+  --status-warn: #8c2d23;
+  --status-warn-soft: #f9e6e3;
+  --status-neutral: #4b525c;
+  --status-neutral-soft: #e9ecee;
+
+  /* Focus */
+  --focus-ring: #0f5966;
+
+  /* Typography */
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", "SFMono-Regular", Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+
+  /* Fluid Type Scale */
+  --text-xs: 0.78rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-md: 1.06rem;
+  --text-lg: 1.25rem;
+  --text-xl: 1.55rem;
+  --text-2xl: clamp(1.75rem, 1.4rem + 1.1vw, 2.25rem);
+
+  /* Spacing Scale (4px base rhythm) */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+
+  /* Layout Dimensions */
+  --topbar-h: 58px;
+  --sidebar-w: 276px;
+  --reading-max: 72ch;
+  --wide-max: 68rem;
+
+  /* Radii (restrained technical crispness) */
+  --radius-sm: 3px;
+  --radius-md: 6px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+
+    --bg-app: #111316;
+    --bg-surface: #181b20;
+    --bg-sidebar: #14171b;
+    --bg-inset: #20242b;
+    --bg-code: #0f1114;
+    --bg-hover: #242932;
+
+    --ink-primary: #ece9e1;
+    --ink-secondary: #b9b4a8;
+    --ink-muted: #989388;
+    --ink-code: #e4e8ec;
+
+    --border-subtle: #2b3038;
+    --border-strong: #404854;
+
+    --accent: #62b8c7;
+    --accent-hover: #83cad6;
+    --accent-soft: #173036;
+    --accent-ink: #0a1417;
+
+    --status-done: #66c28f;
+    --status-done-soft: #162e21;
+    --status-progress: #e0a958;
+    --status-progress-soft: #312512;
+    --status-warn: #ea8276;
+    --status-warn-soft: #351b19;
+    --status-neutral: #aeb6c2;
+    --status-neutral-soft: #232830;
+
+    --focus-ring: #62b8c7;
+  }
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --bg-app: #111316;
+  --bg-surface: #181b20;
+  --bg-sidebar: #14171b;
+  --bg-inset: #20242b;
+  --bg-code: #0f1114;
+  --bg-hover: #242932;
+
+  --ink-primary: #ece9e1;
+  --ink-secondary: #b9b4a8;
+  --ink-muted: #989388;
+  --ink-code: #e4e8ec;
+
+  --border-subtle: #2b3038;
+  --border-strong: #404854;
+
+  --accent: #62b8c7;
+  --accent-hover: #83cad6;
+  --accent-soft: #173036;
+  --accent-ink: #0a1417;
+
+  --status-done: #66c28f;
+  --status-done-soft: #162e21;
+  --status-progress: #e0a958;
+  --status-progress-soft: #312512;
+  --status-warn: #ea8276;
+  --status-warn-soft: #351b19;
+  --status-neutral: #aeb6c2;
+  --status-neutral-soft: #232830;
+
+  --focus-ring: #62b8c7;
+}

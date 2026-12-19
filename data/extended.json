@@ -1,0 +1,131 @@
+{
+  "schemaVersion": "1.0.0",
+  "tracks": [
+    {
+      "id": "E01",
+      "title": "Intermediate & Advanced HTML/CSS",
+      "shortTitle": "Adv. HTML/CSS",
+      "environment": "Browser-Only",
+      "advancedOptional": false,
+      "prereqs": ["S04", "S13"],
+      "summary": "SVG graphics, semantic data tables, CSS functions, animations, responsive images, and deeper layout polish.",
+      "note": "Optional depth after you can already lay out responsive pages with Flexbox and Grid.",
+      "topics": ["Inline SVG and accessible icons", "Accessible data tables", "Advanced selectors and CSS functions", "Transforms, transitions, and keyframes", "Responsive images (srcset, picture)"],
+      "resources": [
+        { "title": "SVG", "url": "https://www.theodinproject.com/lessons/node-path-intermediate-html-and-css-svg", "kind": "Lesson · TOP" },
+        { "title": "Tables", "url": "https://www.theodinproject.com/lessons/node-path-intermediate-html-and-css-tables", "kind": "Lesson · TOP" },
+        { "title": "CSS Functions", "url": "https://www.theodinproject.com/lessons/node-path-intermediate-html-and-css-css-functions", "kind": "Lesson · TOP" },
+        { "title": "Transitions", "url": "https://www.theodinproject.com/lessons/node-path-advanced-html-and-css-transitions", "kind": "Lesson · TOP" },
+        { "title": "Responsive Images", "url": "https://www.theodinproject.com/lessons/node-path-advanced-html-and-css-responsive-images", "kind": "Lesson · TOP" },
+        { "title": "Project: Homepage", "url": "https://www.theodinproject.com/lessons/node-path-advanced-html-and-css-homepage", "kind": "Project · TOP" }
+      ]
+    },
+    {
+      "id": "E02",
+      "title": "Deeper JavaScript & Build Tooling",
+      "shortTitle": "Deeper JS / Tooling",
+      "environment": "Tooling / Node Optional",
+      "advancedOptional": false,
+      "prereqs": ["S10", "S11"],
+      "summary": "Constructors, classes, OOP principles, npm, Webpack/bundlers, linting, and ECMAScript evolution.",
+      "note": "Bundlers and npm solve real scale problems later, but are deliberately skipped while mastering native browser ES modules.",
+      "topics": ["Object constructors & prototypes", "ES classes & OOP trade-offs", "npm scripts and dependency hygiene", "Webpack bundling concepts (and modern Vite context)", "Linting and formatting automation"],
+      "resources": [
+        { "title": "Object Constructors", "url": "https://www.theodinproject.com/lessons/node-path-javascript-object-constructors", "kind": "Lesson · TOP" },
+        { "title": "Classes", "url": "https://www.theodinproject.com/lessons/node-path-javascript-classes", "kind": "Lesson · TOP" },
+        { "title": "npm", "url": "https://www.theodinproject.com/lessons/node-path-javascript-npm", "kind": "Lesson · TOP" },
+        { "title": "Webpack", "url": "https://www.theodinproject.com/lessons/javascript-webpack", "kind": "Lesson · TOP" },
+        { "title": "OOP Principles", "url": "https://www.theodinproject.com/lessons/node-path-javascript-oop-principles", "kind": "Lesson · TOP" },
+        { "title": "Project: Restaurant Page", "url": "https://www.theodinproject.com/lessons/node-path-javascript-restaurant-page", "kind": "Project · TOP" },
+        { "title": "Project: Battleship", "url": "https://www.theodinproject.com/lessons/node-path-javascript-battleship", "kind": "Project · TOP" }
+      ]
+    },
+    {
+      "id": "E03",
+      "title": "Data Structures, Algorithms & CS Fundamentals",
+      "shortTitle": "CS & DSA",
+      "environment": "Browser-Only / Node",
+      "advancedOptional": false,
+      "prereqs": ["S05", "S10"],
+      "summary": "Recursion, Big-O time/space complexity, linked lists, HashMaps, binary search trees, and graph BFS.",
+      "note": "Valuable for reasoning about performance and interviews once basic JS problem solving feels comfortable.",
+      "topics": ["Recursion & base cases", "Time and space complexity", "Linked lists", "HashMaps & collision handling", "Binary Search Trees & BFS shortest path"],
+      "resources": [
+        { "title": "A Very Brief Intro to CS", "url": "https://www.theodinproject.com/lessons/javascript-a-very-brief-intro-to-cs", "kind": "Lesson · TOP" },
+        { "title": "Recursive Methods", "url": "https://www.theodinproject.com/lessons/javascript-recursive-methods", "kind": "Lesson · TOP" },
+        { "title": "Project: Recursion", "url": "https://www.theodinproject.com/lessons/javascript-recursion", "kind": "Project · TOP" },
+        { "title": "Time Complexity", "url": "https://www.theodinproject.com/lessons/javascript-time-complexity", "kind": "Lesson · TOP" },
+        { "title": "Project: Linked Lists", "url": "https://www.theodinproject.com/lessons/javascript-linked-lists", "kind": "Project · TOP" },
+        { "title": "Project: HashMap", "url": "https://www.theodinproject.com/lessons/javascript-hashmap", "kind": "Project · TOP" },
+        { "title": "Project: Binary Search Trees", "url": "https://www.theodinproject.com/lessons/javascript-binary-search-trees", "kind": "Project · TOP" },
+        { "title": "Project: Knights Travails", "url": "https://www.theodinproject.com/lessons/javascript-knights-travails", "kind": "Project · TOP" }
+      ]
+    },
+    {
+      "id": "E04",
+      "title": "Deeper Testing & Quality Engineering",
+      "shortTitle": "Deeper Testing",
+      "environment": "Tooling / Node Optional",
+      "advancedOptional": false,
+      "prereqs": ["S11", "E02"],
+      "summary": "Mocking, DOM integration tests, end-to-end browser automation, and CI verification habits.",
+      "note": "Start with simple pure-function unit assertions in S11 before adopting mocks and E2E suites.",
+      "topics": ["Test doubles & mocking boundaries", "DOM integration testing", "End-to-end test planning", "Running checks in GitHub Actions"],
+      "resources": [
+        { "title": "More Testing", "url": "https://www.theodinproject.com/lessons/node-path-javascript-more-testing", "kind": "Lesson · TOP" },
+        { "title": "Project: Battleship", "url": "https://www.theodinproject.com/lessons/node-path-javascript-battleship", "kind": "Project · TOP" }
+      ]
+    },
+    {
+      "id": "E05",
+      "title": "Intermediate Git & Team Collaboration",
+      "shortTitle": "Intermediate Git",
+      "environment": "Local Git",
+      "advancedOptional": false,
+      "prereqs": ["S12"],
+      "summary": "History rewriting, rebasing vs. merging, PR review etiquette, git bisect, and open-source workflows.",
+      "note": "Builds on the core commit/branch/PR workflow practiced throughout the Fast Track.",
+      "topics": ["Git object & commit graph mental model", "Rebase vs. merge trade-offs", "Bisecting regressions", "Clean release tagging"],
+      "resources": [
+        { "title": "A Deeper Look at Git", "url": "https://www.theodinproject.com/lessons/javascript-a-deeper-look-at-git", "kind": "Lesson · TOP" },
+        { "title": "Using Git in the Real World", "url": "https://www.theodinproject.com/lessons/javascript-using-git-in-the-real-world", "kind": "Lesson · TOP" }
+      ]
+    },
+    {
+      "id": "E06",
+      "title": "Frontend Frameworks (React)",
+      "shortTitle": "React (Opt.)",
+      "environment": "Advanced / Optional (Node + npm)",
+      "advancedOptional": true,
+      "prereqs": ["S10", "S11", "E02"],
+      "summary": "Component architecture, JSX, props, state, side effects, routing, testing, and Context/reducers.",
+      "note": "Explicitly optional for BuildLab's browser core. Learning vanilla DOM and state management first ensures frameworks solve problems you genuinely recognize.",
+      "topics": ["Components, JSX & unidirectional data flow", "State & effects lifecycle", "Client-side routing", "Component testing & state reducers"],
+      "resources": [
+        { "title": "React Course Overview", "url": "https://www.theodinproject.com/paths/full-stack-javascript/courses/react", "kind": "Course · TOP" },
+        { "title": "Project: CV Application", "url": "https://www.theodinproject.com/lessons/node-path-react-new-cv-application", "kind": "Project · TOP" },
+        { "title": "Project: Memory Card", "url": "https://www.theodinproject.com/lessons/node-path-react-new-memory-card", "kind": "Project · TOP" },
+        { "title": "Project: Shopping Cart", "url": "https://www.theodinproject.com/lessons/node-path-react-new-shopping-cart", "kind": "Project · TOP" }
+      ]
+    },
+    {
+      "id": "E07",
+      "title": "Full-Stack, Databases & Backend",
+      "shortTitle": "Backend & DB (Opt.)",
+      "environment": "Advanced / Optional (Server + DB)",
+      "advancedOptional": true,
+      "prereqs": ["S09", "S12", "E02"],
+      "summary": "Relational databases, SQL, Node.js, Express, PostgreSQL, authentication, ORMs, REST APIs, and API security.",
+      "note": "Requires server-side execution and database tooling. Not required for building or deploying static browser applications with BuildLab.",
+      "topics": ["Relational schemas & SQL queries", "Node.js & Express routing/controllers", "Authentication & API security", "Server-backed deployment & testing"],
+      "resources": [
+        { "title": "Databases Course Overview", "url": "https://www.theodinproject.com/paths/full-stack-javascript/courses/databases", "kind": "Course · TOP" },
+        { "title": "Project: SQL Zoo", "url": "https://www.theodinproject.com/lessons/node-path-databases-sql-zoo", "kind": "Project · TOP" },
+        { "title": "NodeJS Course Overview", "url": "https://www.theodinproject.com/paths/full-stack-javascript/courses/nodejs", "kind": "Course · TOP" },
+        { "title": "Project: Inventory Application", "url": "https://www.theodinproject.com/lessons/node-path-nodejs-inventory-application", "kind": "Project · TOP" },
+        { "title": "Project: Blog API", "url": "https://www.theodinproject.com/lessons/node-path-nodejs-blog-api", "kind": "Project · TOP" },
+        { "title": "Project: Odin-Book", "url": "https://www.theodinproject.com/lessons/node-path-nodejs-odin-book", "kind": "Project · TOP" }
+      ]
+    }
+  ]
+}

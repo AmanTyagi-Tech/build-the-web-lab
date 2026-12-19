@@ -1,0 +1,192 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "S01",
+  "mode": "fast-track",
+  "title": "Getting Started with Web Development",
+  "summary": "Build a clear mental model of how browsers load web pages, set up a lightweight local workspace with Git, and run a zero-install static server.",
+  "prerequisites": { "required": [], "recommended": [] },
+  "estimatedScope": "2 focused sessions",
+  "learningObjectives": [
+    "Trace what happens between entering a URL and seeing a rendered page",
+    "Navigate project folders reliably with 5 core terminal commands",
+    "Initialize a local Git repository and record meaningful commits",
+    "Serve a local HTML file over HTTP using Python's built-in server"
+  ],
+  "essentialConcepts": [
+    "Client-server HTTP request/response cycle",
+    "Separation of HTML (structure), CSS (presentation), and JS (behavior)",
+    "Files, folders, and relative paths",
+    "Essential terminal commands (pwd, ls, cd, mkdir, touch)",
+    "Git basics: init, status, add, commit, diff"
+  ],
+  "whatCanBePostponed": [
+    "DNS zone records, TLS certificate internals, and HTTP/3 framing",
+    "Customizing shell themes, dotfiles, aliases, or Vim keybindings",
+    "Installing Node.js, npm, databases, or virtual machines for browser fundamentals",
+    "Git rebasing, cherry-picking, and submodules"
+  ],
+  "lessons": [
+    {
+      "id": "S01-L01",
+      "title": "How the Web Works & Your Local Environment",
+      "summary": "Connect URLs, browsers, files, and your local editor so nothing about loading a webpage feels like magic.",
+      "tags": ["web", "http", "url", "environment", "terminal", "setup", "server"],
+      "understand": {
+        "paragraphs": [
+          "Every webpage starts as plain text files stored on a computer (a server). When you type an address like https://example.com/notes/index.html, your browser (the client) sends an HTTP request across the network. The server responds with an HTML file, which the browser reads top to bottom and uses to request any linked CSS stylesheets, JavaScript files, and images.",
+          "Those three technologies stay intentionally separate: HTML gives content meaning and structure, CSS controls visual layout and styling, and JavaScript adds interactivity and state. You can build real, useful software with just those three plain-text file types.",
+          "On your own machine, you do not need a heavy toolchain to begin. You need three things: a code editor (such as VS Code), a modern browser with DevTools openable via Cmd+Option+I (macOS) or F12 (Windows/Linux), and a terminal for moving between folders and running Git."
+        ],
+        "visual": {
+          "type": "flow",
+          "nodes": ["URL in Browser", "HTTP Request", "Static Files (HTML/CSS/JS)", "Browser Parse & Render"],
+          "caption": "Even a local static server follows the exact same request/response loop as a production site on GitHub Pages."
+        },
+        "keyPoints": [
+          "Paths are case-sensitive on Linux hosts (GitHub Pages): Index.html and index.html are different files there, even if macOS treats them the same.",
+          "Opening HTML directly via file:// works for basic pages, but blocks ES modules and fetch() later — so get comfortable running a tiny local HTTP server early.",
+          "BuildLab itself runs with zero backend, zero database, and zero npm installs."
+        ],
+        "postpone": [
+          "Virtual machines or dual-booting Linux if you already have a working macOS terminal.",
+          "Installing Node.js, React, Docker, or database servers — none are needed for S01–S10."
+        ]
+      },
+      "experiment": {
+        "intro": "Run these five safe terminal commands in a fresh practice folder to build muscle memory for inspecting locations and serving a file over HTTP.",
+        "recommendedPlayground": "mdn-playground",
+        "examples": [
+          {
+            "title": "Workspace check & local static server",
+            "language": "bash",
+            "code": "# 1. Check where you are and what is here\npwd\nls -la\n\n# 2. Create a scratch practice folder and move into it\nmkdir -p web-practice\ncd web-practice\n\n# 3. Create a starter page\nprintf '<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\"><title>Test</title></head><body><h1>It works locally.</h1></body></html>\\n' > index.html\n\n# 4. Serve the current folder over HTTP (Ctrl+C to stop)\npython3 -m http.server 8000",
+            "explanation": "Open http://localhost:8000/ in your browser, then open DevTools → Network tab and refresh once. You will see the browser request index.html and receive status 200."
+          }
+        ]
+      },
+      "build": {
+        "exercises": [
+          {
+            "title": "Map a Real Webpage Request",
+            "prompt": "Open any simple documentation page (such as BuildLab itself) with DevTools → Network tab open and reload. Record the first 4 requests the browser makes.",
+            "steps": [
+              "Note each file's name, type (document, stylesheet, script, fetch/json), and HTTP status code.",
+              "Sketch one line explaining why the browser knew to request the CSS and JS files after receiving index.html.",
+              "Close the Network tab and write one sentence describing the difference between opening index.html via file:// vs. http://localhost:8000/."
+            ],
+            "hints": [
+              "Check the 'Type' column in DevTools → Network. Look for 'document' first, then 'stylesheet' and 'script'.",
+              "If the list looks blank after opening DevTools, reload the page while the Network tab stays open."
+            ]
+          }
+        ],
+        "odinProjects": []
+      },
+      "verify": {
+        "criteria": [
+          "I can move into and out of a folder using cd, check location with pwd, and list files with ls -la.",
+          "I can launch python3 -m http.server 8000, view the page at http://localhost:8000/, and stop the server cleanly with Ctrl+C.",
+          "I can open browser DevTools and locate both the Console and Network tabs."
+        ],
+        "commonMistakes": [
+          "Leaving a file unsaved in the editor and wondering why refreshing the browser shows no change.",
+          "Running python3 -m http.server from the wrong parent folder instead of the folder containing index.html.",
+          "Spending several days picking editor themes or extensions before writing a single line of HTML."
+        ]
+      },
+      "reflect": {
+        "questions": [
+          "In your own words, why is a browser called a client and GitHub Pages called a static server?",
+          "Which terminal command still feels fuzzy, and what small task would make it automatic?"
+        ]
+      },
+      "externalResources": [
+        { "title": "How Does the Web Work? (The Odin Project)", "url": "https://www.theodinproject.com/lessons/foundations-how-does-the-web-work", "source": "The Odin Project (External)" },
+        { "title": "Command Line Basics (The Odin Project)", "url": "https://www.theodinproject.com/lessons/foundations-command-line-basics", "source": "The Odin Project (External)" },
+        { "title": "Text Editors (The Odin Project)", "url": "https://www.theodinproject.com/lessons/foundations-text-editors", "source": "The Odin Project (External)" },
+        { "title": "Introduction to Web Development (The Odin Project)", "url": "https://www.theodinproject.com/lessons/foundations-introduction-to-web-development", "source": "The Odin Project (External)" }
+      ]
+    },
+    {
+      "id": "S01-L02",
+      "title": "Git Foundations: Snapshots & Safe Checkpoints",
+      "summary": "Track every small working change from day one so experimenting never feels risky.",
+      "tags": ["git", "commits", "version-control", "diff", "status", "setup"],
+      "understand": {
+        "paragraphs": [
+          "Git is a local history log for a project folder. Instead of saving final-v2-really-final.zip copies, you take deliberate, labeled snapshots called commits. Whenever an experiment breaks your app, you can inspect exactly what changed line by line and step back safely.",
+          "Think of Git as having three areas: your Working Tree (the files you are currently editing), the Staging Area (the exact edits you pick to include in the next snapshot), and the Commit History (the saved checkpoints).",
+          "We introduce Git here in S01 — not at the end — because committing after every small working exercise builds effortless safety long before you touch branches or GitHub Pull Requests in S12."
+        ],
+        "visual": {
+          "type": "flow",
+          "nodes": ["Working Tree (edit)", "git add (stage)", "git commit (snapshot)", "git log / git diff"],
+          "caption": "Every safe checkpoint follows this short rhythm. Always read git status and git diff before committing."
+        },
+        "keyPoints": [
+          "Initialize Git inside ONE specific project folder — never in your home directory or a shared parent folder like Projects Created with AI.",
+          "A good commit message explains WHAT changed and WHY in one concise line (e.g., 'feat: add semantic header to notes page').",
+          "Keep .gitignore ready early so OS junk (.DS_Store) and secrets (.env) never enter history."
+        ],
+        "postpone": [
+          "Branching strategies, rebasing, stash stacks, and pull request conflicts (revisited in S12).",
+          "Git internals (SHA hashes, blob objects, reflogs)."
+        ]
+      },
+      "experiment": {
+        "intro": "Configure your Git identity once, initialize your practice folder, and watch how status and diff change between editing, staging, and committing.",
+        "recommendedPlayground": "mdn-playground",
+        "examples": [
+          {
+            "title": "First-time Git setup & daily checkpoint loop",
+            "language": "bash",
+            "code": "# One-time identity check\ngit config --global user.name\ngit config --global user.email\n\n# Inside your dedicated project folder ONLY\ngit init -b main\n\n# Daily safety loop\ngit status\ngit diff\ngit add index.html\ngit commit -m \"feat: add starter index page\"\ngit log --oneline",
+            "explanation": "Notice git diff shows unstaged edits; after running git add, use git diff --staged to verify the exact lines entering the commit."
+          }
+        ]
+      },
+      "build": {
+        "exercises": [
+          {
+            "title": "Two-Commit Practice Log",
+            "prompt": "Inside your web-practice folder, initialize Git, add a README.md describing one learning goal, and make two distinct, cleanly worded commits.",
+            "steps": [
+              "Run git status before your first commit to confirm no stray files are tracked.",
+              "Edit the <h1> text in index.html, run git diff, and read the red (-) and green (+) lines.",
+              "Stage and commit the second change with a clear message, then verify both appear in git log --oneline."
+            ],
+            "hints": [
+              "If git tells you 'not a git repository', double-check your current folder with pwd.",
+              "Never run git add . blindly before running git status first."
+            ]
+          }
+        ],
+        "odinProjects": []
+      },
+      "verify": {
+        "criteria": [
+          "My practice repository has its own .git folder, and its parent directory does NOT.",
+          "git status reports 'nothing to commit, working tree clean' after my second commit.",
+          "I can read git diff output and explain what a '-' line and '+' line represent."
+        ],
+        "commonMistakes": [
+          "Running git init in ~/Desktop or ~/Documents, accidentally tracking unrelated personal files.",
+          "Writing vague commit messages like 'update' or 'fix stuff' that hide what changed.",
+          "Committing an API key or .env file — deleting it in a later commit does NOT remove it from Git history."
+        ]
+      },
+      "reflect": {
+        "questions": [
+          "Why does Git have a staging area between editing a file and committing it?",
+          "How does taking small commits change how safe you feel trying unfamiliar code?"
+        ]
+      },
+      "externalResources": [
+        { "title": "Setting up Git (The Odin Project)", "url": "https://www.theodinproject.com/lessons/foundations-setting-up-git", "source": "The Odin Project (External)" },
+        { "title": "Introduction to Git (The Odin Project)", "url": "https://www.theodinproject.com/lessons/foundations-introduction-to-git", "source": "The Odin Project (External)" },
+        { "title": "Git Basics (The Odin Project)", "url": "https://www.theodinproject.com/lessons/foundations-git-basics", "source": "The Odin Project (External)" },
+        { "title": "Commit Messages (The Odin Project)", "url": "https://www.theodinproject.com/lessons/foundations-commit-messages", "source": "The Odin Project (External)" }
+      ]
+    }
+  ]
+}

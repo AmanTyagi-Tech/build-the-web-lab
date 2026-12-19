@@ -1,0 +1,139 @@
+{
+  "schemaVersion": "1.0.0",
+  "appVersion": "0.2.0",
+  "name": "BuildLab",
+  "repository": "build-the-web-lab",
+  "license": {
+    "code": "MIT",
+    "originalContent": "CC-BY-4.0",
+    "externalOdin": "CC-BY-NC-SA-4.0"
+  },
+  "stages": [
+    {
+      "id": "S01",
+      "title": "Getting Started with Web Development",
+      "shortTitle": "Getting Started",
+      "summary": "How the web works, terminal basics, editor & Git setup, and running a local static server.",
+      "prereqs": [],
+      "ready": true,
+      "file": "stages/s01.json"
+    },
+    {
+      "id": "S02",
+      "title": "HTML Fundamentals and Semantics",
+      "shortTitle": "HTML & Semantics",
+      "summary": "Document structure, semantic landmarks, headings, lists, links, images, and relative paths.",
+      "prereqs": ["S01"],
+      "ready": true,
+      "file": "stages/s02.json"
+    },
+    {
+      "id": "S03",
+      "title": "CSS Fundamentals",
+      "shortTitle": "CSS Fundamentals",
+      "summary": "Cascade, specificity, box model, units, typography, and design tokens with custom properties.",
+      "prereqs": ["S02"],
+      "ready": true,
+      "file": "stages/s03.json"
+    },
+    {
+      "id": "S04",
+      "title": "Layout and Responsive Design",
+      "shortTitle": "Layout & Responsive",
+      "summary": "Flexbox (1D), CSS Grid (2D), fluid sizing, positioning basics, and mobile-first media queries.",
+      "prereqs": ["S03"],
+      "ready": true,
+      "file": "stages/s04.json"
+    },
+    {
+      "id": "S05",
+      "title": "JavaScript Fundamentals",
+      "shortTitle": "JS Fundamentals",
+      "summary": "Values, conditionals, functions, problem decomposition, arrays, loops, objects, and reading errors.",
+      "prereqs": ["S01"],
+      "ready": true,
+      "file": "stages/s05.json"
+    },
+    {
+      "id": "S06",
+      "title": "DOM Manipulation and Events",
+      "shortTitle": "DOM & Events",
+      "summary": "Querying and creating nodes safely, event delegation, and keeping state separate from HTML.",
+      "prereqs": ["S02", "S05"],
+      "ready": true,
+      "file": "stages/s06.json"
+    },
+    {
+      "id": "S07",
+      "title": "Forms and Browser APIs",
+      "shortTitle": "Forms & APIs",
+      "summary": "Accessible forms, Constraint Validation, Clipboard, URL hash, Blob downloads, and native disclosures.",
+      "prereqs": ["S02", "S04", "S06"],
+      "ready": false,
+      "file": null
+    },
+    {
+      "id": "S08",
+      "title": "Local Storage and JSON",
+      "shortTitle": "Storage & JSON",
+      "summary": "Serializing state safely, versioned localStorage schemas, recovery, and JSON backup import/export.",
+      "prereqs": ["S05", "S06"],
+      "ready": false,
+      "file": null
+    },
+    {
+      "id": "S09",
+      "title": "Asynchronous JavaScript and Fetch API",
+      "shortTitle": "Async & Fetch",
+      "summary": "Promises, async/await, checking response.ok, loading/error states, and CORS awareness.",
+      "prereqs": ["S05", "S06", "S08"],
+      "ready": false,
+      "file": null
+    },
+    {
+      "id": "S10",
+      "title": "Modular Code and Application Organization",
+      "shortTitle": "Modules & Structure",
+      "summary": "Native ES modules, separating data/state/UI, factory functions, and avoiding circular imports.",
+      "prereqs": ["S06", "S08"],
+      "ready": false,
+      "file": null
+    },
+    {
+      "id": "S11",
+      "title": "Debugging and Testing",
+      "shortTitle": "Debug & Testing",
+      "summary": "DevTools breakpoints, systematic bug isolation, unit testing edge cases, and smoke checklists.",
+      "prereqs": ["S05", "S06"],
+      "ready": false,
+      "file": null
+    },
+    {
+      "id": "S12",
+      "title": "Git and GitHub Workflow",
+      "shortTitle": "Git & GitHub",
+      "summary": "Branches, diffs, remotes, Pull Request self-review, merge conflicts, and history safety.",
+      "prereqs": ["S01"],
+      "ready": false,
+      "file": null
+    },
+    {
+      "id": "S13",
+      "title": "Accessibility and Security Fundamentals",
+      "shortTitle": "A11y & Security",
+      "summary": "WCAG 2.2 AA basics, keyboard UX, XSS prevention, safe links, sandbox isolation, and CSP.",
+      "prereqs": ["S02", "S04", "S06", "S07"],
+      "ready": false,
+      "file": null
+    },
+    {
+      "id": "S14",
+      "title": "Deployment of Browser Applications",
+      "shortTitle": "Deployment",
+      "summary": "GitHub Pages static hosting, subpath relative links, HTTPS verification, and release checklists.",
+      "prereqs": ["S04", "S06", "S12", "S13"],
+      "ready": false,
+      "file": null
+    }
+  ]
+}

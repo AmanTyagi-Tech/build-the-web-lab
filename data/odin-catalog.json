@@ -1,0 +1,1909 @@
+{
+  "schemaVersion": "1.0.0",
+  "verifiedAt": "2026-12-19",
+  "licenseNotice": "External link-and-reference metadata only. The Odin Project curriculum is licensed separately under CC BY-NC-SA 4.0 (Erik Trautman & contributors).",
+  "items": [
+    {
+      "id": "ODIN-FND-01",
+      "title": "How This Course Will Work",
+      "kind": "lesson",
+      "path": "Foundations",
+      "section": "Introduction",
+      "url": "https://www.theodinproject.com/lessons/foundations-how-this-course-will-work",
+      "stageIds": [
+        "S01"
+      ],
+      "extendedIds": [],
+      "mappingNote": "S01 (Core)",
+      "verifiedAt": "2026-12-19",
+      "source": "The Odin Project (External \u2014 CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "ODIN-FND-02",
+      "title": "Introduction to Web Development",
+      "kind": "lesson",
+      "path": "Foundations",
+      "section": "Introduction",
+      "url": "https://www.theodinproject.com/lessons/foundations-introduction-to-web-development",
+      "stageIds": [
+        "S01"
+      ],
+      "extendedIds": [],
+      "mappingNote": "S01 (Core)",
+      "verifiedAt": "2026-12-19",
+      "source": "The Odin Project (External \u2014 CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "ODIN-FND-03",
+      "title": "Motivation and Mindset",
+      "kind": "lesson",
+      "path": "Foundations",
+      "section": "Introduction",
+      "url": "https://www.theodinproject.com/lessons/foundations-motivation-and-mindset",
+      "stageIds": [
+        "S01"
+      ],
+      "extendedIds": [],
+      "mappingNote": "S01 (Recommended)",
+      "verifiedAt": "2026-12-19",
+      "source": "The Odin Project (External \u2014 CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "ODIN-FND-04",
+      "title": "Asking For Help",
+      "kind": "lesson",
+      "path": "Foundations",
+      "section": "Introduction",
+      "url": "https://www.theodinproject.com/lessons/foundations-asking-for-help",
+      "stageIds": [
+        "S01"
+      ],
+      "extendedIds": [],
+      "mappingNote": "S01, AI-01 (Rec.)",
+      "verifiedAt": "2026-12-19",
+      "source": "The Odin Project (External \u2014 CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "ODIN-FND-05",
+      "title": "Join the Odin Community",
+      "kind": "lesson",
+      "path": "Foundations",
+      "section": "Introduction",
+      "url": "https://www.theodinproject.com/lessons/foundations-join-the-odin-community",
+      "stageIds": [],
+      "extendedIds": [],
+      "mappingNote": "Optional",
+      "verifiedAt": "2026-12-19",
+      "source": "The Odin Project (External \u2014 CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "ODIN-FND-06",
+      "title": "How Does the Web Work?",
+      "kind": "lesson",
+      "path": "Foundations",
+      "section": "Prerequisites",
+      "url": "https://www.theodinproject.com/lessons/foundations-how-does-the-web-work",
+      "stageIds": [
+        "S01"
+      ],
+      "extendedIds": [],
+      "mappingNote": "S01 (Core)",
+      "verifiedAt": "2026-12-19",
+      "source": "The Odin Project (External \u2014 CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "ODIN-FND-07",
+      "title": "Installations",
+      "kind": "lesson",
+      "path": "Foundations",
+      "section": "Prerequisites",
+      "url": "https://www.theodinproject.com/lessons/foundations-installations",
+      "stageIds": [
+        "S01"
+      ],
+      "extendedIds": [],
+      "mappingNote": "S01 (Optional on macOS)",
+      "verifiedAt": "2026-12-19",
+      "source": "The Odin Project (External \u2014 CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "ODIN-FND-08",
+      "title": "Text Editors",
+      "kind": "lesson",
+      "path": "Foundations",
+      "section": "Prerequisites",
+      "url": "https://www.theodinproject.com/lessons/foundations-text-editors",
+      "stageIds": [
+        "S01"
+      ],
+      "extendedIds": [],
+      "mappingNote": "S01 (Core)",
+      "verifiedAt": "2026-12-19",
+      "source": "The Odin Project (External \u2014 CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "ODIN-FND-09",
+      "title": "Command Line Basics",
+      "kind": "lesson",
+      "path": "Foundations",
+      "section": "Prerequisites",
+      "url": "https://www.theodinproject.com/lessons/foundations-command-line-basics",
+      "stageIds": [
+        "S01"
+      ],
+      "extendedIds": [],
+      "mappingNote": "S01 (Core)",
+      "verifiedAt": "2026-12-19",
+      "source": "The Odin Project (External \u2014 CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "ODIN-FND-10",
+      "title": "Setting up Git",
+      "kind": "lesson",
+      "path": "Foundations",
+      "section": "Prerequisites",
+      "url": "https://www.theodinproject.com/lessons/foundations-setting-up-git",
+      "stageIds": [
+        "S01"
+      ],
+      "extendedIds": [],
+      "mappingNote": "S01 (Core)",
+      "verifiedAt": "2026-12-19",
+      "source": "The Odin Project (External \u2014 CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "ODIN-FND-11",
+      "title": "Introduction to Git",
+      "kind": "lesson",
+      "path": "Foundations",
+      "section": "Git Basics",
+      "url": "https://www.theodinproject.com/lessons/foundations-introduction-to-git",
+      "stageIds": [
+        "S01",
+        "S12"
+      ],
+      "extendedIds": [],
+      "mappingNote": "S01, S12 (Core)",
+      "verifiedAt": "2026-12-19",
+      "source": "The Odin Project (External \u2014 CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "ODIN-FND-12",
+      "title": "Git Basics",
+      "kind": "lesson",
+      "path": "Foundations",
+      "section": "Git Basics",
+      "url": "https://www.theodinproject.com/lessons/foundations-git-basics",
+      "stageIds": [
+        "S01",
+        "S12"
+      ],
+      "extendedIds": [],
+      "mappingNote": "S01, S12 (Core)",
+      "verifiedAt": "2026-12-19",
+      "source": "The Odin Project (External \u2014 CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "ODIN-FND-13",
+      "title": "Introduction to HTML and CSS",
+      "kind": "lesson",
+      "path": "Foundations",
+      "section": "HTML Foundations",
+      "url": "https://www.theodinproject.com/lessons/foundations-introduction-to-html-and-css",
+      "stageIds": [
+        "S02"
+      ],
+      "extendedIds": [],
+      "mappingNote": "S02 (Core)",
+      "verifiedAt": "2026-12-19",
+      "source": "The Odin Project (External \u2014 CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "ODIN-FND-14",
+      "title": "Elements and Tags",
+      "kind": "lesson",
+      "path": "Foundations",
+      "section": "HTML Foundations",
+      "url": "https://www.theodinproject.com/lessons/foundations-elements-and-tags",
+      "stageIds": [
+        "S02"
+      ],
+      "extendedIds": [],
+      "mappingNote": "S02 (Core)",
+      "verifiedAt": "2026-12-19",
+      "source": "The Odin Project (External \u2014 CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "ODIN-FND-15",
+      "title": "HTML Boilerplate",
+      "kind": "lesson",
+      "path": "Foundations",
+      "section": "HTML Foundations",
+      "url": "https://www.theodinproject.com/lessons/foundations-html-boilerplate",
+      "stageIds": [
+        "S02"
+      ],
+      "extendedIds": [],
+      "mappingNote": "S02 (Core)",
+      "verifiedAt": "2026-12-19",
+      "source": "The Odin Project (External \u2014 CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "ODIN-FND-16",
+      "title": "Working with Text",
+      "kind": "lesson",
+      "path": "Foundations",
+      "section": "HTML Foundations",
+      "url": "https://www.theodinproject.com/lessons/foundations-working-with-text",
+      "stageIds": [
+        "S02"
+      ],
+      "extendedIds": [],
+      "mappingNote": "S02 (Core)",
+      "verifiedAt": "2026-12-19",
+      "source": "The Odin Project (External \u2014 CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "ODIN-FND-17",
+      "title": "Lists",
+      "kind": "lesson",
+      "path": "Foundations",
+      "section": "HTML Foundations",
+      "url": "https://www.theodinproject.com/lessons/foundations-lists",
+      "stageIds": [
+        "S02"
+      ],
+      "extendedIds": [],
+      "mappingNote": "S02 (Core)",
+      "verifiedAt": "2026-12-19",
+      "source": "The Odin Project (External \u2014 CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "ODIN-FND-18",
+      "title": "Links and Images",
+      "kind": "lesson",
+      "path": "Foundations",
+      "section": "HTML Foundations",
+      "url": "https://www.theodinproject.com/lessons/foundations-links-and-images",
+      "stageIds": [
+        "S02"
+      ],
+      "extendedIds": [],
+      "mappingNote": "S02 (Core)",
+      "verifiedAt": "2026-12-19",
+      "source": "The Odin Project (External \u2014 CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "ODIN-FND-19",
+      "title": "Commit Messages",
+      "kind": "lesson",
+      "path": "Foundations",
+      "section": "HTML Foundations",
+      "url": "https://www.theodinproject.com/lessons/foundations-commit-messages",
+      "stageIds": [
+        "S01",
+        "S12"
+      ],
+      "extendedIds": [],
+      "mappingNote": "S01, S12 (Core)",
+      "verifiedAt": "2026-12-19",
+      "source": "The Odin Project (External \u2014 CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "ODIN-FND-20",
+      "title": "Project: Recipes",
+      "kind": "project",
+      "path": "Foundations",
+      "section": "HTML Foundations",
+      "url": "https://www.theodinproject.com/lessons/foundations-recipes",
+      "stageIds": [
+        "S02"
+      ],
+      "extendedIds": [],
+      "mappingNote": "S02 (PRJ-FND-01)",
+      "verifiedAt": "2026-12-19",
+      "source": "The Odin Project (External \u2014 CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "ODIN-FND-21",
+      "title": "Intro to CSS",
+      "kind": "lesson",
+      "path": "Foundations",
+      "section": "CSS Foundations",
+      "url": "https://www.theodinproject.com/lessons/foundations-intro-to-css",
+      "stageIds": [
+        "S03"
+      ],
+      "extendedIds": [],
+      "mappingNote": "S03 (Core)",
+      "verifiedAt": "2026-12-19",
+      "source": "The Odin Project (External \u2014 CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "ODIN-FND-22",
+      "title": "The Cascade",
+      "kind": "lesson",
+      "path": "Foundations",
+      "section": "CSS Foundations",
+      "url": "https://www.theodinproject.com/lessons/foundations-the-cascade",
+      "stageIds": [
+        "S03"
+      ],
+      "extendedIds": [],
+      "mappingNote": "S03 (Core)",
+      "verifiedAt": "2026-12-19",
+      "source": "The Odin Project (External \u2014 CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "ODIN-FND-23",
+      "title": "Inspecting HTML and CSS",
+      "kind": "lesson",
+      "path": "Foundations",
+      "section": "CSS Foundations",
+      "url": "https://www.theodinproject.com/lessons/foundations-inspecting-html-and-css",
+      "stageIds": [
+        "S03"
+      ],
+      "extendedIds": [],
+      "mappingNote": "S03 (Core)",
+      "verifiedAt": "2026-12-19",
+      "source": "The Odin Project (External \u2014 CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "ODIN-FND-24",
+      "title": "The Box Model",
+      "kind": "lesson",
+      "path": "Foundations",
+      "section": "CSS Foundations",
+      "url": "https://www.theodinproject.com/lessons/foundations-the-box-model",
+      "stageIds": [
+        "S03"
+      ],
+      "extendedIds": [],
+      "mappingNote": "S03 (Core)",
+      "verifiedAt": "2026-12-19",
+      "source": "The Odin Project (External \u2014 CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "ODIN-FND-25",
+      "title": "Block and Inline",
+      "kind": "lesson",
+      "path": "Foundations",
+      "section": "CSS Foundations",
+      "url": "https://www.theodinproject.com/lessons/foundations-block-and-inline",
+      "stageIds": [
+        "S03"
+      ],
+      "extendedIds": [],
+      "mappingNote": "S03 (Core)",
+      "verifiedAt": "2026-12-19",
+      "source": "The Odin Project (External \u2014 CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "ODIN-FND-26",
+      "title": "Introduction to Flexbox",
+      "kind": "lesson",
+      "path": "Foundations",
+      "section": "Flexbox",
+      "url": "https://www.theodinproject.com/lessons/foundations-introduction-to-flexbox",
+      "stageIds": [
+        "S04"
+      ],
+      "extendedIds": [],
+      "mappingNote": "S04 (Core)",
+      "verifiedAt": "2026-12-19",
+      "source": "The Odin Project (External \u2014 CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "ODIN-FND-27",
+      "title": "Growing and Shrinking",
+      "kind": "lesson",
+      "path": "Foundations",
+      "section": "Flexbox",
+      "url": "https://www.theodinproject.com/lessons/foundations-growing-and-shrinking",
+      "stageIds": [
+        "S04"
+      ],
+      "extendedIds": [],
+      "mappingNote": "S04 (Core)",
+      "verifiedAt": "2026-12-19",
+      "source": "The Odin Project (External \u2014 CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "ODIN-FND-28",
+      "title": "Axes",
+      "kind": "lesson",
+      "path": "Foundations",
+      "section": "Flexbox",
+      "url": "https://www.theodinproject.com/lessons/foundations-axes",
+      "stageIds": [
+        "S04"
+      ],
+      "extendedIds": [],
+      "mappingNote": "S04 (Core)",
+      "verifiedAt": "2026-12-19",
+      "source": "The Odin Project (External \u2014 CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "ODIN-FND-29",
+      "title": "Alignment",
+      "kind": "lesson",
+      "path": "Foundations",
+      "section": "Flexbox",
+      "url": "https://www.theodinproject.com/lessons/foundations-alignment",
+      "stageIds": [
+        "S04"
+      ],
+      "extendedIds": [],
+      "mappingNote": "S04 (Core)",
+      "verifiedAt": "2026-12-19",
+      "source": "The Odin Project (External \u2014 CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "ODIN-FND-30",
+      "title": "Project: Landing Page",
+      "kind": "project",
+      "path": "Foundations",
+      "section": "Flexbox",
+      "url": "https://www.theodinproject.com/lessons/foundations-landing-page",
+      "stageIds": [
+        "S04"
+      ],
+      "extendedIds": [],
+      "mappingNote": "S04 (PRJ-FND-02)",
+      "verifiedAt": "2026-12-19",
+      "source": "The Odin Project (External \u2014 CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "ODIN-FND-31",
+      "title": "Variables and Operators",
+      "kind": "lesson",
+      "path": "Foundations",
+      "section": "JavaScript Basics",
+      "url": "https://www.theodinproject.com/lessons/foundations-variables-and-operators",
+      "stageIds": [
+        "S05"
+      ],
+      "extendedIds": [],
+      "mappingNote": "S05 (Core)",
+      "verifiedAt": "2026-12-19",
+      "source": "The Odin Project (External \u2014 CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "ODIN-FND-32",
+      "title": "Installing Node.js",
+      "kind": "lesson",
+      "path": "Foundations",
+      "section": "JavaScript Basics",
+      "url": "https://www.theodinproject.com/lessons/foundations-installing-node-js",
+      "stageIds": [
+        "S05"
+      ],
+      "extendedIds": [
+        "E02",
+        "E06",
+        "E07"
+      ],
+      "mappingNote": "S05 (Optional; req. in E02/E06/E07)",
+      "verifiedAt": "2026-12-19",
+      "source": "The Odin Project (External \u2014 CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "ODIN-FND-33",
+      "title": "Data Types and Conditionals",
+      "kind": "lesson",
+      "path": "Foundations",
+      "section": "JavaScript Basics",
+      "url": "https://www.theodinproject.com/lessons/foundations-data-types-and-conditionals",
+      "stageIds": [
+        "S05"
+      ],
+      "extendedIds": [],
+      "mappingNote": "S05 (Core)",
+      "verifiedAt": "2026-12-19",
+      "source": "The Odin Project (External \u2014 CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "ODIN-FND-34",
+      "title": "JavaScript Developer Tools",
+      "kind": "lesson",
+      "path": "Foundations",
+      "section": "JavaScript Basics",
+      "url": "https://www.theodinproject.com/lessons/foundations-javascript-developer-tools",
+      "stageIds": [
+        "S05",
+        "S11"
+      ],
+      "extendedIds": [],
+      "mappingNote": "S05, S11 (Core)",
+      "verifiedAt": "2026-12-19",
+      "source": "The Odin Project (External \u2014 CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "ODIN-FND-35",
+      "title": "Function Basics",
+      "kind": "lesson",
+      "path": "Foundations",
+      "section": "JavaScript Basics",
+      "url": "https://www.theodinproject.com/lessons/foundations-function-basics",
+      "stageIds": [
+        "S05"
+      ],
+      "extendedIds": [],
+      "mappingNote": "S05 (Core)",
+      "verifiedAt": "2026-12-19",
+      "source": "The Odin Project (External \u2014 CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "ODIN-FND-36",
+      "title": "Problem Solving",
+      "kind": "lesson",
+      "path": "Foundations",
+      "section": "JavaScript Basics",
+      "url": "https://www.theodinproject.com/lessons/foundations-problem-solving",
+      "stageIds": [
+        "S05"
+      ],
+      "extendedIds": [],
+      "mappingNote": "S05, AI-03 (Core)",
+      "verifiedAt": "2026-12-19",
+      "source": "The Odin Project (External \u2014 CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "ODIN-FND-37",
+      "title": "Understanding Errors",
+      "kind": "lesson",
+      "path": "Foundations",
+      "section": "JavaScript Basics",
+      "url": "https://www.theodinproject.com/lessons/foundations-understanding-errors",
+      "stageIds": [
+        "S05",
+        "S11"
+      ],
+      "extendedIds": [],
+      "mappingNote": "S05, S11 (Core)",
+      "verifiedAt": "2026-12-19",
+      "source": "The Odin Project (External \u2014 CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "ODIN-FND-38",
+      "title": "Project: Rock Paper Scissors",
+      "kind": "project",
+      "path": "Foundations",
+      "section": "JavaScript Basics",
+      "url": "https://www.theodinproject.com/lessons/foundations-rock-paper-scissors",
+      "stageIds": [
+        "S05"
+      ],
+      "extendedIds": [],
+      "mappingNote": "S05 (PRJ-FND-03)",
+      "verifiedAt": "2026-12-19",
+      "source": "The Odin Project (External \u2014 CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "ODIN-FND-39",
+      "title": "Clean Code",
+      "kind": "lesson",
+      "path": "Foundations",
+      "section": "JavaScript Basics",
+      "url": "https://www.theodinproject.com/lessons/foundations-clean-code",
+      "stageIds": [
+        "S05",
+        "S10"
+      ],
+      "extendedIds": [],
+      "mappingNote": "S05, S10 (Core)",
+      "verifiedAt": "2026-12-19",
+      "source": "The Odin Project (External \u2014 CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "ODIN-FND-40",
+      "title": "Loops and Arrays",
+      "kind": "lesson",
+      "path": "Foundations",
+      "section": "JavaScript Basics",
+      "url": "https://www.theodinproject.com/lessons/foundations-loops-and-arrays",
+      "stageIds": [
+        "S05"
+      ],
+      "extendedIds": [],
+      "mappingNote": "S05 (Core)",
+      "verifiedAt": "2026-12-19",
+      "source": "The Odin Project (External \u2014 CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "ODIN-FND-41",
+      "title": "DOM Manipulation and Events",
+      "kind": "lesson",
+      "path": "Foundations",
+      "section": "JavaScript Basics",
+      "url": "https://www.theodinproject.com/lessons/foundations-dom-manipulation-and-events",
+      "stageIds": [
+        "S06"
+      ],
+      "extendedIds": [],
+      "mappingNote": "S06 (Core)",
+      "verifiedAt": "2026-12-19",
+      "source": "The Odin Project (External \u2014 CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "ODIN-FND-42",
+      "title": "Revisiting Rock Paper Scissors",
+      "kind": "lesson",
+      "path": "Foundations",
+      "section": "JavaScript Basics",
+      "url": "https://www.theodinproject.com/lessons/foundations-revisiting-rock-paper-scissors",
+      "stageIds": [
+        "S06"
+      ],
+      "extendedIds": [],
+      "mappingNote": "S06 (Core)",
+      "verifiedAt": "2026-12-19",
+      "source": "The Odin Project (External \u2014 CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "ODIN-FND-43",
+      "title": "Project: Etch-a-Sketch",
+      "kind": "project",
+      "path": "Foundations",
+      "section": "JavaScript Basics",
+      "url": "https://www.theodinproject.com/lessons/foundations-etch-a-sketch",
+      "stageIds": [
+        "S06"
+      ],
+      "extendedIds": [],
+      "mappingNote": "S06 (PRJ-FND-04)",
+      "verifiedAt": "2026-12-19",
+      "source": "The Odin Project (External \u2014 CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "ODIN-FND-44",
+      "title": "Object Basics",
+      "kind": "lesson",
+      "path": "Foundations",
+      "section": "JavaScript Basics",
+      "url": "https://www.theodinproject.com/lessons/foundations-object-basics",
+      "stageIds": [
+        "S05"
+      ],
+      "extendedIds": [],
+      "mappingNote": "S05 (Core)",
+      "verifiedAt": "2026-12-19",
+      "source": "The Odin Project (External \u2014 CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "ODIN-FND-45",
+      "title": "Project: Calculator",
+      "kind": "project",
+      "path": "Foundations",
+      "section": "JavaScript Basics",
+      "url": "https://www.theodinproject.com/lessons/foundations-calculator",
+      "stageIds": [
+        "S06"
+      ],
+      "extendedIds": [],
+      "mappingNote": "S06 (PRJ-FND-05)",
+      "verifiedAt": "2026-12-19",
+      "source": "The Odin Project (External \u2014 CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "ODIN-FND-46",
+      "title": "Choose Your Path Forward",
+      "kind": "lesson",
+      "path": "Foundations",
+      "section": "Conclusion",
+      "url": "https://www.theodinproject.com/lessons/foundations-choose-your-path-forward",
+      "stageIds": [
+        "S07"
+      ],
+      "extendedIds": [
+        "E01"
+      ],
+      "mappingNote": "Transition (S07 / E01)",
+      "verifiedAt": "2026-12-19",
+      "source": "The Odin Project (External \u2014 CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "ODIN-IHC-01",
+      "title": "Introduction",
+      "kind": "lesson",
+      "path": "Intermediate HTML and CSS",
+      "section": "Intermediate HTML Concepts",
+      "url": "https://www.theodinproject.com/lessons/node-path-intermediate-html-and-css-introduction",
+      "stageIds": [],
+      "extendedIds": [
+        "E01"
+      ],
+      "mappingNote": "E01 (Optional)",
+      "verifiedAt": "2026-12-19",
+      "source": "The Odin Project (External \u2014 CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "ODIN-IHC-02",
+      "title": "SVG",
+      "kind": "lesson",
+      "path": "Intermediate HTML and CSS",
+      "section": "Intermediate HTML Concepts",
+      "url": "https://www.theodinproject.com/lessons/node-path-intermediate-html-and-css-svg",
+      "stageIds": [],
+      "extendedIds": [
+        "E01"
+      ],
+      "mappingNote": "E01 (Recommended)",
+      "verifiedAt": "2026-12-19",
+      "source": "The Odin Project (External \u2014 CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "ODIN-IHC-03",
+      "title": "Tables",
+      "kind": "lesson",
+      "path": "Intermediate HTML and CSS",
+      "section": "Intermediate HTML Concepts",
+      "url": "https://www.theodinproject.com/lessons/node-path-intermediate-html-and-css-tables",
+      "stageIds": [],
+      "extendedIds": [
+        "E01"
+      ],
+      "mappingNote": "E01 (Optional)",
+      "verifiedAt": "2026-12-19",
+      "source": "The Odin Project (External \u2014 CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "ODIN-IHC-04",
+      "title": "Default Styles",
+      "kind": "lesson",
+      "path": "Intermediate HTML and CSS",
+      "section": "Intermediate CSS Concepts",
+      "url": "https://www.theodinproject.com/lessons/node-path-intermediate-html-and-css-default-styles",
+      "stageIds": [
+        "S03"
+      ],
+      "extendedIds": [],
+      "mappingNote": "S03 (Light scan)",
+      "verifiedAt": "2026-12-19",
+      "source": "The Odin Project (External \u2014 CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "ODIN-IHC-05",
+      "title": "CSS Units",
+      "kind": "lesson",
+      "path": "Intermediate HTML and CSS",
+      "section": "Intermediate CSS Concepts",
+      "url": "https://www.theodinproject.com/lessons/node-path-intermediate-html-and-css-css-units",
+      "stageIds": [
+        "S03"
+      ],
+      "extendedIds": [],
+      "mappingNote": "S03 (Core)",
+      "verifiedAt": "2026-12-19",
+      "source": "The Odin Project (External \u2014 CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "ODIN-IHC-06",
+      "title": "More Text Styles",
+      "kind": "lesson",
+      "path": "Intermediate HTML and CSS",
+      "section": "Intermediate CSS Concepts",
+      "url": "https://www.theodinproject.com/lessons/node-path-intermediate-html-and-css-more-text-styles",
+      "stageIds": [],
+      "extendedIds": [
+        "E01"
+      ],
+      "mappingNote": "E01 (Optional)",
+      "verifiedAt": "2026-12-19",
+      "source": "The Odin Project (External \u2014 CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "ODIN-IHC-07",
+      "title": "More CSS Properties",
+      "kind": "lesson",
+      "path": "Intermediate HTML and CSS",
+      "section": "Intermediate CSS Concepts",
+      "url": "https://www.theodinproject.com/lessons/node-path-intermediate-html-and-css-more-css-properties",
+      "stageIds": [],
+      "extendedIds": [
+        "E01"
+      ],
+      "mappingNote": "E01 (Optional)",
+      "verifiedAt": "2026-12-19",
+      "source": "The Odin Project (External \u2014 CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "ODIN-IHC-08",
+      "title": "Advanced Selectors",
+      "kind": "lesson",
+      "path": "Intermediate HTML and CSS",
+      "section": "Intermediate CSS Concepts",
+      "url": "https://www.theodinproject.com/lessons/node-path-intermediate-html-and-css-advanced-selectors",
+      "stageIds": [],
+      "extendedIds": [
+        "E01"
+      ],
+      "mappingNote": "E01 (Recommended)",
+      "verifiedAt": "2026-12-19",
+      "source": "The Odin Project (External \u2014 CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "ODIN-IHC-09",
+      "title": "Positioning",
+      "kind": "lesson",
+      "path": "Intermediate HTML and CSS",
+      "section": "Intermediate CSS Concepts",
+      "url": "https://www.theodinproject.com/lessons/node-path-intermediate-html-and-css-positioning",
+      "stageIds": [
+        "S04"
+      ],
+      "extendedIds": [],
+      "mappingNote": "S04 (Core)",
+      "verifiedAt": "2026-12-19",
+      "source": "The Odin Project (External \u2014 CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "ODIN-IHC-10",
+      "title": "CSS Functions",
+      "kind": "lesson",
+      "path": "Intermediate HTML and CSS",
+      "section": "Intermediate CSS Concepts",
+      "url": "https://www.theodinproject.com/lessons/node-path-intermediate-html-and-css-css-functions",
+      "stageIds": [
+        "S04"
+      ],
+      "extendedIds": [
+        "E01"
+      ],
+      "mappingNote": "E01 (Rec.; clamp() in S04)",
+      "verifiedAt": "2026-12-19",
+      "source": "The Odin Project (External \u2014 CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "ODIN-IHC-11",
+      "title": "Custom Properties",
+      "kind": "lesson",
+      "path": "Intermediate HTML and CSS",
+      "section": "Intermediate CSS Concepts",
+      "url": "https://www.theodinproject.com/lessons/node-path-intermediate-html-and-css-custom-properties",
+      "stageIds": [
+        "S03"
+      ],
+      "extendedIds": [],
+      "mappingNote": "S03 (Core)",
+      "verifiedAt": "2026-12-19",
+      "source": "The Odin Project (External \u2014 CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "ODIN-IHC-12",
+      "title": "Browser Compatibility",
+      "kind": "lesson",
+      "path": "Intermediate HTML and CSS",
+      "section": "Intermediate CSS Concepts",
+      "url": "https://www.theodinproject.com/lessons/node-path-intermediate-html-and-css-browser-compatibility",
+      "stageIds": [],
+      "extendedIds": [
+        "E01"
+      ],
+      "mappingNote": "E01 (Optional)",
+      "verifiedAt": "2026-12-19",
+      "source": "The Odin Project (External \u2014 CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "ODIN-IHC-13",
+      "title": "Frameworks and Preprocessors",
+      "kind": "lesson",
+      "path": "Intermediate HTML and CSS",
+      "section": "Intermediate CSS Concepts",
+      "url": "https://www.theodinproject.com/lessons/node-path-intermediate-html-and-css-frameworks-and-preprocessors",
+      "stageIds": [],
+      "extendedIds": [
+        "E01"
+      ],
+      "mappingNote": "E01 (Awareness only)",
+      "verifiedAt": "2026-12-19",
+      "source": "The Odin Project (External \u2014 CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "ODIN-IHC-14",
+      "title": "Form Basics",
+      "kind": "lesson",
+      "path": "Intermediate HTML and CSS",
+      "section": "Forms",
+      "url": "https://www.theodinproject.com/lessons/node-path-intermediate-html-and-css-form-basics",
+      "stageIds": [
+        "S07"
+      ],
+      "extendedIds": [],
+      "mappingNote": "S07 (Core)",
+      "verifiedAt": "2026-12-19",
+      "source": "The Odin Project (External \u2014 CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "ODIN-IHC-15",
+      "title": "Form Validation",
+      "kind": "lesson",
+      "path": "Intermediate HTML and CSS",
+      "section": "Forms",
+      "url": "https://www.theodinproject.com/lessons/node-path-intermediate-html-and-css-form-validation",
+      "stageIds": [
+        "S07"
+      ],
+      "extendedIds": [],
+      "mappingNote": "S07 (Core)",
+      "verifiedAt": "2026-12-19",
+      "source": "The Odin Project (External \u2014 CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "ODIN-IHC-16",
+      "title": "Project: Sign-up Form",
+      "kind": "project",
+      "path": "Intermediate HTML and CSS",
+      "section": "Forms",
+      "url": "https://www.theodinproject.com/lessons/node-path-intermediate-html-and-css-sign-up-form",
+      "stageIds": [
+        "S07"
+      ],
+      "extendedIds": [],
+      "mappingNote": "S07 (PRJ-IHC-01)",
+      "verifiedAt": "2026-12-19",
+      "source": "The Odin Project (External \u2014 CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "ODIN-IHC-17",
+      "title": "Introduction to Grid",
+      "kind": "lesson",
+      "path": "Intermediate HTML and CSS",
+      "section": "Grid",
+      "url": "https://www.theodinproject.com/lessons/node-path-intermediate-html-and-css-introduction-to-grid",
+      "stageIds": [
+        "S04"
+      ],
+      "extendedIds": [],
+      "mappingNote": "S04 (Core)",
+      "verifiedAt": "2026-12-19",
+      "source": "The Odin Project (External \u2014 CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "ODIN-IHC-18",
+      "title": "Creating a Grid",
+      "kind": "lesson",
+      "path": "Intermediate HTML and CSS",
+      "section": "Grid",
+      "url": "https://www.theodinproject.com/lessons/node-path-intermediate-html-and-css-creating-a-grid",
+      "stageIds": [
+        "S04"
+      ],
+      "extendedIds": [],
+      "mappingNote": "S04 (Core)",
+      "verifiedAt": "2026-12-19",
+      "source": "The Odin Project (External \u2014 CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "ODIN-IHC-19",
+      "title": "Positioning Grid Elements",
+      "kind": "lesson",
+      "path": "Intermediate HTML and CSS",
+      "section": "Grid",
+      "url": "https://www.theodinproject.com/lessons/node-path-intermediate-html-and-css-positioning-grid-elements",
+      "stageIds": [],
+      "extendedIds": [
+        "E01"
+      ],
+      "mappingNote": "E01 (Recommended)",
+      "verifiedAt": "2026-12-19",
+      "source": "The Odin Project (External \u2014 CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "ODIN-IHC-20",
+      "title": "Advanced Grid Properties",
+      "kind": "lesson",
+      "path": "Intermediate HTML and CSS",
+      "section": "Grid",
+      "url": "https://www.theodinproject.com/lessons/node-path-intermediate-html-and-css-advanced-grid-properties",
+      "stageIds": [],
+      "extendedIds": [
+        "E01"
+      ],
+      "mappingNote": "E01 (Recommended)",
+      "verifiedAt": "2026-12-19",
+      "source": "The Odin Project (External \u2014 CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "ODIN-IHC-21",
+      "title": "Using Flexbox and Grid",
+      "kind": "lesson",
+      "path": "Intermediate HTML and CSS",
+      "section": "Grid",
+      "url": "https://www.theodinproject.com/lessons/node-path-intermediate-html-and-css-using-flexbox-and-grid",
+      "stageIds": [
+        "S04"
+      ],
+      "extendedIds": [],
+      "mappingNote": "S04 (Core)",
+      "verifiedAt": "2026-12-19",
+      "source": "The Odin Project (External \u2014 CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "ODIN-IHC-22",
+      "title": "Project: Admin Dashboard",
+      "kind": "project",
+      "path": "Intermediate HTML and CSS",
+      "section": "Grid",
+      "url": "https://www.theodinproject.com/lessons/node-path-intermediate-html-and-css-admin-dashboard",
+      "stageIds": [
+        "S04"
+      ],
+      "extendedIds": [
+        "E01"
+      ],
+      "mappingNote": "S04, E01 (PRJ-IHC-02)",
+      "verifiedAt": "2026-12-19",
+      "source": "The Odin Project (External \u2014 CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "ODIN-JS-01",
+      "title": "How This Course Will Work",
+      "kind": "lesson",
+      "path": "JavaScript",
+      "section": "Introduction",
+      "url": "https://www.theodinproject.com/lessons/node-path-javascript-how-this-course-will-work",
+      "stageIds": [
+        "S10"
+      ],
+      "extendedIds": [],
+      "mappingNote": "S10 (Optional overview)",
+      "verifiedAt": "2026-12-19",
+      "source": "The Odin Project (External \u2014 CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "ODIN-JS-02",
+      "title": "Organizing Code with Objects",
+      "kind": "lesson",
+      "path": "JavaScript",
+      "section": "Organizing Your JS Code",
+      "url": "https://www.theodinproject.com/lessons/node-path-javascript-organizing-code-with-objects",
+      "stageIds": [
+        "S10"
+      ],
+      "extendedIds": [],
+      "mappingNote": "S10 (Core)",
+      "verifiedAt": "2026-12-19",
+      "source": "The Odin Project (External \u2014 CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "ODIN-JS-03",
+      "title": "Object Constructors",
+      "kind": "lesson",
+      "path": "JavaScript",
+      "section": "Organizing Your JS Code",
+      "url": "https://www.theodinproject.com/lessons/node-path-javascript-object-constructors",
+      "stageIds": [],
+      "extendedIds": [
+        "E02"
+      ],
+      "mappingNote": "E02 (Optional)",
+      "verifiedAt": "2026-12-19",
+      "source": "The Odin Project (External \u2014 CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "ODIN-JS-04",
+      "title": "Project: Library",
+      "kind": "project",
+      "path": "JavaScript",
+      "section": "Organizing Your JS Code",
+      "url": "https://www.theodinproject.com/lessons/node-path-javascript-library",
+      "stageIds": [
+        "S08",
+        "S10"
+      ],
+      "extendedIds": [],
+      "mappingNote": "S08, S10 (PRJ-JS-01)",
+      "verifiedAt": "2026-12-19",
+      "source": "The Odin Project (External \u2014 CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "ODIN-JS-05",
+      "title": "Factory Functions and the Module Pattern",
+      "kind": "lesson",
+      "path": "JavaScript",
+      "section": "Organizing Your JS Code",
+      "url": "https://www.theodinproject.com/lessons/node-path-javascript-factory-functions-and-the-module-pattern",
+      "stageIds": [
+        "S10"
+      ],
+      "extendedIds": [],
+      "mappingNote": "S10 (Core)",
+      "verifiedAt": "2026-12-19",
+      "source": "The Odin Project (External \u2014 CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "ODIN-JS-06",
+      "title": "Project: Tic Tac Toe",
+      "kind": "project",
+      "path": "JavaScript",
+      "section": "Organizing Your JS Code",
+      "url": "https://www.theodinproject.com/lessons/node-path-javascript-tic-tac-toe",
+      "stageIds": [
+        "S10"
+      ],
+      "extendedIds": [],
+      "mappingNote": "S10 (PRJ-JS-02)",
+      "verifiedAt": "2026-12-19",
+      "source": "The Odin Project (External \u2014 CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "ODIN-JS-07",
+      "title": "Classes",
+      "kind": "lesson",
+      "path": "JavaScript",
+      "section": "Organizing Your JS Code",
+      "url": "https://www.theodinproject.com/lessons/node-path-javascript-classes",
+      "stageIds": [],
+      "extendedIds": [
+        "E02"
+      ],
+      "mappingNote": "E02 (Optional)",
+      "verifiedAt": "2026-12-19",
+      "source": "The Odin Project (External \u2014 CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "ODIN-JS-08",
+      "title": "ES6 Modules",
+      "kind": "lesson",
+      "path": "JavaScript",
+      "section": "Organizing Your JS Code",
+      "url": "https://www.theodinproject.com/lessons/javascript-es6-modules",
+      "stageIds": [
+        "S10"
+      ],
+      "extendedIds": [],
+      "mappingNote": "S10 (Core)",
+      "verifiedAt": "2026-12-19",
+      "source": "The Odin Project (External \u2014 CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "ODIN-JS-09",
+      "title": "npm",
+      "kind": "lesson",
+      "path": "JavaScript",
+      "section": "Organizing Your JS Code",
+      "url": "https://www.theodinproject.com/lessons/node-path-javascript-npm",
+      "stageIds": [],
+      "extendedIds": [
+        "E02"
+      ],
+      "mappingNote": "E02 (Node/Tooling opt.)",
+      "verifiedAt": "2026-12-19",
+      "source": "The Odin Project (External \u2014 CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "ODIN-JS-10",
+      "title": "Webpack",
+      "kind": "lesson",
+      "path": "JavaScript",
+      "section": "Organizing Your JS Code",
+      "url": "https://www.theodinproject.com/lessons/javascript-webpack",
+      "stageIds": [],
+      "extendedIds": [
+        "E02"
+      ],
+      "mappingNote": "E02 (Node/Tooling opt.)",
+      "verifiedAt": "2026-12-19",
+      "source": "The Odin Project (External \u2014 CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "ODIN-JS-11",
+      "title": "Project: Restaurant Page",
+      "kind": "project",
+      "path": "JavaScript",
+      "section": "Organizing Your JS Code",
+      "url": "https://www.theodinproject.com/lessons/node-path-javascript-restaurant-page",
+      "stageIds": [],
+      "extendedIds": [
+        "E02"
+      ],
+      "mappingNote": "E02 (PRJ-JS-03)",
+      "verifiedAt": "2026-12-19",
+      "source": "The Odin Project (External \u2014 CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "ODIN-JS-12",
+      "title": "Revisiting Webpack",
+      "kind": "lesson",
+      "path": "JavaScript",
+      "section": "Organizing Your JS Code",
+      "url": "https://www.theodinproject.com/lessons/node-path-javascript-revisiting-webpack",
+      "stageIds": [],
+      "extendedIds": [
+        "E02"
+      ],
+      "mappingNote": "E02 (Optional)",
+      "verifiedAt": "2026-12-19",
+      "source": "The Odin Project (External \u2014 CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "ODIN-JS-13",
+      "title": "JSON",
+      "kind": "lesson",
+      "path": "JavaScript",
+      "section": "Organizing Your JS Code",
+      "url": "https://www.theodinproject.com/lessons/node-path-javascript-json",
+      "stageIds": [
+        "S08"
+      ],
+      "extendedIds": [],
+      "mappingNote": "S08 (Core)",
+      "verifiedAt": "2026-12-19",
+      "source": "The Odin Project (External \u2014 CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "ODIN-JS-14",
+      "title": "OOP Principles",
+      "kind": "lesson",
+      "path": "JavaScript",
+      "section": "Organizing Your JS Code",
+      "url": "https://www.theodinproject.com/lessons/node-path-javascript-oop-principles",
+      "stageIds": [],
+      "extendedIds": [
+        "E02"
+      ],
+      "mappingNote": "E02 (Recommended)",
+      "verifiedAt": "2026-12-19",
+      "source": "The Odin Project (External \u2014 CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "ODIN-JS-15",
+      "title": "Project: Todo List",
+      "kind": "project",
+      "path": "JavaScript",
+      "section": "Organizing Your JS Code",
+      "url": "https://www.theodinproject.com/lessons/node-path-javascript-todo-list",
+      "stageIds": [
+        "S08",
+        "S10"
+      ],
+      "extendedIds": [],
+      "mappingNote": "S08, S10 (PRJ-JS-04)",
+      "verifiedAt": "2026-12-19",
+      "source": "The Odin Project (External \u2014 CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "ODIN-JS-16",
+      "title": "Linting",
+      "kind": "lesson",
+      "path": "JavaScript",
+      "section": "JS in the Real World",
+      "url": "https://www.theodinproject.com/lessons/node-path-javascript-linting",
+      "stageIds": [],
+      "extendedIds": [
+        "E02"
+      ],
+      "mappingNote": "E02 (Tooling opt.)",
+      "verifiedAt": "2026-12-19",
+      "source": "The Odin Project (External \u2014 CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "ODIN-JS-17",
+      "title": "Form Validation with JavaScript",
+      "kind": "lesson",
+      "path": "JavaScript",
+      "section": "JS in the Real World",
+      "url": "https://www.theodinproject.com/lessons/node-path-javascript-form-validation-with-javascript",
+      "stageIds": [
+        "S07"
+      ],
+      "extendedIds": [],
+      "mappingNote": "S07 (Core)",
+      "verifiedAt": "2026-12-19",
+      "source": "The Odin Project (External \u2014 CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "ODIN-JS-18",
+      "title": "ECMAScript",
+      "kind": "lesson",
+      "path": "JavaScript",
+      "section": "JS in the Real World",
+      "url": "https://www.theodinproject.com/lessons/node-path-javascript-ecmascript",
+      "stageIds": [],
+      "extendedIds": [
+        "E02"
+      ],
+      "mappingNote": "E02 (Optional)",
+      "verifiedAt": "2026-12-19",
+      "source": "The Odin Project (External \u2014 CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "ODIN-JS-19",
+      "title": "Asynchronous Code",
+      "kind": "lesson",
+      "path": "JavaScript",
+      "section": "Async JS and APIs",
+      "url": "https://www.theodinproject.com/lessons/node-path-javascript-asynchronous-code",
+      "stageIds": [
+        "S09"
+      ],
+      "extendedIds": [],
+      "mappingNote": "S09 (Core)",
+      "verifiedAt": "2026-12-19",
+      "source": "The Odin Project (External \u2014 CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "ODIN-JS-20",
+      "title": "Working with APIs",
+      "kind": "lesson",
+      "path": "JavaScript",
+      "section": "Async JS and APIs",
+      "url": "https://www.theodinproject.com/lessons/node-path-javascript-working-with-apis",
+      "stageIds": [
+        "S09"
+      ],
+      "extendedIds": [],
+      "mappingNote": "S09 (Core)",
+      "verifiedAt": "2026-12-19",
+      "source": "The Odin Project (External \u2014 CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "ODIN-JS-21",
+      "title": "Async and Await",
+      "kind": "lesson",
+      "path": "JavaScript",
+      "section": "Async JS and APIs",
+      "url": "https://www.theodinproject.com/lessons/node-path-javascript-async-and-await",
+      "stageIds": [
+        "S09"
+      ],
+      "extendedIds": [],
+      "mappingNote": "S09 (Core)",
+      "verifiedAt": "2026-12-19",
+      "source": "The Odin Project (External \u2014 CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "ODIN-JS-22",
+      "title": "Project: Weather App",
+      "kind": "project",
+      "path": "JavaScript",
+      "section": "Async JS and APIs",
+      "url": "https://www.theodinproject.com/lessons/node-path-javascript-weather-app",
+      "stageIds": [
+        "S09"
+      ],
+      "extendedIds": [],
+      "mappingNote": "S09 (PRJ-JS-05)",
+      "verifiedAt": "2026-12-19",
+      "source": "The Odin Project (External \u2014 CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "ODIN-JS-23",
+      "title": "Testing Basics",
+      "kind": "lesson",
+      "path": "JavaScript",
+      "section": "Testing JavaScript",
+      "url": "https://www.theodinproject.com/lessons/node-path-javascript-testing-basics",
+      "stageIds": [
+        "S11"
+      ],
+      "extendedIds": [],
+      "mappingNote": "S11 (Core)",
+      "verifiedAt": "2026-12-19",
+      "source": "The Odin Project (External \u2014 CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "ODIN-JS-24",
+      "title": "Project: Testing Practice",
+      "kind": "project",
+      "path": "JavaScript",
+      "section": "Testing JavaScript",
+      "url": "https://www.theodinproject.com/lessons/node-path-javascript-testing-practice",
+      "stageIds": [
+        "S11"
+      ],
+      "extendedIds": [],
+      "mappingNote": "S11 (PRJ-JS-06)",
+      "verifiedAt": "2026-12-19",
+      "source": "The Odin Project (External \u2014 CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "ODIN-JS-25",
+      "title": "More Testing",
+      "kind": "lesson",
+      "path": "JavaScript",
+      "section": "Testing JavaScript",
+      "url": "https://www.theodinproject.com/lessons/node-path-javascript-more-testing",
+      "stageIds": [],
+      "extendedIds": [
+        "E04"
+      ],
+      "mappingNote": "E04 (Optional)",
+      "verifiedAt": "2026-12-19",
+      "source": "The Odin Project (External \u2014 CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "ODIN-JS-26",
+      "title": "A Very Brief Intro to CS",
+      "kind": "lesson",
+      "path": "JavaScript",
+      "section": "A Bit of Computer Science",
+      "url": "https://www.theodinproject.com/lessons/javascript-a-very-brief-intro-to-cs",
+      "stageIds": [],
+      "extendedIds": [
+        "E03"
+      ],
+      "mappingNote": "E03 (Optional)",
+      "verifiedAt": "2026-12-19",
+      "source": "The Odin Project (External \u2014 CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "ODIN-JS-27",
+      "title": "Recursive Methods",
+      "kind": "lesson",
+      "path": "JavaScript",
+      "section": "A Bit of Computer Science",
+      "url": "https://www.theodinproject.com/lessons/javascript-recursive-methods",
+      "stageIds": [],
+      "extendedIds": [
+        "E03"
+      ],
+      "mappingNote": "E03 (Optional)",
+      "verifiedAt": "2026-12-19",
+      "source": "The Odin Project (External \u2014 CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "ODIN-JS-28",
+      "title": "Project: Recursion",
+      "kind": "project",
+      "path": "JavaScript",
+      "section": "A Bit of Computer Science",
+      "url": "https://www.theodinproject.com/lessons/javascript-recursion",
+      "stageIds": [],
+      "extendedIds": [
+        "E03"
+      ],
+      "mappingNote": "E03 (PRJ-JS-07)",
+      "verifiedAt": "2026-12-19",
+      "source": "The Odin Project (External \u2014 CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "ODIN-JS-29",
+      "title": "Time Complexity",
+      "kind": "lesson",
+      "path": "JavaScript",
+      "section": "A Bit of Computer Science",
+      "url": "https://www.theodinproject.com/lessons/javascript-time-complexity",
+      "stageIds": [],
+      "extendedIds": [
+        "E03"
+      ],
+      "mappingNote": "E03 (Optional)",
+      "verifiedAt": "2026-12-19",
+      "source": "The Odin Project (External \u2014 CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "ODIN-JS-30",
+      "title": "Space Complexity",
+      "kind": "lesson",
+      "path": "JavaScript",
+      "section": "A Bit of Computer Science",
+      "url": "https://www.theodinproject.com/lessons/javascript-space-complexity",
+      "stageIds": [],
+      "extendedIds": [
+        "E03"
+      ],
+      "mappingNote": "E03 (Optional)",
+      "verifiedAt": "2026-12-19",
+      "source": "The Odin Project (External \u2014 CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "ODIN-JS-31",
+      "title": "Common Data Structures and Algorithms",
+      "kind": "lesson",
+      "path": "JavaScript",
+      "section": "A Bit of Computer Science",
+      "url": "https://www.theodinproject.com/lessons/javascript-common-data-structures-and-algorithms",
+      "stageIds": [],
+      "extendedIds": [
+        "E03"
+      ],
+      "mappingNote": "E03 (Optional)",
+      "verifiedAt": "2026-12-19",
+      "source": "The Odin Project (External \u2014 CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "ODIN-JS-32",
+      "title": "Project: Linked Lists",
+      "kind": "project",
+      "path": "JavaScript",
+      "section": "A Bit of Computer Science",
+      "url": "https://www.theodinproject.com/lessons/javascript-linked-lists",
+      "stageIds": [],
+      "extendedIds": [
+        "E03"
+      ],
+      "mappingNote": "E03 (PRJ-JS-08)",
+      "verifiedAt": "2026-12-19",
+      "source": "The Odin Project (External \u2014 CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "ODIN-JS-33",
+      "title": "HashMap Data Structure",
+      "kind": "lesson",
+      "path": "JavaScript",
+      "section": "A Bit of Computer Science",
+      "url": "https://www.theodinproject.com/lessons/javascript-hashmap-data-structure",
+      "stageIds": [],
+      "extendedIds": [
+        "E03"
+      ],
+      "mappingNote": "E03 (Optional)",
+      "verifiedAt": "2026-12-19",
+      "source": "The Odin Project (External \u2014 CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "ODIN-JS-34",
+      "title": "Project: HashMap",
+      "kind": "project",
+      "path": "JavaScript",
+      "section": "A Bit of Computer Science",
+      "url": "https://www.theodinproject.com/lessons/javascript-hashmap",
+      "stageIds": [],
+      "extendedIds": [
+        "E03"
+      ],
+      "mappingNote": "E03 (PRJ-JS-09)",
+      "verifiedAt": "2026-12-19",
+      "source": "The Odin Project (External \u2014 CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "ODIN-JS-35",
+      "title": "Project: Binary Search Trees",
+      "kind": "project",
+      "path": "JavaScript",
+      "section": "A Bit of Computer Science",
+      "url": "https://www.theodinproject.com/lessons/javascript-binary-search-trees",
+      "stageIds": [],
+      "extendedIds": [
+        "E03"
+      ],
+      "mappingNote": "E03 (PRJ-JS-10)",
+      "verifiedAt": "2026-12-19",
+      "source": "The Odin Project (External \u2014 CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "ODIN-JS-36",
+      "title": "Project: Knights Travails",
+      "kind": "project",
+      "path": "JavaScript",
+      "section": "A Bit of Computer Science",
+      "url": "https://www.theodinproject.com/lessons/javascript-knights-travails",
+      "stageIds": [],
+      "extendedIds": [
+        "E03"
+      ],
+      "mappingNote": "E03 (PRJ-JS-11)",
+      "verifiedAt": "2026-12-19",
+      "source": "The Odin Project (External \u2014 CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "ODIN-JS-37",
+      "title": "A Deeper Look at Git",
+      "kind": "lesson",
+      "path": "JavaScript",
+      "section": "Intermediate Git",
+      "url": "https://www.theodinproject.com/lessons/javascript-a-deeper-look-at-git",
+      "stageIds": [
+        "S12"
+      ],
+      "extendedIds": [
+        "E05"
+      ],
+      "mappingNote": "S12, E05 (Core/Rec.)",
+      "verifiedAt": "2026-12-19",
+      "source": "The Odin Project (External \u2014 CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "ODIN-JS-38",
+      "title": "Working with Remotes",
+      "kind": "lesson",
+      "path": "JavaScript",
+      "section": "Intermediate Git",
+      "url": "https://www.theodinproject.com/lessons/javascript-working-with-remotes",
+      "stageIds": [
+        "S12",
+        "S14"
+      ],
+      "extendedIds": [],
+      "mappingNote": "S12, S14 (Core)",
+      "verifiedAt": "2026-12-19",
+      "source": "The Odin Project (External \u2014 CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "ODIN-JS-39",
+      "title": "Using Git in the Real World",
+      "kind": "lesson",
+      "path": "JavaScript",
+      "section": "Intermediate Git",
+      "url": "https://www.theodinproject.com/lessons/javascript-using-git-in-the-real-world",
+      "stageIds": [
+        "S12"
+      ],
+      "extendedIds": [
+        "E05"
+      ],
+      "mappingNote": "S12, E05 (Rec.)",
+      "verifiedAt": "2026-12-19",
+      "source": "The Odin Project (External \u2014 CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "ODIN-JS-40",
+      "title": "Project: Battleship",
+      "kind": "project",
+      "path": "JavaScript",
+      "section": "Finishing Up with JS",
+      "url": "https://www.theodinproject.com/lessons/node-path-javascript-battleship",
+      "stageIds": [],
+      "extendedIds": [
+        "E02",
+        "E04"
+      ],
+      "mappingNote": "E02, E04 (PRJ-JS-12)",
+      "verifiedAt": "2026-12-19",
+      "source": "The Odin Project (External \u2014 CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "ODIN-JS-41",
+      "title": "Conclusion",
+      "kind": "lesson",
+      "path": "JavaScript",
+      "section": "Finishing Up with JS",
+      "url": "https://www.theodinproject.com/lessons/node-path-javascript-conclusion",
+      "stageIds": [],
+      "extendedIds": [
+        "E06",
+        "E07"
+      ],
+      "mappingNote": "Transition (E06/E07)",
+      "verifiedAt": "2026-12-19",
+      "source": "The Odin Project (External \u2014 CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "ODIN-AHC-01",
+      "title": "Transforms",
+      "kind": "lesson",
+      "path": "Advanced HTML and CSS",
+      "section": "Animation",
+      "url": "https://www.theodinproject.com/lessons/node-path-advanced-html-and-css-transforms",
+      "stageIds": [],
+      "extendedIds": [
+        "E01"
+      ],
+      "mappingNote": "E01 (Optional)",
+      "verifiedAt": "2026-12-19",
+      "source": "The Odin Project (External \u2014 CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "ODIN-AHC-02",
+      "title": "Transitions",
+      "kind": "lesson",
+      "path": "Advanced HTML and CSS",
+      "section": "Animation",
+      "url": "https://www.theodinproject.com/lessons/node-path-advanced-html-and-css-transitions",
+      "stageIds": [],
+      "extendedIds": [
+        "E01"
+      ],
+      "mappingNote": "E01 (Optional)",
+      "verifiedAt": "2026-12-19",
+      "source": "The Odin Project (External \u2014 CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "ODIN-AHC-03",
+      "title": "Keyframes",
+      "kind": "lesson",
+      "path": "Advanced HTML and CSS",
+      "section": "Animation",
+      "url": "https://www.theodinproject.com/lessons/node-path-advanced-html-and-css-keyframes",
+      "stageIds": [],
+      "extendedIds": [
+        "E01"
+      ],
+      "mappingNote": "E01 (Optional)",
+      "verifiedAt": "2026-12-19",
+      "source": "The Odin Project (External \u2014 CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "ODIN-AHC-04",
+      "title": "Introduction to Web Accessibility",
+      "kind": "lesson",
+      "path": "Advanced HTML and CSS",
+      "section": "Accessibility",
+      "url": "https://www.theodinproject.com/lessons/node-path-advanced-html-and-css-introduction-to-web-accessibility",
+      "stageIds": [
+        "S13"
+      ],
+      "extendedIds": [],
+      "mappingNote": "S13 (Core)",
+      "verifiedAt": "2026-12-19",
+      "source": "The Odin Project (External \u2014 CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "ODIN-AHC-05",
+      "title": "The Web Content Accessibility Guidelines (WCAG)",
+      "kind": "lesson",
+      "path": "Advanced HTML and CSS",
+      "section": "Accessibility",
+      "url": "https://www.theodinproject.com/lessons/node-path-advanced-html-and-css-the-web-content-accessibility-guidelines-wcag",
+      "stageIds": [
+        "S13"
+      ],
+      "extendedIds": [],
+      "mappingNote": "S13 (Core)",
+      "verifiedAt": "2026-12-19",
+      "source": "The Odin Project (External \u2014 CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "ODIN-AHC-06",
+      "title": "Semantic HTML",
+      "kind": "lesson",
+      "path": "Advanced HTML and CSS",
+      "section": "Accessibility",
+      "url": "https://www.theodinproject.com/lessons/node-path-advanced-html-and-css-semantic-html",
+      "stageIds": [
+        "S13"
+      ],
+      "extendedIds": [],
+      "mappingNote": "S13 (Core)",
+      "verifiedAt": "2026-12-19",
+      "source": "The Odin Project (External \u2014 CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "ODIN-AHC-07",
+      "title": "Accessible Colors",
+      "kind": "lesson",
+      "path": "Advanced HTML and CSS",
+      "section": "Accessibility",
+      "url": "https://www.theodinproject.com/lessons/node-path-advanced-html-and-css-accessible-colors",
+      "stageIds": [
+        "S13"
+      ],
+      "extendedIds": [],
+      "mappingNote": "S13 (Core)",
+      "verifiedAt": "2026-12-19",
+      "source": "The Odin Project (External \u2014 CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "ODIN-AHC-08",
+      "title": "Keyboard Navigation",
+      "kind": "lesson",
+      "path": "Advanced HTML and CSS",
+      "section": "Accessibility",
+      "url": "https://www.theodinproject.com/lessons/node-path-advanced-html-and-css-keyboard-navigation",
+      "stageIds": [
+        "S13"
+      ],
+      "extendedIds": [],
+      "mappingNote": "S13 (Core)",
+      "verifiedAt": "2026-12-19",
+      "source": "The Odin Project (External \u2014 CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "ODIN-AHC-09",
+      "title": "Meaningful Text",
+      "kind": "lesson",
+      "path": "Advanced HTML and CSS",
+      "section": "Accessibility",
+      "url": "https://www.theodinproject.com/lessons/node-path-advanced-html-and-css-meaningful-text",
+      "stageIds": [
+        "S13"
+      ],
+      "extendedIds": [],
+      "mappingNote": "S13 (Core)",
+      "verifiedAt": "2026-12-19",
+      "source": "The Odin Project (External \u2014 CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "ODIN-AHC-10",
+      "title": "WAI-ARIA",
+      "kind": "lesson",
+      "path": "Advanced HTML and CSS",
+      "section": "Accessibility",
+      "url": "https://www.theodinproject.com/lessons/node-path-advanced-html-and-css-wai-aria",
+      "stageIds": [
+        "S13"
+      ],
+      "extendedIds": [],
+      "mappingNote": "S13 (Core)",
+      "verifiedAt": "2026-12-19",
+      "source": "The Odin Project (External \u2014 CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "ODIN-AHC-11",
+      "title": "Accessibility Auditing",
+      "kind": "lesson",
+      "path": "Advanced HTML and CSS",
+      "section": "Accessibility",
+      "url": "https://www.theodinproject.com/lessons/node-path-advanced-html-and-css-accessibility-auditing",
+      "stageIds": [
+        "S13"
+      ],
+      "extendedIds": [],
+      "mappingNote": "S13 (Core)",
+      "verifiedAt": "2026-12-19",
+      "source": "The Odin Project (External \u2014 CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "ODIN-AHC-12",
+      "title": "Introduction to Responsive Design",
+      "kind": "lesson",
+      "path": "Advanced HTML and CSS",
+      "section": "Responsive Design",
+      "url": "https://www.theodinproject.com/lessons/node-path-advanced-html-and-css-introduction-to-responsive-design",
+      "stageIds": [
+        "S04"
+      ],
+      "extendedIds": [
+        "E01"
+      ],
+      "mappingNote": "S04, E01 (Rec.)",
+      "verifiedAt": "2026-12-19",
+      "source": "The Odin Project (External \u2014 CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "ODIN-AHC-13",
+      "title": "Natural Responsiveness",
+      "kind": "lesson",
+      "path": "Advanced HTML and CSS",
+      "section": "Responsive Design",
+      "url": "https://www.theodinproject.com/lessons/node-path-advanced-html-and-css-natural-responsiveness",
+      "stageIds": [
+        "S04"
+      ],
+      "extendedIds": [],
+      "mappingNote": "S04 (Core)",
+      "verifiedAt": "2026-12-19",
+      "source": "The Odin Project (External \u2014 CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "ODIN-AHC-14",
+      "title": "Responsive Images",
+      "kind": "lesson",
+      "path": "Advanced HTML and CSS",
+      "section": "Responsive Design",
+      "url": "https://www.theodinproject.com/lessons/node-path-advanced-html-and-css-responsive-images",
+      "stageIds": [],
+      "extendedIds": [
+        "E01"
+      ],
+      "mappingNote": "E01 (Optional)",
+      "verifiedAt": "2026-12-19",
+      "source": "The Odin Project (External \u2014 CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "ODIN-AHC-15",
+      "title": "Media Queries",
+      "kind": "lesson",
+      "path": "Advanced HTML and CSS",
+      "section": "Responsive Design",
+      "url": "https://www.theodinproject.com/lessons/node-path-advanced-html-and-css-media-queries",
+      "stageIds": [
+        "S04"
+      ],
+      "extendedIds": [],
+      "mappingNote": "S04 (Core)",
+      "verifiedAt": "2026-12-19",
+      "source": "The Odin Project (External \u2014 CC BY-NC-SA 4.0)"
+    },
+    {
+      "id": "ODIN-AHC-16",
+      "title": "Project: Homepage",
+      "kind": "project",
+      "path": "Advanced HTML and CSS",
+      "section": "Responsive Design",
+      "url": "https://www.theodinproject.com/lessons/node-path-advanced-html-and-css-homepage",
+      "stageIds": [
+        "S13"
+      ],
+      "extendedIds": [
+        "E01"
+      ],
+      "mappingNote": "S13, E01 (PRJ-AHC-01)",
+      "verifiedAt": "2026-12-19",
+      "source": "The Odin Project (External \u2014 CC BY-NC-SA 4.0)"
+    }
+  ]
+}

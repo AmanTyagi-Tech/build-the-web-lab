@@ -4,7 +4,7 @@
 
 **BuildLab** (`build-the-web-lab`) is a local-first, static, project-based web development and software engineering learning platform designed for a self-directed beginner learning HTML, CSS, JavaScript, Browser APIs, Git/GitHub, testing, debugging, software engineering fundamentals, and responsible AI-assisted development.
 
-- **Current Status:** `v0.1` — **Product Blueprint & Curriculum Design** (documentation only; application implementation starts in `v0.2` after review).
+- **Current Status:** `v0.2` — **Core Static Learning Environment & S01–S06 Authored Lessons** (zero backend, zero build step; `v0.3` sandbox iframe & starter downloads come next).
 - **Local Location:** `~/Documents/Projects Created with AI/build-the-web-lab/`
 - **Repository Name:** `build-the-web-lab`
 - **External Curriculum Companion:** [The Odin Project](https://www.theodinproject.com/) (external resource; see licensing note below).
@@ -40,28 +40,35 @@
 
 ---
 
-## Planned Local Run Command (`v0.2+`)
+## Run Locally (`v0.2`)
 
-No build step or backend is required. Once `index.html` is created in `v0.2`, serve locally so ES modules and `fetch()` load cleanly over HTTP:
+No build step, npm install, or backend is required. Serve the repository over HTTP so native ES modules and `fetch()` load cleanly:
 
 ```bash
 python3 -m http.server 8000
 ```
 
-Then open `http://localhost:8000/` in your browser. *(No files to run yet in `v0.1`.)*
+Then open `http://localhost:8000/` in your browser.
+
+### Automated Checks
+
+```bash
+python3 tests/validate_content.py
+node --test tests/unit/*.test.mjs
+```
 
 ---
 
-## External Curriculum Attribution & Licensing Notice
+## Licensing & External Curriculum Attribution
 
-BuildLab is an **independent learning project** and is not affiliated with or endorsed by The Odin Project.
+BuildLab is an **independent learning project** and is not affiliated with or endorsed by The Odin Project. See [LICENSE](LICENSE) and [docs/CONTENT-LICENSING.md](docs/CONTENT-LICENSING.md) for full scope details:
 
-- External lesson and project links point to [The Odin Project](https://www.theodinproject.com/), whose **curriculum** ([TheOdinProject/curriculum](https://github.com/TheOdinProject/curriculum)) is licensed under **[CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/)** (created by Erik Trautman and contributors).
-- BuildLab follows a **Link-and-Reference Only** policy: it stores official titles, verified URLs, and original BuildLab explanations/exercises/extensions, and does **not** copy or republish Odin lesson bodies or assignment descriptions.
-- See [docs/CONTENT-LICENSING.md](docs/CONTENT-LICENSING.md) for full details and the planned license for BuildLab's own original code and prose.
+- **Original Application Source Code (`index.html`, `css/`, `js/`, `tests/`, `.github/`):** **MIT License**.
+- **Original BuildLab Educational Content (`README.md`, `docs/`, original BuildLab prose/examples/exercises in `data/`):** **[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)**.
+- **External Curriculum Companion — [The Odin Project](https://www.theodinproject.com/):** Separately licensed under **[CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/)** (created by Erik Trautman and contributors). BuildLab follows a strict **Link-and-Reference Only** policy and does **not** copy or republish Odin lesson bodies or complete assignment descriptions.
 
 ---
 
-## Next Step
+## Next Milestone
 
-Review the `v0.1` blueprint documents — especially the curriculum sequence, planned folder structure, licensing choice for BuildLab's original work, and `v0.2` scope — before approving implementation of `v0.2`.
+After verifying `v0.2`, the next planned release is `v0.3`: inline sandboxed `iframe` previews, downloadable starter files, and expanded playground workflows. See [docs/ROADMAP.md](docs/ROADMAP.md).

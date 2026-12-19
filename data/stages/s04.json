@@ -1,0 +1,202 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "S04",
+  "mode": "fast-track",
+  "title": "Layout and Responsive Design",
+  "summary": "Compose 1D rows with Flexbox, 2D shells with CSS Grid, and fluid mobile-first layouts that hold together from 360px to 1440px.",
+  "prerequisites": { "required": ["S03"], "recommended": [] },
+  "estimatedScope": "3 focused sessions",
+  "learningObjectives": [
+    "Choose purposefully between Flexbox (1D axis) and CSS Grid (2D rows & columns)",
+    "Align headers, nav bars, and wrapping card lists cleanly with gap instead of margin hacks",
+    "Build mobile-first responsive shells with minimal @media (min-width: ...) breakpoints",
+    "Prevent horizontal overflow caused by wide images, code blocks, or missing min-width: 0"
+  ],
+  "essentialConcepts": [
+    "Flexbox: main axis vs. cross axis, justify-content, align-items, gap, flex-wrap, flex: 1",
+    "CSS Grid: grid-template-columns, fr, repeat(auto-fit, minmax(...))",
+    "Positioning basics: static, relative, sticky, fixed (when actually needed)",
+    "Mobile-first @media (min-width: ...) and max-width: 100% media safety"
+  ],
+  "whatCanBePostponed": [
+    "CSS Subgrid, container queries, and named grid-template-areas art",
+    "Complex parallax or overlapping magazine layouts",
+    "Art-directed responsive <picture> breakpoints (E01)"
+  ],
+  "lessons": [
+    {
+      "id": "S04-L01",
+      "title": "Flexbox (1D) vs. CSS Grid (2D)",
+      "summary": "Use Flexbox along a single row or column, and CSS Grid when rows and columns work together.",
+      "tags": ["css", "flexbox", "grid", "layout", "axes", "gap"],
+      "understand": {
+        "paragraphs": [
+          "Almost every modern interface reduces to two layout tools. Use Flexbox when you are lining items up in ONE direction — a navigation bar, a row of action buttons, or a badge + title header. Use CSS Grid when you need TWO dimensions working together — an app shell with sidebar + main content, or a grid of cards aligned in crisp columns and rows.",
+          "With Flexbox, remember the axis rule: justify-content distributes items along the main axis (horizontal in row mode), while align-items aligns along the cross axis (vertical in row mode). Flip flex-direction to column and those two axes swap!",
+          "With CSS Grid, repeat(auto-fit, minmax(240px, 1fr)) creates a responsive card grid automatically — zero media queries needed for basic wrapping. Always use gap for spacing between siblings instead of juggling margin-right exceptions."
+        ],
+        "visual": {
+          "type": "flow",
+          "nodes": ["1D row/col → Flexbox", "2D page/grid → CSS Grid", "Combine both freely"],
+          "caption": "BuildLab uses CSS Grid for the sidebar + workspace shell and Flexbox for the topbar and button rows."
+        },
+        "keyPoints": [
+          "Add min-width: 0 on Grid or Flex children that contain long <pre> code blocks or URLs — otherwise they refuse to shrink and blow out page width.",
+          "Prefer gap over negative margins or :last-child margin resets.",
+          "Use DevTools Grid/Flex overlay badges to see invisible tracks and alignment lines immediately."
+        ],
+        "postpone": [
+          "Floats and clearfix hacks (legacy only — no longer needed for modern layouts).",
+          "memorizing all 18 Flexbox/Grid shorthand combinations."
+        ]
+      },
+      "experiment": {
+        "intro": "Open this combined Grid + Flexbox mini-layout in CodePen or MDN Playground and resize the preview pane.",
+        "recommendedPlayground": "codepen",
+        "examples": [
+          {
+            "title": "App shell (Grid) + Toolbar (Flex) + Auto-wrap cards",
+            "language": "css",
+            "code": "/* 1D Flexbox toolbar */\n.toolbar {\n  display: flex;\n  flex-wrap: wrap;\n  align-items: center;\n  justify-content: space-between;\n  gap: 0.75rem;\n}\n\n/* 2D Grid auto-responsive cards — no media query required */\n.card-grid {\n  display: grid;\n  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));\n  gap: 1rem;\n}\n\n/* 2D Grid app shell on wider screens */\n@media (min-width: 900px) {\n  .shell {\n    display: grid;\n    grid-template-columns: 260px minmax(0, 1fr);\n    gap: 1.5rem;\n    align-items: start;\n  }\n}",
+            "explanation": "Notice minmax(0, 1fr) on the main column: that prevents wide code blocks from stretching the entire page past 100vw."
+          }
+        ]
+      },
+      "build": {
+        "exercises": [
+          {
+            "title": "Navbar + Card Index Layout",
+            "prompt": "Build a header bar with brand on the left and 3 links on the right (Flexbox), above a 4-card curriculum grid (CSS Grid).",
+            "steps": [
+              "Space links and cards strictly with gap — zero margins between siblings.",
+              "Enable Flex/Grid overlays in DevTools and resize from 1200px down to 360px.",
+              "Verify cards drop cleanly from 3–4 columns down to 1 column with no overlapping text."
+            ],
+            "hints": [
+              "If navbar items squeeze weirdly on a phone, add flex-wrap: wrap.",
+              "If one card grows taller than neighbors, CSS Grid automatically stretches sibling tracks in that row."
+            ]
+          }
+        ],
+        "odinProjects": [
+          {
+            "title": "Project: Landing Page",
+            "url": "https://www.theodinproject.com/lessons/foundations-landing-page",
+            "extension": "Ensure the landing page stays fluid down to 360px using custom properties and visible :focus-visible nav states."
+          },
+          {
+            "title": "Project: Admin Dashboard",
+            "url": "https://www.theodinproject.com/lessons/node-path-intermediate-html-and-css-admin-dashboard",
+            "extension": "Add a collapsible sidebar toggle below 768px."
+          }
+        ]
+      },
+      "verify": {
+        "criteria": [
+          "I can explain why I chose Flexbox vs. CSS Grid for each region on the page.",
+          "Zero floats, absolute-position layout hacks, or negative margins are used.",
+          "Cards wrap smoothly across desktop, tablet, and narrow mobile widths."
+        ],
+        "commonMistakes": [
+          "Forgetting flex-wrap: wrap on horizontal groups that exceed phone width.",
+          "Using fixed width: 1200px instead of max-width: 1200px.",
+          "Nesting 4 levels of Flexbox divs when a single CSS Grid achieves the layout directly."
+        ]
+      },
+      "reflect": {
+        "questions": [
+          "What changes when flex-direction switches from row to column?",
+          "Why does minmax(0, 1fr) behave more safely than bare 1fr when a grid cell holds a <pre> code block?"
+        ]
+      },
+      "externalResources": [
+        { "title": "Introduction to Flexbox (The Odin Project)", "url": "https://www.theodinproject.com/lessons/foundations-introduction-to-flexbox", "source": "The Odin Project (External)" },
+        { "title": "Axes (The Odin Project)", "url": "https://www.theodinproject.com/lessons/foundations-axes", "source": "The Odin Project (External)" },
+        { "title": "Alignment (The Odin Project)", "url": "https://www.theodinproject.com/lessons/foundations-alignment", "source": "The Odin Project (External)" },
+        { "title": "Introduction to Grid (The Odin Project)", "url": "https://www.theodinproject.com/lessons/node-path-intermediate-html-and-css-introduction-to-grid", "source": "The Odin Project (External)" },
+        { "title": "Using Flexbox and Grid (The Odin Project)", "url": "https://www.theodinproject.com/lessons/node-path-intermediate-html-and-css-using-flexbox-and-grid", "source": "The Odin Project (External)" }
+      ]
+    },
+    {
+      "id": "S04-L02",
+      "title": "Mobile-First Responsive Design & Overflow Control",
+      "summary": "Start with a single readable column, let natural flow do the heavy lifting, and add breakpoints only where content actually needs them.",
+      "tags": ["css", "responsive", "media-queries", "mobile-first", "overflow", "sticky"],
+      "understand": {
+        "paragraphs": [
+          "Unstyled HTML is already naturally responsive: text wraps to fit any screen. Layouts break only when developers hardcode rigid widths. Mobile-first design writes the clean single-column layout as your default (zero media queries), then layers wider enhancements inside @media (min-width: ...) only when a screen genuinely has room for a sidebar or multi-column split.",
+          "Before reaching for a media query, try natural responsiveness tools first: max-width: 100% on images, width: min(100% - 2rem, 68rem) for centered containers, clamp() for headings, and auto-fit CSS Grid tracks.",
+          "Test real breakpoints by dragging DevTools Device Toolbar through 360px (small phone), 768px (tablet), 1280px (laptop), and 1440px (desktop) — plus 200% browser zoom."
+        ],
+        "keyPoints": [
+          "Let images scale safely: img { max-width: 100%; height: auto; display: block; }.",
+          "Put wide <table> or <pre> elements inside a scrollable container (overflow-x: auto) so the whole page never scrolls sideways.",
+          "Use position: sticky sparingly (like a slim top bar) and always test that anchor jumps respect scroll-padding-top."
+        ],
+        "postpone": [
+          "Targeting specific phone model names (iPhone/Pixel widths) — size breakpoints to your content instead.",
+          "Complex mobile gesture drawers beyond a clean button + Escape key toggle."
+        ]
+      },
+      "experiment": {
+        "intro": "Apply these four defensive responsive rules and test in DevTools at 360px width.",
+        "recommendedPlayground": "mdn-playground",
+        "examples": [
+          {
+            "title": "Natural responsiveness & overflow guards",
+            "language": "css",
+            "code": "/* Centered fluid container without a media query */\n.container {\n  width: min(100% - 2rem, 68rem);\n  margin-inline: auto;\n}\n\n/* Fluid heading size between 1.5rem and 2.25rem */\nh1 {\n  font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2.25rem);\n}\n\n/* Images never overflow their card */\nimg {\n  max-width: 100%;\n  height: auto;\n}\n\n/* Wide tables scroll internally instead of breaking the page */\n.table-wrap {\n  width: 100%;\n  overflow-x: auto;\n}",
+            "explanation": "Notice how little code this takes — you rarely need 6+ media queries if your base layout flows naturally."
+          }
+        ]
+      },
+      "build": {
+        "exercises": [
+          {
+            "title": "Two-Column Workspace Shell (BuildLab Tie-In: BTP-06)",
+            "prompt": "Upgrade your S03 notes page so it renders as a clean single column on 360px phones and promotes to sidebar + reading column at 920px+.",
+            "steps": [
+              "Write the stacked mobile layout first outside any @media block.",
+              "Add one @media (min-width: 920px) rule switching to CSS Grid (260px minmax(0, 1fr)).",
+              "Include a long code line inside <pre> and confirm ONLY the code box scrolls horizontally on 360px, not the body."
+            ],
+            "hints": [
+              "Run document.documentElement.scrollWidth <= window.innerWidth in DevTools Console at 360px — it should print true.",
+              "Make sure <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"> is present in <head>."
+            ]
+          }
+        ],
+        "odinProjects": [
+          {
+            "title": "Project: Landing Page",
+            "url": "https://www.theodinproject.com/lessons/foundations-landing-page",
+            "extension": "Verify zero horizontal scroll at 360px, 768px, 1280px, and 200% zoom."
+          }
+        ]
+      },
+      "verify": {
+        "criteria": [
+          "document.documentElement.scrollWidth <= window.innerWidth returns true at 360px, 768px, and 1280px.",
+          "At 200% browser zoom, text remains readable without clipping or overlapping controls.",
+          "Images and code blocks stay cleanly inside their parent containers."
+        ],
+        "commonMistakes": [
+          "Forgetting the viewport meta tag, causing mobile browsers to fake a 980px desktop width.",
+          "Slapping overflow-x: hidden on body to hide a layout bug instead of fixing the overflowing child.",
+          "Making desktop-first CSS with giant overrides to undo widths on phones."
+        ]
+      },
+      "reflect": {
+        "questions": [
+          "Which parts of your layout adapted cleanly without a single media query?",
+          "Why is hiding overflow on body risky compared to fixing the element that actually overflows?"
+        ]
+      },
+      "externalResources": [
+        { "title": "Natural Responsiveness (The Odin Project)", "url": "https://www.theodinproject.com/lessons/node-path-advanced-html-and-css-natural-responsiveness", "source": "The Odin Project (External)" },
+        { "title": "Media Queries (The Odin Project)", "url": "https://www.theodinproject.com/lessons/node-path-advanced-html-and-css-media-queries", "source": "The Odin Project (External)" },
+        { "title": "Positioning (The Odin Project)", "url": "https://www.theodinproject.com/lessons/node-path-intermediate-html-and-css-positioning", "source": "The Odin Project (External)" }
+      ]
+    }
+  ]
+}
