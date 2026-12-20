@@ -4,7 +4,12 @@
   "mode": "fast-track",
   "title": "HTML Fundamentals and Semantics",
   "summary": "Write clean, valid, accessible HTML documents where every tag describes the meaning of its content — before touching CSS.",
-  "prerequisites": { "required": ["S01"], "recommended": [] },
+  "prerequisites": {
+    "required": [
+      "S01"
+    ],
+    "recommended": []
+  },
   "estimatedScope": "2–3 focused sessions",
   "learningObjectives": [
     "Author a valid HTML5 boilerplate with lang, UTF-8 charset, and responsive viewport",
@@ -29,7 +34,14 @@
       "id": "S02-L01",
       "title": "Document Boilerplate & Semantic Landmarks",
       "summary": "Describe what each part of a page IS (header, nav, article, button), not just how you want it to look.",
-      "tags": ["html", "semantics", "boilerplate", "landmarks", "headings", "accessibility"],
+      "tags": [
+        "html",
+        "semantics",
+        "boilerplate",
+        "landmarks",
+        "headings",
+        "accessibility"
+      ],
       "understand": {
         "paragraphs": [
           "HTML builds a tree of meaning — not a visual drawing. When a screen reader, search engine, or CSS file inspects your page, it reads tags like <main>, <nav>, <h1>, and <button>. Replacing everything with generic <div> tags throws away built-in keyboard navigation, focus behavior, and structure.",
@@ -38,7 +50,12 @@
         ],
         "visual": {
           "type": "flow",
-          "nodes": ["<header>", "<nav>", "<main> (<h1> + <section>)", "<footer>"],
+          "nodes": [
+            "<header>",
+            "<nav>",
+            "<main> (<h1> + <section>)",
+            "<footer>"
+          ],
           "caption": "Even with zero CSS, semantic landmarks make the document outline readable in DevTools and assistive tech."
         },
         "keyPoints": [
@@ -106,26 +123,49 @@
         ]
       },
       "externalResources": [
-        { "title": "HTML Boilerplate (The Odin Project)", "url": "https://www.theodinproject.com/lessons/foundations-html-boilerplate", "source": "The Odin Project (External)" },
-        { "title": "Working with Text (The Odin Project)", "url": "https://www.theodinproject.com/lessons/foundations-working-with-text", "source": "The Odin Project (External)" },
-        { "title": "Lists (The Odin Project)", "url": "https://www.theodinproject.com/lessons/foundations-lists", "source": "The Odin Project (External)" }
+        {
+          "title": "HTML Boilerplate (The Odin Project)",
+          "url": "https://www.theodinproject.com/lessons/foundations-html-boilerplate",
+          "source": "The Odin Project (External)"
+        },
+        {
+          "title": "Working with Text (The Odin Project)",
+          "url": "https://www.theodinproject.com/lessons/foundations-working-with-text",
+          "source": "The Odin Project (External)"
+        },
+        {
+          "title": "Lists (The Odin Project)",
+          "url": "https://www.theodinproject.com/lessons/foundations-lists",
+          "source": "The Odin Project (External)"
+        }
       ]
     },
     {
       "id": "S02-L02",
       "title": "Links, Images & Relative Paths",
       "summary": "Connect multiple HTML pages and local images reliably so sites work on both localhost and GitHub Pages.",
-      "tags": ["html", "links", "images", "alt", "paths", "relative"],
+      "tags": [
+        "html",
+        "links",
+        "images",
+        "alt",
+        "paths",
+        "relative"
+      ],
       "understand": {
         "paragraphs": [
-          "Real projects span multiple files and folders. Relative paths tell the browser how to find another file starting FROM the file currently open: ./ means 'this same folder', ../ means 'go up one folder', and pages/about.html means 'enter the pages subfolder'.",
-          "Avoid root-absolute paths starting with a bare slash like /images/cat.png during static projects. On http://localhost:8000/ that looks at the root, but on GitHub Pages (https://user.github.io/build-the-web-lab/) a leading slash skips the repository name and triggers a 404!",
-          "For images, always supply a descriptive alt attribute describing what matters in context — or alt=\"\" (empty string) when an image is purely decorative, so screen readers skip redundant chatter. For external links that open in a new tab, pair target=\"_blank\" with rel=\"noopener noreferrer\"."
+          "A relative URL in an href or src is resolved against the URL of the current HTML document — the page that contains that attribute — not automatically against the project folder. From a document in the same folder, ./ means 'this folder'; ../ means 'go up one folder'; pages/guide.html means 'enter the pages folder'. The browser applies the same rule to links and images.",
+          "A document-relative path such as ./images/diagram.png starts from the current document's folder. A root-relative path such as /images/diagram.png starts at the website origin's root (the first slash after the domain), regardless of the current document's folder.",
+          "That origin-root behavior is why root-relative paths can break on a GitHub Pages project site. For example, on https://username.github.io/build-the-web-lab/, /images/diagram.png points to https://username.github.io/images/diagram.png and skips the /build-the-web-lab/ project path. For a portable project site, prefer correct document-relative paths such as ./images/diagram.png or ../images/diagram.png.",
+          "For an external link with target=\"_blank\", rel=\"noopener\" prevents the newly opened page from using window.opener to control the page that opened it. rel=\"noreferrer\" additionally withholds the Referer header (the previous page URL); modern browsers also treat noreferrer as implying noopener. Using rel=\"noopener noreferrer\" makes both intentions explicit.",
+          "Give meaningful images concise alt text that communicates their purpose in context, or alt=\"\" for a decorative image. Set width and height to values that preserve the image's intrinsic aspect ratio (for example, a 16:9 image can use 640 by 360). These attributes let the browser reserve the right shape before the image loads; use CSS max-width: 100%; height: auto; when making it responsive."
         ],
         "keyPoints": [
-          "Relative links (./about.html, ../index.html) stay portable across folders, local servers, and GitHub Pages subpaths.",
-          "External links with target=\"_blank\" must always include rel=\"noopener noreferrer\".",
-          "Write concise alt text explaining purpose, never 'image of' or 'picture of'."
+          "For href and src, resolve a relative URL from the URL of the HTML document containing it.",
+          "./ is document-folder relative; ../ moves to the parent folder; / starts at the website origin root.",
+          "A leading slash can skip the repository subpath on a GitHub Pages project site.",
+          "Use target=\"_blank\" with rel=\"noopener noreferrer\" when an external link opens a new tab.",
+          "Image width and height should preserve the source image's aspect ratio; use responsive CSS to scale it down."
         ],
         "postpone": [
           "Responsive <picture> / srcset art direction (covered in E01).",
@@ -133,30 +173,92 @@
         ]
       },
       "experiment": {
-        "intro": "Study this small multi-page folder layout and trace each href/src path from the file containing it.",
+        "intro": "Keep this folder tree beside you while tracing paths. For each href or src, begin at the URL of the HTML document that contains it. The same diagram file needs a different relative path from index.html than it does from a page inside pages/.",
         "recommendedPlayground": "codepen",
         "examples": [
           {
-            "title": "Folder layout & portable relative links",
+            "title": "Folder layout & document-relative paths",
             "language": "html",
-            "code": "<!-- Folder tree:\n  site/\n    index.html\n    pages/\n      guide.html\n    images/\n      diagram.png\n-->\n\n<!-- Inside site/index.html -->\n<a href=\"./pages/guide.html\">Read the guide</a>\n<img src=\"./images/diagram.png\" alt=\"Request flow from browser to static server\" width=\"480\" height=\"240\">\n\n<!-- Inside site/pages/guide.html -->\n<a href=\"../index.html\">Back to home</a>\n<img src=\"../images/diagram.png\" alt=\"Request flow from browser to static server\">\n\n<!-- External link in a new tab -->\n<a href=\"https://www.theodinproject.com/\" target=\"_blank\" rel=\"noopener noreferrer\">The Odin Project (opens in new tab)</a>",
-            "explanation": "Notice how site/index.html uses ./ while site/pages/guide.html steps up one level with ../ first. Adding width and height also prevents layout shift while images load."
+            "code": "my-website/\n├── index.html\n├── pages/\n│   ├── guide.html\n│   └── resources.html\n└── images/\n    └── diagram.png\n\n<!-- Inside my-website/index.html -->\n<a href=\"./pages/guide.html\">Read the guide</a>\n<img src=\"./images/diagram.png\" alt=\"A simple diagram of a browser requesting a page\" width=\"640\" height=\"360\">\n\n<!-- Inside my-website/pages/guide.html -->\n<a href=\"../index.html\">Back to home</a>\n<a href=\"./resources.html\">Related resources</a>\n<img src=\"../images/diagram.png\" alt=\"The browser-to-server request flow\" width=\"640\" height=\"360\">",
+            "explanation": "Both img elements request the same file, but the first starts from the project root document and the second starts from inside pages/. The width and height shown are a 16:9 example; use dimensions matching your actual image."
           }
-        ]
+        ],
+        "pathTrace": [
+          {
+            "document": "index.html",
+            "attribute": "href",
+            "value": "./pages/guide.html",
+            "destination": "pages/guide.html",
+            "explanation": "Starts in the project root folder (./), enters pages/, and opens guide.html."
+          },
+          {
+            "document": "index.html",
+            "attribute": "src",
+            "value": "./images/diagram.png",
+            "destination": "images/diagram.png",
+            "explanation": "Starts in the project root folder (./), enters images/, and loads diagram.png."
+          },
+          {
+            "document": "pages/guide.html",
+            "attribute": "href",
+            "value": "../index.html",
+            "destination": "index.html",
+            "explanation": "Steps up one folder (../) from pages/ to the project root, then opens index.html."
+          },
+          {
+            "document": "pages/guide.html",
+            "attribute": "src",
+            "value": "../images/diagram.png",
+            "destination": "images/diagram.png",
+            "explanation": "Steps up from pages/ to the project root (../), then enters images/ to load the exact same diagram.png file."
+          },
+          {
+            "document": "pages/resources.html",
+            "attribute": "href",
+            "value": "./guide.html",
+            "destination": "pages/guide.html",
+            "explanation": "Both resources.html and guide.html sit inside pages/, so ./ stays inside pages/ and links directly to the sibling."
+          }
+        ],
+        "pathTracePrompt": "Before revealing the answer, predict the destination for each href and src. Notice that the two image paths resolve to the same diagram even though their text differs."
       },
       "build": {
         "exercises": [
           {
             "title": "3-Page Relative-Link Notes Site",
-            "prompt": "Build a tiny 3-page site with index.html at root and two topic pages inside a pages/ subfolder, plus one image or inline SVG diagram.",
+            "prompt": "Build a small three-page website using a root homepage, two sibling topic pages in pages/, and one local image in images/. Every page must link to the homepage, the two topic pages must cross-link to each other, and at least one page must display the local image with useful alt text.",
             "steps": [
-              "Link from index.html to both pages inside pages/ using ./pages/...",
-              "Link back from each subfolder page to ../index.html and cross-link to the sibling page.",
-              "Verify every link works on python3 -m http.server 8000 with zero 404 entries in DevTools → Network."
+              "On your Desktop, create a folder named my-website. In VS Code, choose File → Open Folder and open the my-website folder (not its parent folder).",
+              "Inside my-website, create index.html. Create a pages folder containing guide.html and resources.html. Create an images folder (via VS Code's New Folder icon or `mkdir -p ~/Desktop/my-website/pages ~/Desktop/my-website/images` in Terminal) and place a real PNG image named diagram.png inside images/ (for example, any saved screenshot or simple sketch). Do not create an empty text file with a .png extension. If your image is not 16:9, update the width and height attributes below to preserve its actual aspect ratio.",
+              "Copy the index.html starter below into the project root. It links to both topic pages using ./pages/... and loads the image using ./images/diagram.png.",
+              "Copy the guide.html and resources.html starter files into the pages folder. From those files, use ../index.html to go up to the homepage, ./resources.html or ./guide.html to cross-link to the sibling page, and ../images/diagram.png to reach the image folder.",
+              "Check that all three files use the exact filenames and capitalization shown in the folder tree. If you choose different names, update every href and src that refers to them.",
+              "Open the VS Code integrated terminal with my-website as the current folder. Run python3 -m http.server 8000, then visit http://localhost:8000/ in your browser. Keep the terminal running while you test; press Ctrl+C in that terminal to stop the server.",
+              "Click every navigation link from every page. Confirm the image appears. In DevTools → Network, enable Preserve log, reload, and inspect the Document and Img requests. Check that files requested through http://localhost:8000/ return HTTP 200 and that no requested page or image returns 404."
             ],
             "hints": [
-              "If a link breaks from inside pages/guide.html, trace one step at a time: where am I, and how many ../ jumps reach the target?",
-              "Check exact uppercase/lowercase filenames so Linux hosts match macOS."
+              "A relative path is resolved from the page containing that link or image. Do not calculate every href from the project root.",
+              "From pages/guide.html, one ../ reaches the my-website folder; from that folder, enter images/.",
+              "If the image is not exactly 640 × 360, change the width and height attributes to matching dimensions or another pair with the same ratio."
+            ],
+            "folderTree": "my-website/\n├── index.html\n├── pages/\n│   ├── guide.html\n│   └── resources.html\n└── images/\n    └── diagram.png",
+            "environmentNote": "Use VS Code and a local HTTP server for this multi-folder exercise. CodePen is useful for a small, self-contained HTML/CSS experiment, but it does not reproduce normal navigation between files in your local folders. Do not paste over an unrelated CodePen project.",
+            "starterFiles": [
+              {
+                "title": "my-website/index.html",
+                "language": "html",
+                "code": "<!doctype html>\n<html lang=\"en\">\n  <head>\n    <meta charset=\"utf-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n    <title>My Website</title>\n  </head>\n  <body>\n    <header>\n      <h1>Welcome to my website</h1>\n      <nav aria-label=\"Main navigation\">\n        <a href=\"./index.html\">Home</a>\n        <a href=\"./pages/guide.html\">Guide</a>\n        <a href=\"./pages/resources.html\">Resources</a>\n      </nav>\n    </header>\n    <main>\n      <h2>Start here</h2>\n      <p>This homepage links to both topic pages.</p>\n      <img src=\"./images/diagram.png\" alt=\"A diagram explaining how a browser requests a web page\" width=\"640\" height=\"360\">\n    </main>\n  </body>\n</html>"
+              },
+              {
+                "title": "my-website/pages/guide.html",
+                "language": "html",
+                "code": "<!doctype html>\n<html lang=\"en\">\n  <head>\n    <meta charset=\"utf-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n    <title>Guide | My Website</title>\n  </head>\n  <body>\n    <header>\n      <h1>Guide</h1>\n      <nav aria-label=\"Main navigation\">\n        <a href=\"../index.html\">Home</a>\n        <a href=\"./resources.html\">Resources</a>\n      </nav>\n    </header>\n    <main>\n      <h2>Getting started</h2>\n      <p>This page links back to the homepage and across to its sibling.</p>\n      <img src=\"../images/diagram.png\" alt=\"The browser-to-server request flow\" width=\"640\" height=\"360\">\n    </main>\n  </body>\n</html>"
+              },
+              {
+                "title": "my-website/pages/resources.html",
+                "language": "html",
+                "code": "<!doctype html>\n<html lang=\"en\">\n  <head>\n    <meta charset=\"utf-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n    <title>Resources | My Website</title>\n  </head>\n  <body>\n    <header>\n      <h1>Resources</h1>\n      <nav aria-label=\"Main navigation\">\n        <a href=\"../index.html\">Home</a>\n        <a href=\"./guide.html\">Guide</a>\n      </nav>\n    </header>\n    <main>\n      <h2>Useful resources</h2>\n      <p>This page links back home and cross-links to the guide.</p>\n      <ul>\n        <li><a href=\"https://developer.mozilla.org/\" target=\"_blank\" rel=\"noopener noreferrer\">MDN Web Docs</a></li>\n      </ul>\n    </main>\n  </body>\n</html>"
+              }
             ]
           }
         ],
@@ -166,29 +268,60 @@
             "url": "https://www.theodinproject.com/lessons/foundations-recipes",
             "extension": "Keep all recipe detail pages inside a recipes/ subfolder and verify every back-link uses ../index.html."
           }
-        ]
+        ],
+        "localServer": {
+          "title": "Start the local HTTP server from the project root",
+          "command": "cd ~/Desktop/my-website\npython3 -m http.server 8000",
+          "steps": [
+            "In Terminal or the VS Code integrated terminal, make sure the current directory is my-website — the folder that directly contains index.html, pages/, and images/. If you created it on the Desktop as instructed, use cd ~/Desktop/my-website.",
+            "Run python3 -m http.server 8000. The terminal should report that it is serving HTTP on port 8000.",
+            "Open http://localhost:8000/ in the browser. Leave the terminal process running; returning to the terminal and pressing Ctrl+C stops it.",
+            "If port 8000 is already in use, run python3 -m http.server 8001 and open http://localhost:8001/ instead."
+          ]
+        }
       },
       "verify": {
         "criteria": [
-          "Every internal link and image loads with HTTP 200 in DevTools → Network.",
-          "Zero href or src values begin with a bare leading /.",
-          "Every meaningful <img> has accurate alt text, and any target=\"_blank\" anchor includes rel=\"noopener noreferrer\"."
+          "The homepage opens both topic pages; each topic page links back home and cross-links to its sibling.",
+          "The local image loads on the pages where it is referenced and has useful alt text.",
+          "Each href and src resolves from the current HTML document's URL; no required project link begins with a root slash.",
+          "Files requested through the local HTTP server return HTTP 200 in DevTools Network, with no missing-file 404 responses.",
+          "Filenames and folder names match the paths exactly, including letter case."
         ],
         "commonMistakes": [
-          "Hardcoding local machine paths like /Users/name/Desktop/photo.jpg (fails on everyone else's computer and online).",
-          "Using spaces or mismatched capitalization in filenames (My Page.HTML).",
-          "Forgetting ../ when linking back up from a subfolder."
+          "Hardcoding local machine paths like /Users/name/Desktop/photo.jpg (fails on another computer and online).",
+          "Using a leading slash and accidentally starting at the domain root instead of the GitHub Pages project subpath.",
+          "Forgetting ../ when linking from a page inside pages/ back to the project root or images folder.",
+          "Using spaces or mismatched capitalization in filenames. macOS may be case-insensitive while GitHub Pages hosting is case-sensitive.",
+          "Checking links by double-clicking an HTML file with file:// instead of testing through the local HTTP server."
+        ],
+        "instructions": [
+          "HTML navigation: from the homepage open Guide and Resources; from each topic page return Home; use the sibling-page link to cross-link between Guide and Resources.",
+          "Image loading: confirm the diagram is visible on the homepage and Guide page, and inspect the alt text in the HTML source. Decorative images should use alt=\"\" instead.",
+          "Relative paths: check that index.html uses ./pages/... and ./images/..., while pages/guide.html and pages/resources.html use ../index.html and ../images/... for files in the project root or images folder.",
+          "Case-sensitive names: compare every character in each href/src with the actual folder and filename, including uppercase/lowercase and the .html/.png extension. macOS may hide a case mismatch that a Linux GitHub Pages host will reject.",
+          "DevTools Network: with the local server running, enable Preserve log, reload, and inspect Document and Img requests. The HTTP 200 check applies to files actually requested through http://localhost:8000/ (or the alternate port), not files opened with file://. A 404 means the requested path did not match a served file.",
+          "GitHub Pages: after deploying the site under its repository URL (for example, https://username.github.io/my-website/), test the deployed navigation and image. A path beginning with / starts at username.github.io and can skip /my-website/; document-relative paths preserve the project subpath."
         ]
       },
       "reflect": {
         "questions": [
           "Why does a bare leading slash /css/style.css break when hosted at https://username.github.io/my-repo/?",
-          "What makes alt text genuinely helpful vs. noisy for a screen-reader user?"
+          "What makes alt text genuinely helpful vs. noisy for a screen-reader user?",
+          "Why can the same image file need ./images/diagram.png in index.html but ../images/diagram.png in a page inside pages/?"
         ]
       },
       "externalResources": [
-        { "title": "Links and Images (The Odin Project)", "url": "https://www.theodinproject.com/lessons/foundations-links-and-images", "source": "The Odin Project (External)" },
-        { "title": "Elements and Tags (The Odin Project)", "url": "https://www.theodinproject.com/lessons/foundations-elements-and-tags", "source": "The Odin Project (External)" }
+        {
+          "title": "Links and Images (The Odin Project)",
+          "url": "https://www.theodinproject.com/lessons/foundations-links-and-images",
+          "source": "The Odin Project (External)"
+        },
+        {
+          "title": "Elements and Tags (The Odin Project)",
+          "url": "https://www.theodinproject.com/lessons/foundations-elements-and-tags",
+          "source": "The Odin Project (External)"
+        }
       ]
     }
   ]

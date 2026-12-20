@@ -5,7 +5,7 @@
       "id": "S07",
       "title": "Forms and Browser APIs",
       "summary": "Build accessible HTML forms with native and JS validation, and use built-in Browser APIs (Clipboard, URL hash, Blob downloads, File reading).",
-      "prerequisites": { "required": ["S02", "S04", "S06"] },
+      "prerequisites": { "required": ["S02", "S04", "S06"], "recommended": ["S03"] },
       "estimatedScope": "Outline · Full lessons in v0.7",
       "learningObjectives": [
         "Pair every form input with explicit labels and semantic constraints",
@@ -19,7 +19,7 @@
       "id": "S08",
       "title": "Local Storage and JSON",
       "summary": "Serialize application state with JSON, persist data safely in localStorage, handle corruption gracefully, and support portable backups.",
-      "prerequisites": { "required": ["S05", "S06"] },
+      "prerequisites": { "required": ["S05", "S06"], "recommended": ["S07"] },
       "estimatedScope": "Outline · Full lessons in v0.7",
       "learningObjectives": [
         "Convert between JS objects and valid JSON strings",
@@ -33,7 +33,7 @@
       "id": "S09",
       "title": "Asynchronous JavaScript and Fetch API",
       "summary": "Understand non-blocking execution, Promises, async/await, and loading local JSON or public HTTP APIs with proper UI states.",
-      "prerequisites": { "required": ["S05", "S06", "S08"] },
+      "prerequisites": { "required": ["S05", "S06", "S08"], "recommended": ["S07"] },
       "estimatedScope": "Outline · Full lessons in v0.7",
       "learningObjectives": [
         "Explain why JS represents future values as Promises",
@@ -47,7 +47,7 @@
       "id": "S10",
       "title": "Modular Code and Application Organization",
       "summary": "Split growing scripts into focused native ES modules separating data, state/storage, pure logic, and DOM rendering.",
-      "prerequisites": { "required": ["S06", "S08"] },
+      "prerequisites": { "required": ["S06", "S08"], "recommended": ["S09"] },
       "estimatedScope": "Outline · Full lessons in v0.7",
       "learningObjectives": [
         "Organize browser JS with native import/export and .js extensions",
@@ -61,7 +61,7 @@
       "id": "S11",
       "title": "Debugging and Testing",
       "summary": "Diagnose bugs systematically with DevTools breakpoints and write deterministic unit assertions covering edge cases.",
-      "prerequisites": { "required": ["S05", "S06"] },
+      "prerequisites": { "required": ["S05", "S06"], "recommended": ["S10"] },
       "estimatedScope": "Outline · Full lessons in v0.7",
       "learningObjectives": [
         "Step through code with DevTools breakpoints and watch expressions",
@@ -75,7 +75,7 @@
       "id": "S12",
       "title": "Git and GitHub Workflow",
       "summary": "Consolidate the Git habits started in S01: feature branches, line-by-line diff review, remotes, PR self-review, and conflict resolution.",
-      "prerequisites": { "required": ["S01"] },
+      "prerequisites": { "required": ["S01"], "recommended": ["S06"] },
       "estimatedScope": "Outline · Full lessons in v0.7",
       "learningObjectives": [
         "Work safely on branches and review git diff before every commit",
@@ -89,7 +89,7 @@
       "id": "S13",
       "title": "Accessibility and Security Fundamentals",
       "summary": "Build keyboard- and screen-reader-friendly interfaces and eliminate common client-side XSS, link, and sandbox vulnerabilities.",
-      "prerequisites": { "required": ["S02", "S04", "S06", "S07"] },
+      "prerequisites": { "required": ["S02", "S04", "S06", "S07"], "recommended": ["S08", "S09"] },
       "estimatedScope": "Outline · Full lessons in v0.7",
       "learningObjectives": [
         "Audit contrast, landmarks, labels, and keyboard navigation (WCAG 2.2 AA basics)",
@@ -103,7 +103,7 @@
       "id": "S14",
       "title": "Deployment of Browser Applications",
       "summary": "Publish static web apps cleanly to GitHub Pages, verify relative subpath assets over HTTPS, and run post-deploy checks.",
-      "prerequisites": { "required": ["S04", "S06", "S12", "S13"] },
+      "prerequisites": { "required": ["S04", "S06", "S12", "S13"], "recommended": ["S08", "S10", "S11"] },
       "estimatedScope": "Outline · Full lessons in v0.7",
       "learningObjectives": [
         "Deploy static sites via GitHub Pages using relative ./ paths",

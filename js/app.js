@@ -23,7 +23,13 @@ function applyTheme(theme) {
     root.setAttribute('data-theme', theme);
   }
   const label = document.getElementById('theme-label');
-  if (label) label.textContent = THEME_LABELS[theme] || THEME_LABELS.system;
+  const currentLabel = THEME_LABELS[theme] || THEME_LABELS.system;
+  if (label) label.textContent = currentLabel;
+  const themeButton = document.getElementById('theme-toggle');
+  if (themeButton) {
+    themeButton.setAttribute('aria-label', `Change color theme. Current setting: ${currentLabel.replace('Theme: ', '')}.`);
+    themeButton.title = `Change color theme (current: ${currentLabel.replace('Theme: ', '')})`;
+  }
 }
 
 function renderNotFound(route) {
@@ -83,25 +89,67 @@ async function init() {
     sidebarEl.classList.toggle('is-open', open);
     backdropEl.hidden = !open;
     navToggleBtn.setAttribute('aria-expanded', String(open));
+    if (open) {
+      sidebarEl.setAttribute('role', 'dialog');
+      sidebarEl.setAttribute('aria-modal', 'true');
+      window.requestAnimationFrame(() => {
+        if (sidebarEl.classList.contains('is-open')) sidebarEl.querySelector('a[href]')?.focus();
+      });
+    } else {
+      sidebarEl.removeAttribute('role');
+      sidebarEl.removeAttribute('aria-modal');
+    }
+  }
+
+  // Clear modal drawer semantics if user widens viewport to desktop while open
+  const desktopMq = window.matchMedia('(min-width: 920px)');
+  if (typeof desktopMq.addEventListener === 'function') {
+    desktopMq.addEventListener('change', (ev) => {
+      if (ev.matches && sidebarEl.classList.contains('is-open')) {
+        setDrawerOpen(false);
+      }
+    });
   }
 
   navToggleBtn.addEventListener('click', () => {
     setDrawerOpen(!sidebarEl.classList.contains('is-open'));
   });
-  backdropEl.addEventListener('click', () => setDrawerOpen(false));
+  backdropEl.addEventListener('click', () => {
+    setDrawerOpen(false);
+    navToggleBtn.focus();
+  });
   document.addEventListener('keydown', (event) => {
+    if (sidebarEl.classList.contains('is-open') && event.key === 'Tab') {
+      const focusable = [...sidebarEl.querySelectorAll('a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])')];
+      if (focusable.length) {
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        if (event.shiftKey && document.activeElement === first) {
+          event.preventDefault();
+          last.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+          event.preventDefault();
+          first.focus();
+        }
+      } else {
+        event.preventDefault();
+        navToggleBtn.focus();
+      }
+    }
     if (event.key === 'Escape' && sidebarEl.classList.contains('is-open')) {
       setDrawerOpen(false);
       navToggleBtn.focus();
     }
-    // Keyboard shortcut "/" focuses global search when not inside an editable field
+    // Keyboard shortcut "/" focuses global search when not inside an editable field or open modal drawer
     if (
       event.key === '/' &&
+      !sidebarEl.classList.contains('is-open') &&
       !event.ctrlKey &&
       !event.metaKey &&
       !event.altKey &&
       document.activeElement &&
-      !['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)
+      !['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName) &&
+      !document.activeElement.isContentEditable
     ) {
       event.preventDefault();
       searchInput.focus();

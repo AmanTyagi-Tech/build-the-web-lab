@@ -13,12 +13,12 @@ const PLAYGROUND_LINKS = {
   codepen: {
     label: 'CodePen',
     url: 'https://codepen.io/pen/',
-    note: 'Visual HTML/CSS/layout sketches (free tier: 3 files per Pen, public).',
+    note: 'Useful for a small self-contained HTML/CSS experiment; it does not reproduce normal navigation between your local folders.',
   },
   playcode: {
     label: 'Playcode',
     url: 'https://playcode.io/javascript',
-    note: 'Fast JS & multi-file experiments (free Classic mode needs no signup).',
+    note: 'Use a new blank JavaScript workspace for a separate experiment; do not overwrite an existing click-counter project. For console-only snippets, DevTools is simpler.',
   },
   stackblitz: {
     label: 'StackBlitz',
@@ -27,34 +27,52 @@ const PLAYGROUND_LINKS = {
   },
 };
 
-function renderPrereqBar(prereqIds, bundle, store) {
-  const bar = el('div', { class: 'prereq-bar' }, el('span', { class: 'prereq-label', text: 'Prerequisites:' }));
+function getPrerequisiteData(stage, meta = null) {
+  const source = stage?.prerequisites || {};
+  return {
+    required: Array.isArray(source.required) ? source.required : (meta?.prereqs || []),
+    recommended: Array.isArray(source.recommended) ? source.recommended : (meta?.recommendedPrereqs || []),
+  };
+}
 
-  if (!prereqIds || prereqIds.length === 0) {
-    bar.appendChild(el('span', { class: 'badge badge-ready', text: 'None — start here' }));
-    return bar;
-  }
+function renderPrereqBar(prerequisites, bundle, store) {
+  const required = prerequisites?.required || [];
+  const recommended = prerequisites?.recommended || [];
+  const bar = el('div', { class: 'prereq-panel' });
 
-  let unfinishedCount = 0;
-  for (const pid of prereqIds) {
-    const stageData = bundle.loadedStages.get(pid);
-    const done = stageData ? store.isStageCompleted((stageData.lessons || []).map((l) => l.id)) : false;
-    if (!done) unfinishedCount += 1;
-    bar.appendChild(
-      el(
-        'a',
-        { class: done ? 'prereq-chip is-done' : 'prereq-chip', href: `#/stage/${pid}` },
-        done ? `✓ ${pid}` : pid,
-      ),
+  function appendGroup(label, ids, kind) {
+    if (!ids.length) return;
+    const group = el('div', { class: `prereq-group prereq-${kind}` },
+      el('span', { class: 'prereq-label', text: label }),
     );
+    for (const pid of ids) {
+      const stageData = bundle.loadedStages.get(pid) || (bundle.outlines || []).find((item) => item.id === pid);
+      const done = stageData?.lessons?.length
+        ? store.isStageCompleted(stageData.lessons.map((lesson) => lesson.id))
+        : false;
+      const meta = (bundle.manifest.stages || []).find((item) => item.id === pid);
+      const available = Boolean(meta?.ready);
+      const linkLabel = `${done ? '✓ ' : ''}${pid}${available ? '' : ' · outline'}`;
+      group.appendChild(el('a', {
+        class: done ? 'prereq-chip is-done' : 'prereq-chip',
+        href: `#/stage/${pid}`,
+        text: linkLabel,
+        'aria-label': `${pid}${done ? ', completed' : available ? ', not completed' : ', outline only'}`,
+      }));
+    }
+    bar.appendChild(group);
   }
 
-  bar.appendChild(
-    el('span', {
-      class: 'loading-muted',
-      text: unfinishedCount > 0 ? '(Recommended first — never blocked)' : '(All completed)',
-    }),
-  );
+  if (!required.length && !recommended.length) {
+    bar.appendChild(el('span', { class: 'badge badge-ready', text: 'No prerequisites — start here' }));
+  } else {
+    appendGroup('Required foundations', required, 'required');
+    appendGroup('Recommended context (optional)', recommended, 'recommended');
+    bar.appendChild(el('p', {
+      class: 'prereq-note',
+      text: 'These labels describe useful learning order; BuildLab does not block navigation or lock lessons.',
+    }));
+  }
   return bar;
 }
 
@@ -101,6 +119,7 @@ function renderCodeExample(example) {
     class: 'btn btn-sm',
     type: 'button',
     text: 'Copy code',
+    'aria-label': `Copy code: ${example.title}`,
     onClick: () => copyText(example.code, copyBtn),
   });
 
@@ -113,8 +132,55 @@ function renderCodeExample(example) {
       el('span', { class: 'code-label', text: `${example.title}${example.language ? ` · ${example.language}` : ''}` }),
       copyBtn,
     ),
-    el('pre', null, el('code', { text: example.code })),
+    el('pre', { tabindex: '0', 'aria-label': `${example.language || 'Text'} code example` }, el('code', { text: example.code })),
     example.explanation ? el('p', { class: 'code-note', text: example.explanation }) : null,
+  );
+}
+
+function renderInstructionGuide(guide, className = 'callout callout-note') {
+  if (!guide) return null;
+  return el(
+    'div',
+    { class: className },
+    el('p', { class: 'callout-title', text: guide.title || 'How to run this' }),
+    guide.steps?.length ? el('ol', null, guide.steps.map((step) => el('li', { text: step }))) : null,
+  );
+}
+
+function renderPathTrace(pathTrace, prompt) {
+  if (!pathTrace?.length) return null;
+  const hasExplanation = pathTrace.some((item) => item.explanation);
+  return el(
+    'div',
+    { class: 'path-trace-exercise' },
+    el('p', { text: prompt || 'Predict each destination before revealing the answers.' }),
+    el(
+      'details',
+      { class: 'hint-box' },
+      el('summary', { text: 'Reveal the resolved destinations & explanations' }),
+      el(
+        'div',
+        { class: 'table-wrap' },
+        el(
+          'table',
+          { class: 'data-table' },
+          el('thead', null, el('tr', null,
+            el('th', { text: 'Current document' }),
+            el('th', { text: 'Attribute' }),
+            el('th', { text: 'Value' }),
+            el('th', { text: 'Resolved file' }),
+            hasExplanation ? el('th', { text: 'Why' }) : null,
+          )),
+          el('tbody', null, pathTrace.map((item) => el('tr', null,
+            el('td', { text: item.document }),
+            el('td', { text: item.attribute }),
+            el('td', null, el('code', { text: item.value })),
+            el('td', { text: item.destination }),
+            hasExplanation ? el('td', { text: item.explanation || '' }) : null,
+          ))),
+        ),
+      ),
+    ),
   );
 }
 
@@ -140,7 +206,7 @@ export function renderStageView({ stageId, bundle, store, onProgressChange }) {
   const stage = fullStage || outline;
   if (!stage) return null;
 
-  const prereqIds = stage.prerequisites?.required || meta.prereqs || [];
+  const prerequisites = getPrerequisiteData(stage, meta);
 
   const header = el(
     'header',
@@ -162,7 +228,7 @@ export function renderStageView({ stageId, bundle, store, onProgressChange }) {
     ),
     el('h1', { tabindex: '-1', text: `${meta.id}: ${stage.title}` }),
     el('p', { class: 'page-summary', text: stage.summary }),
-    renderPrereqBar(prereqIds, bundle, store),
+    renderPrereqBar(prerequisites, bundle, store),
   );
 
   // Objectives + Essential Concepts + Postpone
@@ -322,6 +388,7 @@ export function renderLessonView({ lessonId, bundle, store, onProgressChange }) 
     ),
   );
 
+  const storageWarning = store.getWarning();
   const header = el(
     'header',
     { class: 'page-header reading-measure' },
@@ -338,13 +405,16 @@ export function renderLessonView({ lessonId, bundle, store, onProgressChange }) 
     ),
     el('h1', { tabindex: '-1', text: lesson.title }),
     el('p', { class: 'page-summary', text: lesson.summary }),
-    renderPrereqBar(stage.prerequisites?.required || [], bundle, store),
+    renderPrereqBar(getPrerequisiteData(stage), bundle, store),
     el(
       'div',
       { class: 'progress-toolbar' },
       el('label', { for: 'lesson-status-select', text: 'Local status:' }),
       statusSelect,
-      el('span', { class: 'loading-muted', text: 'Saved in localStorage on this device.' }),
+      el('span', {
+        class: storageWarning ? 'badge badge-warn' : 'loading-muted',
+        text: storageWarning || 'Saved in localStorage on this device.',
+      }),
     ),
   );
 
@@ -362,7 +432,15 @@ export function renderLessonView({ lessonId, bundle, store, onProgressChange }) 
           onClick: (event) => {
             event.preventDefault();
             const target = document.getElementById(`step-${step}`);
-            if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            if (target) {
+              const sectionHeading = target.querySelector('h2');
+              if (sectionHeading) {
+                sectionHeading.setAttribute('tabindex', '-1');
+                sectionHeading.focus({ preventScroll: true });
+              }
+              const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+              target.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
+            }
           },
         }),
       ),
@@ -372,7 +450,7 @@ export function renderLessonView({ lessonId, bundle, store, onProgressChange }) 
   // 1. UNDERSTAND
   const understand = el(
     'section',
-    { id: 'step-understand', class: 'step-section' },
+    { id: 'step-understand', class: 'step-section', tabindex: '-1' },
     el(
       'div',
       { class: 'step-heading' },
@@ -398,7 +476,7 @@ export function renderLessonView({ lessonId, bundle, store, onProgressChange }) 
   const pgInfo = PLAYGROUND_LINKS[lesson.experiment?.recommendedPlayground];
   const experiment = el(
     'section',
-    { id: 'step-experiment', class: 'step-section' },
+    { id: 'step-experiment', class: 'step-section', tabindex: '-1' },
     el(
       'div',
       { class: 'step-heading' },
@@ -406,7 +484,9 @@ export function renderLessonView({ lessonId, bundle, store, onProgressChange }) 
       el('h2', { text: 'Experiment' }),
     ),
     el('p', { text: lesson.experiment?.intro || 'Copy and modify this working example in your editor or browser console.' }),
+    renderInstructionGuide(lesson.experiment?.executionGuide, 'callout callout-note execution-guide'),
     (lesson.experiment?.examples || []).map((ex) => renderCodeExample(ex)),
+    renderPathTrace(lesson.experiment?.pathTrace, lesson.experiment?.pathTracePrompt),
     pgInfo
       ? el(
           'div',
@@ -416,43 +496,92 @@ export function renderLessonView({ lessonId, bundle, store, onProgressChange }) 
           el('span', { class: 'loading-muted', text: pgInfo.note }),
         )
       : null,
-    el(
-      'div',
-      { class: 'callout callout-note' },
-      el('p', { class: 'callout-title', text: 'In-browser sandbox status' }),
-      el('p', {
-        text: 'Built-in isolated iframe previews and downloadable starter bundles are scheduled for v0.3. In v0.2, use Copy code with your local editor, browser DevTools Console, or the official playground link above.',
-      }),
-    ),
+    lesson.experiment?.kind === 'console'
+      ? el(
+          'div',
+          { class: 'callout callout-note' },
+          el('p', { class: 'callout-title', text: 'Console experiment ≠ interactive browser project' }),
+          el('p', { text: 'A console experiment runs JavaScript and prints messages in DevTools. An interactive browser project combines HTML, CSS, and JavaScript to create or update visible page content and respond to events. This lesson uses the Console; the click-counter project is a separate project and should be left untouched.' }),
+        )
+      : el(
+          'div',
+          { class: 'callout callout-note' },
+          el('p', { class: 'callout-title', text: 'In-browser sandbox status' }),
+          el('p', {
+            text: 'Built-in isolated iframe previews and downloadable starter bundles are scheduled for v0.3. In v0.2, use Copy code with your local editor, browser DevTools, or the external playground above. For multi-file folder navigation, use a local project and HTTP server.',
+          }),
+        ),
   );
 
   // 3. BUILD
+  const buildExercises = (lesson.build?.exercises || []).map((ex) =>
+    el(
+      'article',
+      { class: 'exercise-card' },
+      el('h3', { text: ex.title }),
+      el('p', { text: ex.prompt }),
+      ex.inputNote
+        ? el('div', { class: 'callout callout-note' },
+            el('p', { class: 'callout-title', text: 'Where the input comes from' }),
+            el('p', { text: ex.inputNote }),
+          )
+        : null,
+      ex.environmentNote
+        ? el('div', { class: 'callout callout-note' },
+            el('p', { class: 'callout-title', text: 'Recommended learning environment' }),
+            el('p', { text: ex.environmentNote }),
+          )
+        : null,
+      ex.steps?.length ? el('ol', null, ex.steps.map((st) => el('li', { text: st }))) : null,
+      ex.starterCode ? renderCodeExample({ title: 'Starter code — complete the TODOs', language: 'javascript', code: ex.starterCode }) : null,
+      (ex.starterFiles || []).map((file) => renderCodeExample(file)),
+      ex.promptAlternative
+        ? el('div', { class: 'callout callout-note' },
+            el('p', { class: 'callout-title', text: 'Optional prompt() input alternative' }),
+            el('p', { text: ex.promptAlternative.note }),
+            renderCodeExample({ title: 'Handle prompt cancellation safely', language: 'javascript', code: ex.promptAlternative.code }),
+          )
+        : null,
+      (ex.hints || []).map((hint, idx) =>
+        el(
+          'details',
+          { class: 'hint-box' },
+          el('summary', { text: `Hint ${idx + 1}` }),
+          el('p', { text: hint }),
+        ),
+      ),
+    ),
+  );
+  const localServer = lesson.build?.localServer;
   const build = el(
     'section',
-    { id: 'step-build', class: 'step-section' },
+    { id: 'step-build', class: 'step-section', tabindex: '-1' },
     el(
       'div',
       { class: 'step-heading' },
       el('span', { class: 'step-num', text: '03' }),
       el('h2', { text: 'Build' }),
     ),
-    (lesson.build?.exercises || []).map((ex) =>
-      el(
-        'article',
-        { class: 'exercise-card' },
-        el('h3', { text: ex.title }),
-        el('p', { text: ex.prompt }),
-        ex.steps?.length ? el('ol', null, ex.steps.map((st) => el('li', { text: st }))) : null,
-        (ex.hints || []).map((hint, idx) =>
-          el(
-            'details',
-            { class: 'hint-box' },
-            el('summary', { text: `Hint ${idx + 1}` }),
-            el('p', { text: hint }),
-          ),
-        ),
-      ),
-    ),
+    lesson.build?.exercises?.[0]?.folderTree
+      ? el('div', { class: 'folder-structure-before' },
+          el('h3', { text: 'Create this folder structure first' }),
+          renderCodeExample({ title: lesson.build.exercises[0].folderTreeTitle || 'Folder structure', language: 'text', code: lesson.build.exercises[0].folderTree }),
+        )
+      : null,
+    buildExercises,
+    localServer
+      ? el('div', { class: 'local-server-guide' },
+          el('h3', { text: localServer.title }),
+          renderCodeExample({ title: 'Terminal commands', language: 'bash', code: localServer.command }),
+          el('ol', null, (localServer.steps || []).map((step) => el('li', { text: step }))),
+        )
+      : null,
+    lesson.build?.environmentNote
+      ? el('div', { class: 'callout callout-note' },
+          el('p', { class: 'callout-title', text: 'Recommended learning environment' }),
+          el('p', { text: lesson.build.environmentNote }),
+        )
+      : null,
     lesson.build?.odinProjects?.length
       ? el(
           'div',
@@ -497,7 +626,7 @@ export function renderLessonView({ lessonId, bundle, store, onProgressChange }) 
 
   const verify = el(
     'section',
-    { id: 'step-verify', class: 'step-section' },
+    { id: 'step-verify', class: 'step-section', tabindex: '-1' },
     el(
       'div',
       { class: 'step-heading' },
@@ -505,6 +634,9 @@ export function renderLessonView({ lessonId, bundle, store, onProgressChange }) 
       el('h2', { text: 'Verify' }),
     ),
     el('p', { text: 'Check each item only after testing it yourself in a browser or terminal.' }),
+    lesson.verify?.instructions?.length
+      ? el('ol', { class: 'verification-instructions' }, lesson.verify.instructions.map((instruction) => el('li', { text: instruction })))
+      : null,
     checklist,
     lesson.verify?.commonMistakes?.length
       ? el(
@@ -519,7 +651,7 @@ export function renderLessonView({ lessonId, bundle, store, onProgressChange }) 
   // 5. REFLECT
   const reflect = el(
     'section',
-    { id: 'step-reflect', class: 'step-section' },
+    { id: 'step-reflect', class: 'step-section', tabindex: '-1' },
     el(
       'div',
       { class: 'step-heading' },

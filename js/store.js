@@ -57,13 +57,15 @@ export function sanitizeState(raw) {
 
   if (raw.lessons && typeof raw.lessons === 'object' && !Array.isArray(raw.lessons)) {
     for (const [id, entry] of Object.entries(raw.lessons)) {
-      if (!isSafeKey(id) || !entry || typeof entry !== 'object') continue;
+      if (!isSafeKey(id) || !entry || typeof entry !== 'object' || Array.isArray(entry)) continue;
       const status = VALID_STATUSES.includes(entry.status) ? entry.status : 'not-started';
+      // Status is the canonical value. Rebuild legacy convenience flags from
+      // it instead of trusting contradictory or string-coerced stored fields.
       base.lessons[id] = {
         status,
-        started: Boolean(entry.started || status !== 'not-started'),
-        practised: Boolean(entry.practised || status === 'practised' || status === 'completed'),
-        completed: Boolean(entry.completed || status === 'completed'),
+        started: status !== 'not-started',
+        practised: status === 'practised' || status === 'completed',
+        completed: status === 'completed',
         updatedAt: typeof entry.updatedAt === 'string' ? entry.updatedAt : null,
       };
     }
@@ -71,12 +73,26 @@ export function sanitizeState(raw) {
 
   if (raw.exercises && typeof raw.exercises === 'object' && !Array.isArray(raw.exercises)) {
     for (const [id, entry] of Object.entries(raw.exercises)) {
-      if (!isSafeKey(id) || !entry || typeof entry !== 'object') continue;
+      if (!isSafeKey(id) || !entry || typeof entry !== 'object' || Array.isArray(entry)) continue;
+      const completed = entry.completed === true;
       base.exercises[id] = {
-        completed: Boolean(entry.completed),
-        completedAt: typeof entry.completedAt === 'string' ? entry.completedAt : null,
+        completed,
+        completedAt: completed && typeof entry.completedAt === 'string' ? entry.completedAt : null,
       };
     }
+  }
+
+  // Preserve compatible v0.6 fields if already present in buildlab.progress.v1
+  // so v0.2 updates never discard existing learner data.
+  if (raw.projects && typeof raw.projects === 'object' && !Array.isArray(raw.projects)) {
+    for (const [id, entry] of Object.entries(raw.projects)) {
+      if (!isSafeKey(id) || !entry || typeof entry !== 'object' || Array.isArray(entry)) continue;
+      base.projects[id] = { ...entry };
+    }
+  }
+
+  if (Array.isArray(raw.bookmarks)) {
+    base.bookmarks = raw.bookmarks.filter((item) => typeof item === 'string' && isSafeKey(item));
   }
 
   return base;
@@ -159,9 +175,10 @@ export function createStore(storageBackend = getDefaultStorage()) {
     },
     setExerciseChecked(exerciseId, completed) {
       if (!isSafeKey(exerciseId)) return false;
+      const checked = completed === true;
       state.exercises[exerciseId] = {
-        completed: Boolean(completed),
-        completedAt: completed ? new Date().toISOString() : null,
+        completed: checked,
+        completedAt: checked ? new Date().toISOString() : null,
       };
       return persist();
     },
@@ -181,13 +198,28 @@ export function createStore(storageBackend = getDefaultStorage()) {
     },
     getResumeLesson(orderedLessons) {
       if (!Array.isArray(orderedLessons) || orderedLessons.length === 0) return null;
-      const inProgress = orderedLessons.find((l) => {
-        const st = state.lessons[l.id]?.status;
-        return st === 'started' || st === 'practised';
-      });
-      if (inProgress) return inProgress;
-      const firstUnfinished = orderedLessons.find((l) => state.lessons[l.id]?.status !== 'completed');
-      return firstUnfinished || orderedLessons[0];
+
+      // Prefer the most recently updated in-progress lesson, not simply the
+      // first one in curriculum order. This makes the homepage a useful resume
+      // point when a learner has started more than one lesson.
+      const inProgress = orderedLessons
+        .map((lesson, index) => ({
+          lesson,
+          index,
+          entry: state.lessons[lesson.id],
+        }))
+        .filter(({ entry }) => entry?.status === 'started' || entry?.status === 'practised')
+        .sort((a, b) => {
+          const aTime = Date.parse(a.entry.updatedAt || '') || 0;
+          const bTime = Date.parse(b.entry.updatedAt || '') || 0;
+          return bTime - aTime || b.index - a.index;
+        })[0];
+      if (inProgress) return inProgress.lesson;
+
+      // If nothing is in progress, recommend the first unfinished lesson.
+      // Return null when the authored curriculum is complete so the UI can
+      // offer a review action instead of misleadingly resuming lesson one.
+      return orderedLessons.find((lesson) => state.lessons[lesson.id]?.status !== 'completed') || null;
     },
   };
 }

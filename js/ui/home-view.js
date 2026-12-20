@@ -14,7 +14,19 @@ export function renderHomeView({ bundle, store }) {
   }
 
   const completedCount = orderedLessons.filter((l) => store.getLessonStatus(l.id) === 'completed').length;
+  const inProgressCount = orderedLessons.filter((l) => {
+    const st = store.getLessonStatus(l.id);
+    return st === 'started' || st === 'practised';
+  }).length;
   const resume = store.getResumeLesson(orderedLessons);
+  const allAuthoredComplete = orderedLessons.length > 0 && completedCount === orderedLessons.length;
+  const resumeStatus = resume ? store.getLessonStatus(resume.id) : 'not-started';
+  const hasInProgressLesson = resumeStatus === 'started' || resumeStatus === 'practised';
+  const primaryAction = resume
+    ? { href: `#/lesson/${resume.id}`, text: hasInProgressLesson ? `Continue: ${resume.id} ${resume.title}` : completedCount ? `Next: ${resume.id} ${resume.title}` : `Start: ${resume.id} ${resume.title}` }
+    : allAuthoredComplete
+      ? { href: '#/curriculum', text: 'Review curriculum' }
+      : { href: '#/stage/S01', text: 'Start S01: Getting Started' };
 
   const hero = el(
     'section',
@@ -42,8 +54,8 @@ export function renderHomeView({ bundle, store }) {
       { class: 'btn-row' },
       el('a', {
         class: 'btn btn-primary',
-        href: resume ? `#/lesson/${resume.id}` : '#/stage/S01',
-        text: resume && completedCount > 0 ? `Continue: ${resume.stageId} ${resume.title}` : 'Start S01: Getting Started',
+        href: primaryAction.href,
+        text: primaryAction.text,
       }),
       el('a', { class: 'btn', href: '#/curriculum', text: 'View Curriculum & Prerequisite Map' }),
       el('a', { class: 'btn', href: '#/projects', text: 'Browse Odin Project Catalogue' }),
@@ -61,22 +73,65 @@ export function renderHomeView({ bundle, store }) {
       el('p', { class: 'resume-kicker', text: 'Local progress (saved in this browser only)' }),
       el('p', {
         class: 'resume-title',
-        text: `${completedCount} of ${orderedLessons.length} authored v0.2 lessons marked completed`,
+        text: `${completedCount} of ${orderedLessons.length} authored v0.2 lessons completed${inProgressCount ? ` · ${inProgressCount} in progress` : ''}`,
       }),
-      storageWarning
-        ? el('p', { class: 'loading-muted', text: storageWarning })
-        : el('p', {
-            class: 'loading-muted',
-            text: 'No accounts, no backend, no AI API keys. Full JSON export/import and notes arrive in v0.6.',
-          }),
+      el('p', {
+        class: 'loading-muted',
+        text: allAuthoredComplete
+          ? 'All currently authored v0.2 lessons are marked complete. Revisit a lesson, explore the outlines, or continue with the optional Extended Learning tracks.'
+          : resume
+            ? `${hasInProgressLesson ? 'In progress' : 'Next recommended lesson'}: ${resume.id} · ${resume.title}. Your status and verification checks are stored locally in this browser.`
+            : 'Start with S01. Lesson status and verification checklists are stored locally in this browser.',
+      }),
+      storageWarning ? el('p', { class: 'loading-muted', text: storageWarning }) : null,
+      el('p', {
+        class: 'loading-muted',
+        text: 'No accounts, backend, or AI API keys are required. Notes, bookmarks, project tracking, and JSON export/import are planned for v0.6.',
+      }),
     ),
     resume
       ? el('a', {
           class: 'btn',
           href: `#/lesson/${resume.id}`,
-          text: `Open ${resume.id}`,
+          text: hasInProgressLesson ? 'Resume lesson' : 'Open next lesson',
         })
-      : null,
+      : allAuthoredComplete
+        ? el('a', { class: 'btn', href: '#/curriculum', text: 'Explore curriculum' })
+        : null,
+  );
+
+  const pathwaySection = el(
+    'section',
+    { class: 'section-block' },
+    el('div', { class: 'section-header' }, el('h2', { text: 'Choose Your Learning Path' })),
+    el(
+      'div',
+      { class: 'two-col-info pathway-grid' },
+      el(
+        'article',
+        { class: 'info-panel pathway-card' },
+        el('span', { class: 'badge badge-ready', text: 'Mode A · Primary path' }),
+        el('h3', { text: 'Fast Track · S01–S14' }),
+        el('p', { text: 'The focused route through the practical foundations for building browser applications: HTML, CSS, JavaScript, DOM work, testing, accessibility, Git, and deployment.' }),
+        el('p', { text: `In v0.2, S01–S06 contain ${orderedLessons.length} fully authored five-step lessons. S07–S14 are curriculum outlines with companion links, not completed BuildLab lessons yet.` }),
+        el('a', { class: 'btn btn-primary btn-sm', href: '#/curriculum', text: 'Explore Fast Track' }),
+      ),
+      el(
+        'article',
+        { class: 'info-panel pathway-card' },
+        el('span', { class: 'badge badge-optional', text: 'Mode B · Optional branches' }),
+        el('h3', { text: 'Extended Learning · E01–E07' }),
+        el('p', { text: 'Deeper or broader study alongside the core route, including advanced HTML/CSS, JavaScript tooling, computer science, data structures, testing, Git, and optional frameworks or backend topics.' }),
+        el('p', { text: 'Extended tracks are not a second mandatory path. React and Node.js/database work are explicitly marked advanced and optional; they do not block Fast Track progress.' }),
+        el('a', { class: 'btn btn-sm', href: '#/extended', text: 'Explore Extended Learning' }),
+      ),
+    ),
+    el(
+      'div',
+      { class: 'callout callout-note lesson-structure-note' },
+      el('p', { class: 'callout-title', text: 'What an authored lesson includes' }),
+      el('p', { text: 'Each currently authored lesson follows the same five-part loop: Understand the idea, Experiment with a small example, Build something, Verify it yourself, and Reflect on what you learned. External links to The Odin Project are companion resources (CC BY-NC-SA 4.0) — separate from BuildLab’s own authored lessons. A stage marked Outline has not yet received its full authored lesson set.' }),
+    ),
   );
 
   // Authored S01-S06 cards
@@ -87,7 +142,7 @@ export function renderHomeView({ bundle, store }) {
     el(
       'div',
       { class: 'section-header' },
-      el('h2', { text: 'Available Now — Fast Track S01–S06' }),
+      el('h2', { text: 'Available Now — Authored Fast Track Lessons' }),
       el('span', { class: 'badge badge-ready', text: `${orderedLessons.length} full 5-step lessons` }),
     ),
     el(
@@ -97,6 +152,13 @@ export function renderHomeView({ bundle, store }) {
         const data = bundle.loadedStages.get(s.id);
         const lessonIds = (data?.lessons || []).map((l) => l.id);
         const done = lessonIds.filter((id) => store.getLessonStatus(id) === 'completed').length;
+        const started = lessonIds.filter((id) => {
+          const st = store.getLessonStatus(id);
+          return st === 'started' || st === 'practised';
+        }).length;
+        const stageComplete = lessonIds.length > 0 && done === lessonIds.length;
+        const required = data?.prerequisites?.required || s.prereqs || [];
+        const recommended = data?.prerequisites?.recommended || [];
         return el(
           'a',
           { class: 'stage-card', href: `#/stage/${s.id}` },
@@ -105,8 +167,8 @@ export function renderHomeView({ bundle, store }) {
             { class: 'stage-card-top' },
             el('span', { class: 'stage-id', text: s.id }),
             el('span', {
-              class: done === lessonIds.length && lessonIds.length > 0 ? 'badge badge-ready' : 'badge badge-core',
-              text: `${done}/${lessonIds.length} done`,
+              class: stageComplete ? 'badge badge-ready' : started > 0 ? 'badge badge-progress' : 'badge badge-core',
+              text: stageComplete ? `Completed · ${done}/${lessonIds.length}` : started > 0 ? `In progress · ${done}/${lessonIds.length}` : `${done}/${lessonIds.length} complete`,
             }),
           ),
           el('h3', { text: s.title }),
@@ -114,7 +176,8 @@ export function renderHomeView({ bundle, store }) {
           el(
             'div',
             { class: 'stage-card-meta' },
-            el('span', { text: s.prereqs.length ? `Prereqs: ${s.prereqs.join(', ')}` : 'Prereqs: None' }),
+            el('span', { text: required.length ? `Required: ${required.join(', ')}` : 'Required: None' }),
+            recommended.length ? el('span', { class: 'recommended-meta', text: `Recommended: ${recommended.join(', ')}` }) : null,
           ),
         );
       }),
@@ -167,5 +230,5 @@ export function renderHomeView({ bundle, store }) {
     ),
   );
 
-  return el('div', null, hero, resumeStrip, readySection, statusSection);
+  return el('div', null, hero, resumeStrip, pathwaySection, readySection, statusSection);
 }

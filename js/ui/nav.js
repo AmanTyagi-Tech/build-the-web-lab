@@ -191,7 +191,7 @@ export function wireSearch({ input, panel, getEntries }) {
 
     if (matches.length === 0) {
       panel.appendChild(
-        el('p', { class: 'search-empty', text: `No matches for "${q.trim()}". Try "HTML", "Flexbox", "DOM", or "Calculator".` }),
+        el('p', { class: 'search-empty', text: `No matches for "${q.trim()}". Search checks lesson titles, IDs, tags, stage topics, and project skills. Try a shorter term such as "paths", "S05", "Flexbox", or "Calculator".` }),
       );
       announce(`No search results for ${q.trim()}.`);
       return;
@@ -243,6 +243,13 @@ export function wireSearch({ input, panel, getEntries }) {
     if (event.key === 'Escape') {
       close();
       input.blur();
+    }
+  });
+
+  panel.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') {
+      close();
+      input.focus();
     }
   });
 

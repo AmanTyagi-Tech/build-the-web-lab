@@ -4,7 +4,12 @@
   "mode": "fast-track",
   "title": "JavaScript Fundamentals",
   "summary": "Write clear, testable JavaScript logic using values, conditionals, functions, problem decomposition, arrays, loops, and objects — before touching the DOM.",
-  "prerequisites": { "required": ["S01"], "recommended": [] },
+  "prerequisites": {
+    "required": [
+      "S01"
+    ],
+    "recommended": []
+  },
   "estimatedScope": "4–5 focused sessions",
   "learningObjectives": [
     "Store and compare values safely using const/let, strict equality (===), and conditionals",
@@ -30,17 +35,27 @@
       "id": "S05-L01",
       "title": "Values, Types, Conditionals & Reading Errors",
       "summary": "Predict what expressions evaluate to, prefer strict equality, and treat error messages as exact diagnostic clues.",
-      "tags": ["javascript", "variables", "const", "let", "types", "conditionals", "errors"],
+      "tags": [
+        "javascript",
+        "variables",
+        "const",
+        "let",
+        "types",
+        "conditionals",
+        "errors"
+      ],
       "understand": {
         "paragraphs": [
-          "JavaScript programs transform data values step by step. Use const by default so a variable name cannot be accidentally reassigned; reach for let only when a value genuinely needs to change (like a score counter). Skip var entirely — its loose scoping causes subtle bugs.",
+          "JavaScript programs transform data values step by step. Use const by default so a variable name cannot be accidentally reassigned; reach for let only when a value genuinely needs to change (like a score counter). Skip var in beginner code because its function-scoped behavior can make bugs harder to see.",
           "Always compare with strict equality (=== and !==). Loose equality (==) silently converts types in surprising ways (0 == '' is true, whereas 0 === '' is false). Clear types save hours of confusing debugging.",
-          "Error messages are friends, not failures. A SyntaxError means the browser could not parse the grammar; a ReferenceError means you misspelled or used a name before defining it; a TypeError means you tried to do something impossible on a value (like calling a method on null or undefined). Read the FIRST error line and filename:line number first."
+          "Error messages are diagnostic clues. A SyntaxError means JavaScript could not parse the code. A ReferenceError means a name cannot be resolved (often a misspelling or a variable that was never declared). A TypeError means an operation is not valid for the value you have (for example, reading a property from null). Read the first error, then inspect the filename and line/column shown by DevTools.",
+          "A console experiment and an interactive browser project are different kinds of work. A console snippet runs JavaScript and prints results with console.log(); it does not create a page, button, or visible interface. An interactive project combines HTML, CSS, and JavaScript that responds to browser events, such as the click-counter project. Use the Console for the short experiments in this lesson."
         ],
         "keyPoints": [
-          "Prefer template literals (`Stage ${id}: ${title}`) over tangled string + concatenation.",
-          "Use explicit falsy/empty checks (value === '' or !value.trim()) when user input arrives as strings.",
-          "In DevTools Console, you can test any small JS expression instantaneously without reloading."
+          "Prefer template literals (`Stage ${id}: ${title}`) over tangled string concatenation.",
+          "Use explicit empty checks (value === '' or !value.trim()) when user input arrives as a string.",
+          "DevTools Console is a safe place to run a small snippet without editing or replacing any project files.",
+          "A console.log() result appears in the Console; it does not automatically appear on the web page."
         ],
         "postpone": [
           "Memorizing JavaScript's entire loose-coercion table — simply use === and explicit Number()/String() conversions.",
@@ -48,14 +63,36 @@
         ]
       },
       "experiment": {
-        "intro": "Run this snippet in DevTools Console or Playcode, then change status and minutes to see every branch execute.",
-        "recommendedPlayground": "playcode",
+        "intro": "These are console-only experiments. They print results or deliberately raise an error in DevTools; they do not create a button or change a web page. Use the browser Console rather than an existing click-counter project.",
+        "kind": "console",
+        "recommendedPlayground": null,
+        "executionGuide": {
+          "title": "Run a small experiment without changing an existing project",
+          "steps": [
+            "Open any ordinary web page in Chrome or Brave. Open DevTools Console with Option + Command + J (macOS Chrome/Brave), Ctrl + Shift + J (Windows/Linux Chrome/Brave), or Option + Command + C (macOS Safari, with Develop menu enabled) — or right-click → Inspect → Console.",
+            "Paste one complete example into the Console and press Enter. The output from console.log() appears below the command. The snippet does not edit the page's HTML, CSS, JavaScript files, or saved projects.",
+            "For the first example, keep the outer { and } braces when you rerun it. They create a block scope, so the const and let names can be declared again without a 'has already been declared' error.",
+            "Choose the right tool for the task: use DevTools Console for quick console-only snippets like this lesson; use a new blank CodePen or Playcode workspace when you want a disposable quick sketch (never overwrite an existing click-counter project); use a local HTML/CSS/JS folder in VS Code for multi-file or long-lived projects."
+          ]
+        },
         "examples": [
           {
-            "title": "Strict comparisons & descriptive status labeling",
+            "title": "Strict comparisons & descriptive status labeling (Console)",
             "language": "javascript",
-            "code": "const stageId = 'S05';\nconst completedCount = 0;\nconst totalCount = 3;\n\nlet label = 'In progress';\nif (completedCount === 0) {\n  label = 'Not started';\n} else if (completedCount === totalCount) {\n  label = 'Completed';\n}\n\nconsole.log(`${stageId}: ${label} (${completedCount}/${totalCount})`);\n\n// Compare strict vs loose equality:\nconsole.log('0 === \"\" ->', 0 === '');   // false (predictable)\nconsole.log('0 ==  \"\" ->', 0 == '');    // true  (surprising)",
-            "explanation": "Try intentionally removing a quote or misspelling stageID to observe SyntaxError vs. ReferenceError and read the line number reported."
+            "code": "{\n  const stageId = 'S05';\n  const completedCount = 0;\n  const totalCount = 3;\n\n  let label = 'In progress';\n  if (completedCount === 0) {\n    label = 'Not started';\n  } else if (completedCount === totalCount) {\n    label = 'Completed';\n  }\n\n  console.log(`${stageId}: ${label} (${completedCount}/${totalCount})`);\n  console.log('0 === \"\" ->', 0 === '');   // false\n  console.log('0 ==  \"\" ->', 0 == '');    // true (type conversion)\n}",
+            "explanation": "Change completedCount to 1 and then 3. Predict the label before running the block. The braces let you rerun the example safely even though it declares const and let variables."
+          },
+          {
+            "title": "Intentionally generate a ReferenceError",
+            "language": "javascript",
+            "code": "{\n  const learnerName = 'Aman';\n  console.log(learnerNmae); // misspelled variable name\n}",
+            "explanation": "The declared name is learnerName, but the code asks for learnerNmae. JavaScript cannot find that identifier, so the Console reports a ReferenceError. Correct the spelling and run it again."
+          },
+          {
+            "title": "Intentionally generate a TypeError",
+            "language": "javascript",
+            "code": "{\n  const profile = null;\n  console.log(profile.name); // cannot read a property from null\n}",
+            "explanation": "profile exists, so this is not a ReferenceError. Its value is null, and null has no name property to read. Check whether the value exists before accessing its properties."
           }
         ]
       },
@@ -63,49 +100,83 @@
         "exercises": [
           {
             "title": "Password / Input Gate Check (Console Only)",
-            "prompt": "Write a small snippet that checks a string input and logs clear feedback for: empty string, shorter than 8 characters, missing a digit, or acceptable.",
+            "prompt": "Write a console-only password check that reports whether a supplied test string is empty, shorter than 8 characters, missing a digit, or acceptable. For this exercise, the input comes from a JavaScript string that you type into the code; BuildLab is not secretly supplying a password and there is no HTML form yet.",
             "steps": [
-              "Trim surrounding whitespace first with .trim().",
-              "Handle edge cases top-to-bottom using clean if / else if branches.",
-              "Test all 4 cases plus a whitespace-only string '   '."
+              "Start with the supplied starter code. The test input is the string assigned to `password`; change the text inside its quotes to test another value. This is your input source for the console exercise.",
+              "Call .trim() before validating so surrounding spaces do not make a whitespace-only value look like a real password.",
+              "Handle an empty trimmed value first, then a value shorter than 8 characters, then a value with no digit. Use /\\d/.test(value) for the digit check.",
+              "Use console.log() to print a clear message for each branch. Run the code in DevTools Console; do not edit the existing click-counter project.",
+              "Test at least these 5 inputs by editing `password` and rerunning the block: '' → empty/required message; '   ' → empty/required message (after .trim()); 'short7' → too short (< 8 chars); 'longpassword' → missing a digit; 'GoodPass4' → acceptable.",
+              "Optional: try prompt() as an alternative input source. prompt() returns null when Cancel is pressed; check entered === null before using .trim()."
             ],
             "hints": [
-              "Check empty FIRST before checking length < 8.",
-              "To check for a digit without complex regex, /\\d/.test(value) returns true or false."
-            ]
+              "Check the trimmed value for emptiness before checking its length.",
+              "Use `if (!/\\d/.test(value))` for the 'missing a digit' branch.",
+              "Keep input collection (the test string or prompt) separate from validation logic so the same validation can later be used with an HTML form."
+            ],
+            "inputNote": "The value you are checking is the text between the quotes in `const password = 'ChangeMe42';`. Replace that text with a different test value, run the code in DevTools Console, and repeat for each case. The value is a string, just like a value read from an HTML input.",
+            "starterCode": "{\n  const password = 'ChangeMe42'; // Change this test input yourself\n  const value = password.trim();\n\n  // TODO: Add an if / else if / else chain for:\n  // 1. empty value\n  // 2. fewer than 8 characters\n  // 3. no digit (use /\\d/.test(value))\n  // 4. acceptable password\n}",
+            "promptAlternative": {
+              "note": "You may experiment with prompt() as an optional input source. The user can press Cancel, in which case prompt() returns null rather than a string. Check for null before calling string methods such as trim().",
+              "code": "{\n  const entered = prompt('Enter a sample password:');\n\n  if (entered === null) {\n    console.log('Prompt cancelled. No password was checked.');\n  } else {\n    const trimmed = entered.trim();\n    console.log('Received a string with', trimmed.length, 'characters after trimming outer spaces.');\n  }\n}"
+            }
           }
         ],
         "odinProjects": []
       },
       "verify": {
         "criteria": [
-          "I used const by default and === / !== for all comparisons.",
-          "My check handles whitespace-only strings cleanly instead of accepting them.",
-          "I intentionally caused and read at least one ReferenceError and one TypeError in Console."
+          "I used const by default and === / !== for comparisons.",
+          "My password check trims whitespace and rejects an empty or whitespace-only value.",
+          "I tested all four password outcomes by changing the string assigned to password.",
+          "I intentionally generated and read a ReferenceError and a TypeError, and identified why each occurred.",
+          "If I tried prompt(), I handled Cancel (null) before calling string methods."
         ],
         "commonMistakes": [
           "Writing a single = (assignment) inside an if (...) condition instead of === (comparison).",
-          "Ignoring the very first error in Console and staring at cascading errors below it.",
-          "Reading input values as numbers when prompt/input actually gives strings ('10' + 5 === '105')."
+          "Ignoring the first error in Console and staring at cascading messages below it.",
+          "Calling .trim() on the null value returned when prompt() is cancelled.",
+          "Assuming console.log() creates visible page content. It writes to the Console; DOM work is a separate lesson.",
+          "Reading input values as numbers when prompt() or an HTML input actually gives strings ('10' + 5 is '105')."
         ]
       },
       "reflect": {
         "questions": [
           "Why does BuildLab forbid == in beginner examples when === handles both value and type?",
-          "When you hit a TypeError: cannot read properties of undefined, what is the very first thing you should inspect?"
+          "When you hit a TypeError: cannot read properties of undefined, what is the very first thing you should inspect?",
+          "How is a console-only experiment different from an interactive browser project with buttons and page content?"
         ]
       },
       "externalResources": [
-        { "title": "Variables and Operators (The Odin Project)", "url": "https://www.theodinproject.com/lessons/foundations-variables-and-operators", "source": "The Odin Project (External)" },
-        { "title": "Data Types and Conditionals (The Odin Project)", "url": "https://www.theodinproject.com/lessons/foundations-data-types-and-conditionals", "source": "The Odin Project (External)" },
-        { "title": "Understanding Errors (The Odin Project)", "url": "https://www.theodinproject.com/lessons/foundations-understanding-errors", "source": "The Odin Project (External)" }
+        {
+          "title": "Variables and Operators (The Odin Project)",
+          "url": "https://www.theodinproject.com/lessons/foundations-variables-and-operators",
+          "source": "The Odin Project (External)"
+        },
+        {
+          "title": "Data Types and Conditionals (The Odin Project)",
+          "url": "https://www.theodinproject.com/lessons/foundations-data-types-and-conditionals",
+          "source": "The Odin Project (External)"
+        },
+        {
+          "title": "Understanding Errors (The Odin Project)",
+          "url": "https://www.theodinproject.com/lessons/foundations-understanding-errors",
+          "source": "The Odin Project (External)"
+        }
       ]
     },
     {
       "id": "S05-L02",
       "title": "Functions & Problem Decomposition",
       "summary": "Break fuzzy tasks into plain-English steps, then turn each step into a focused function that returns a value.",
-      "tags": ["javascript", "functions", "return", "decomposition", "pseudocode", "clean-code"],
+      "tags": [
+        "javascript",
+        "functions",
+        "return",
+        "decomposition",
+        "pseudocode",
+        "clean-code"
+      ],
       "understand": {
         "paragraphs": [
           "Writing code before understanding the problem is the single biggest time sink for beginners. Decomposition means writing 4–6 lines of plain English first: what are the inputs, what transformations happen, what is the expected output, and what edge cases exist?",
@@ -114,7 +185,11 @@
         ],
         "visual": {
           "type": "flow",
-          "nodes": ["Inputs (parameters)", "Single Focused Transform", "Return Value (output)"],
+          "nodes": [
+            "Inputs (parameters)",
+            "Single Focused Transform",
+            "Return Value (output)"
+          ],
           "caption": "Separate computing an answer (pure function) from displaying it (console.log or DOM update)."
         },
         "keyPoints": [
@@ -182,16 +257,37 @@
         ]
       },
       "externalResources": [
-        { "title": "Function Basics (The Odin Project)", "url": "https://www.theodinproject.com/lessons/foundations-function-basics", "source": "The Odin Project (External)" },
-        { "title": "Problem Solving (The Odin Project)", "url": "https://www.theodinproject.com/lessons/foundations-problem-solving", "source": "The Odin Project (External)" },
-        { "title": "Clean Code (The Odin Project)", "url": "https://www.theodinproject.com/lessons/foundations-clean-code", "source": "The Odin Project (External)" }
+        {
+          "title": "Function Basics (The Odin Project)",
+          "url": "https://www.theodinproject.com/lessons/foundations-function-basics",
+          "source": "The Odin Project (External)"
+        },
+        {
+          "title": "Problem Solving (The Odin Project)",
+          "url": "https://www.theodinproject.com/lessons/foundations-problem-solving",
+          "source": "The Odin Project (External)"
+        },
+        {
+          "title": "Clean Code (The Odin Project)",
+          "url": "https://www.theodinproject.com/lessons/foundations-clean-code",
+          "source": "The Odin Project (External)"
+        }
       ]
     },
     {
       "id": "S05-L03",
       "title": "Arrays, Loops & Plain Objects",
       "summary": "Model real curriculum items as arrays of objects — the exact data pattern powering BuildLab's search, filters, and lesson rendering.",
-      "tags": ["javascript", "arrays", "objects", "loops", "filter", "map", "find", "data-modeling"],
+      "tags": [
+        "javascript",
+        "arrays",
+        "objects",
+        "loops",
+        "filter",
+        "map",
+        "find",
+        "data-modeling"
+      ],
       "understand": {
         "paragraphs": [
           "Real apps rarely juggle lone numbers — they manage collections of structured records: books in a library, tasks in a todo list, or stages in BuildLab. An object ({ id: 'S05', title: 'JS Fundamentals', ready: true }) groups related properties under clear names. An array ([item1, item2]) keeps an ordered list of them.",
@@ -263,9 +359,21 @@
         ]
       },
       "externalResources": [
-        { "title": "Loops and Arrays (The Odin Project)", "url": "https://www.theodinproject.com/lessons/foundations-loops-and-arrays", "source": "The Odin Project (External)" },
-        { "title": "Object Basics (The Odin Project)", "url": "https://www.theodinproject.com/lessons/foundations-object-basics", "source": "The Odin Project (External)" },
-        { "title": "JavaScript Developer Tools (The Odin Project)", "url": "https://www.theodinproject.com/lessons/foundations-javascript-developer-tools", "source": "The Odin Project (External)" }
+        {
+          "title": "Loops and Arrays (The Odin Project)",
+          "url": "https://www.theodinproject.com/lessons/foundations-loops-and-arrays",
+          "source": "The Odin Project (External)"
+        },
+        {
+          "title": "Object Basics (The Odin Project)",
+          "url": "https://www.theodinproject.com/lessons/foundations-object-basics",
+          "source": "The Odin Project (External)"
+        },
+        {
+          "title": "JavaScript Developer Tools (The Odin Project)",
+          "url": "https://www.theodinproject.com/lessons/foundations-javascript-developer-tools",
+          "source": "The Odin Project (External)"
+        }
       ]
     }
   ]

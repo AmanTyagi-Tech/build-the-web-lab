@@ -63,7 +63,7 @@ export function renderAboutView() {
       el('p', {
         text: 'Because native browser ES modules and JSON fetch() require HTTP rather than file://, run a lightweight static server inside build-the-web-lab/:',
       }),
-      el('div', { class: 'code-card' }, el('pre', null, el('code', { text: 'python3 -m http.server 8000\n# Then open http://localhost:8000/' }))),
+      el('div', { class: 'code-card' }, el('pre', { tabindex: '0', 'aria-label': 'Local static server command' }, el('code', { text: 'python3 -m http.server 8000\n# Then open http://localhost:8000/' }))),
       el('p', {
         text: 'Zero backend server, zero database, zero npm packages, and zero API keys are required. All BuildLab pages, styles, and authored lessons render offline once loaded from your local server (external Odin/MDN links require internet).',
       }),

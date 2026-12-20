@@ -14,122 +14,146 @@ function svgEl(tag, attrs = {}, text = null) {
   return node;
 }
 
-function buildPrerequisiteSvg() {
-  const svg = svgEl('svg', {
-    viewBox: '0 0 860 250',
-    role: 'img',
-    'aria-label': 'BuildLab Fast Track prerequisite dependency map from S01 through S14',
-  });
+function getStagePrerequisites(stageMeta, bundle) {
+  const detail = bundle.loadedStages.get(stageMeta.id) || (bundle.outlines || []).find((item) => item.id === stageMeta.id);
+  return {
+    required: detail?.prerequisites?.required || stageMeta.prereqs || [],
+    recommended: detail?.prerequisites?.recommended || stageMeta.recommendedPrereqs || [],
+  };
+}
 
-  // Arrowhead marker
-  const defs = svgEl('defs');
-  const marker = svgEl('marker', {
-    id: 'bl-arrow',
-    viewBox: '0 0 10 10',
-    refX: '9',
-    refY: '5',
-    markerWidth: '6',
-    markerHeight: '6',
-    orient: 'auto-start-reverse',
+function buildPrerequisiteSvg(bundle, store) {
+  const svg = svgEl('svg', {
+    viewBox: '0 0 900 280',
+    role: 'group',
+    'aria-label': 'Interactive BuildLab prerequisite map. Solid arrows are required foundations; dashed arrows are recommended context.',
   });
-  marker.appendChild(svgEl('path', { d: 'M 0 1 L 10 5 L 0 9 z', fill: 'currentColor' }));
-  defs.appendChild(marker);
+  svg.appendChild(svgEl('title', {}, 'Fast Track required and recommended learning relationships'));
+
+  const defs = svgEl('defs');
+  const requiredMarker = svgEl('marker', {
+    id: 'bl-arrow-required', viewBox: '0 0 10 10', refX: '8.5', refY: '5',
+    markerWidth: '5.5', markerHeight: '5.5', orient: 'auto-start-reverse',
+  });
+  requiredMarker.appendChild(svgEl('path', { d: 'M 0 1 L 10 5 L 0 9 z', fill: 'var(--accent)' }));
+  const recommendedMarker = svgEl('marker', {
+    id: 'bl-arrow-recommended', viewBox: '0 0 10 10', refX: '8.5', refY: '5',
+    markerWidth: '5.5', markerHeight: '5.5', orient: 'auto-start-reverse',
+  });
+  recommendedMarker.appendChild(svgEl('path', { d: 'M 0 1 L 10 5 L 0 9 z', fill: 'var(--status-progress)' }));
+  defs.append(requiredMarker, recommendedMarker);
   svg.appendChild(defs);
 
-  const nodes = [
-    { id: 'S01', label: 'Start / Git', x: 14, y: 98, ready: true },
-    { id: 'S02', label: 'HTML', x: 124, y: 34, ready: true },
-    { id: 'S03', label: 'CSS', x: 234, y: 34, ready: true },
-    { id: 'S04', label: 'Layout', x: 344, y: 34, ready: true },
-    { id: 'S05', label: 'JS Basics', x: 124, y: 158, ready: true },
-    { id: 'S06', label: 'DOM/Events', x: 234, y: 158, ready: true },
-    { id: 'S07', label: 'Forms/APIs', x: 454, y: 66, ready: false },
-    { id: 'S08', label: 'Storage/JSON', x: 344, y: 158, ready: false },
-    { id: 'S09', label: 'Async/Fetch', x: 454, y: 158, ready: false },
-    { id: 'S10', label: 'Modules', x: 454, y: 206, ready: false },
-    { id: 'S11', label: 'Debug/Test', x: 584, y: 184, ready: false },
-    { id: 'S12', label: 'Git/GitHub', x: 584, y: 112, ready: false },
-    { id: 'S13', label: 'A11y/Sec', x: 584, y: 34, ready: false },
-    { id: 'S14', label: 'Deploy', x: 724, y: 74, ready: false },
-  ];
-
-  const byId = Object.fromEntries(nodes.map((n) => [n.id, n]));
-  const w = 88;
-  const h = 38;
-
-  const edges = [
-    ['S01', 'S02'], ['S02', 'S03'], ['S03', 'S04'],
-    ['S01', 'S05'], ['S02', 'S06'], ['S05', 'S06'],
-    ['S04', 'S07'], ['S06', 'S07'],
-    ['S06', 'S08'], ['S08', 'S09'], ['S08', 'S10'],
-    ['S06', 'S11'], ['S01', 'S12'],
-    ['S04', 'S13'], ['S07', 'S13'],
-    ['S13', 'S14'], ['S12', 'S14'],
-  ];
-
-  const edgeGroup = svgEl('g', { stroke: 'currentColor', opacity: '0.45', fill: 'none', 'stroke-width': '1.4' });
-  for (const [from, to] of edges) {
-    const a = byId[from];
-    const b = byId[to];
-    edgeGroup.appendChild(
-      svgEl('line', {
-        x1: a.x + w,
-        y1: a.y + h / 2,
-        x2: b.x - 2,
-        y2: b.y + h / 2,
-        'marker-end': 'url(#bl-arrow)',
-      }),
-    );
+  const stageReady = new Map((bundle.manifest.stages || []).map((s) => [s.id, Boolean(s.ready)]));
+  const stageDone = new Map();
+  for (const s of bundle.manifest.stages || []) {
+    const data = bundle.loadedStages.get(s.id);
+    const ids = (data?.lessons || []).map((l) => l.id);
+    stageDone.set(s.id, Boolean(s.ready && ids.length > 0 && store.isStageCompleted(ids)));
   }
-  svg.appendChild(edgeGroup);
 
-  for (const n of nodes) {
-    const link = svgEl('a', { href: `#/stage/${n.id}` });
-    link.appendChild(
-      svgEl('rect', {
-        x: n.x,
-        y: n.y,
-        width: w,
-        height: h,
-        rx: 4,
-        fill: n.ready ? 'var(--accent-soft)' : 'var(--bg-inset)',
-        stroke: n.ready ? 'var(--accent)' : 'var(--border-strong)',
-        'stroke-width': n.ready ? '1.6' : '1.2',
-        'stroke-dasharray': n.ready ? 'none' : '4 2',
-      }),
-    );
-    link.appendChild(
-      svgEl(
-        'text',
-        {
-          x: n.x + w / 2,
-          y: n.y + 15,
-          'text-anchor': 'middle',
-          'font-family': 'var(--font-mono)',
-          'font-size': '10',
-          'font-weight': '700',
-          fill: n.ready ? 'var(--accent)' : 'var(--ink-muted)',
-        },
-        n.id,
-      ),
-    );
-    link.appendChild(
-      svgEl(
-        'text',
-        {
-          x: n.x + w / 2,
-          y: n.y + 29,
-          'text-anchor': 'middle',
-          'font-family': 'var(--font-sans)',
-          'font-size': '10.5',
-          fill: 'var(--ink-primary)',
-        },
-        n.label,
-      ),
-    );
+  // Spread columns cleanly to reduce visual clutter across skip edges
+  const nodes = [
+    { id: 'S01', label: 'Start / Git', x: 16, y: 112 },
+    { id: 'S02', label: 'HTML', x: 140, y: 38 },
+    { id: 'S03', label: 'CSS', x: 266, y: 38 },
+    { id: 'S04', label: 'Layout', x: 392, y: 38 },
+    { id: 'S05', label: 'JS Basics', x: 140, y: 184 },
+    { id: 'S06', label: 'DOM/Events', x: 266, y: 184 },
+    { id: 'S07', label: 'Forms/APIs', x: 520, y: 80 },
+    { id: 'S08', label: 'Storage/JSON', x: 392, y: 184 },
+    { id: 'S09', label: 'Async/Fetch', x: 520, y: 184 },
+    { id: 'S10', label: 'Modules', x: 520, y: 234 },
+    { id: 'S11', label: 'Debug/Test', x: 650, y: 206 },
+    { id: 'S12', label: 'Git/GitHub', x: 650, y: 128 },
+    { id: 'S13', label: 'A11y/Sec', x: 650, y: 38 },
+    { id: 'S14', label: 'Deploy', x: 786, y: 88 },
+  ];
+  const byId = Object.fromEntries(nodes.map((node) => [node.id, node]));
+  const width = 94;
+  const height = 36;
+  const requiredEdges = [];
+  const recommendedEdges = [];
+
+  for (const stage of bundle.manifest.stages || []) {
+    const prerequisites = getStagePrerequisites(stage, bundle);
+    for (const id of prerequisites.required) requiredEdges.push([id, stage.id]);
+    for (const id of prerequisites.recommended) recommendedEdges.push([id, stage.id]);
+  }
+
+  function buildCurve(a, b) {
+    // Same-column downward edge (e.g., S03 -> S06): connect bottom center to top center
+    if (Math.abs(a.x - b.x) < 20) {
+      const x1 = a.x + width / 2;
+      const y1 = a.y + height;
+      const x2 = b.x + width / 2;
+      const y2 = b.y - 2;
+      return `M ${x1} ${y1} L ${x2} ${y2}`;
+    }
+    const x1 = a.x + width;
+    const y1 = a.y + height / 2;
+    const x2 = b.x - 2;
+    const y2 = b.y + height / 2;
+    const dx = x2 - x1;
+    // Long skip edges arc gently around adjacent rows so lines stay legible
+    const bow = dx > 180 ? (y2 <= y1 ? -26 : 24) : 0;
+    const cx1 = x1 + Math.max(24, dx * 0.42);
+    const cx2 = x2 - Math.max(24, dx * 0.42);
+    return `M ${x1} ${y1} C ${cx1} ${y1 + bow}, ${cx2} ${y2 + bow}, ${x2} ${y2}`;
+  }
+
+  function appendEdges(edges, kind) {
+    const group = svgEl('g', {
+      class: `graph-edges graph-edges-${kind}`,
+      fill: 'none',
+      stroke: kind === 'required' ? 'var(--accent)' : 'var(--status-progress)',
+      opacity: kind === 'required' ? '0.45' : '0.72',
+      'stroke-width': kind === 'required' ? '1.35' : '1.4',
+      'stroke-dasharray': kind === 'recommended' ? '5 4' : 'none',
+    });
+    for (const [from, to] of edges) {
+      const a = byId[from];
+      const b = byId[to];
+      if (!a || !b) continue;
+      group.appendChild(svgEl('path', {
+        d: buildCurve(a, b),
+        'marker-end': `url(#bl-arrow-${kind})`,
+      }));
+    }
+    svg.appendChild(group);
+  }
+
+  appendEdges(recommendedEdges, 'recommended');
+  appendEdges(requiredEdges, 'required');
+
+  for (const node of nodes) {
+    const ready = stageReady.get(node.id) || false;
+    const done = stageDone.get(node.id) || false;
+    const meta = (bundle.manifest.stages || []).find((stage) => stage.id === node.id);
+    const stateLabel = done ? ', completed' : ready ? ', full lessons available' : ', outline only';
+    const link = svgEl('a', {
+      href: `#/stage/${node.id}`,
+      'aria-label': `${node.id}: ${meta?.title || node.label}${stateLabel}`,
+      tabindex: '0',
+    });
+    link.appendChild(svgEl('rect', {
+      x: node.x, y: node.y, width, height, rx: 4,
+      fill: done ? 'var(--status-done-soft)' : ready ? 'var(--accent-soft)' : 'var(--bg-inset)',
+      stroke: done ? 'var(--status-done)' : ready ? 'var(--accent)' : 'var(--border-strong)',
+      'stroke-width': ready || done ? '1.6' : '1.2',
+      'stroke-dasharray': ready || done ? 'none' : '4 2',
+    }));
+    link.appendChild(svgEl('text', {
+      x: node.x + width / 2, y: node.y + 14, 'text-anchor': 'middle',
+      'font-family': 'var(--font-mono)', 'font-size': '10', 'font-weight': '700',
+      fill: done ? 'var(--status-done)' : ready ? 'var(--accent)' : 'var(--ink-muted)',
+    }, done ? `✓ ${node.id}` : node.id));
+    link.appendChild(svgEl('text', {
+      x: node.x + width / 2, y: node.y + 28, 'text-anchor': 'middle',
+      'font-family': 'var(--font-sans)', 'font-size': '10.5', fill: 'var(--ink-primary)',
+    }, node.label));
     svg.appendChild(link);
   }
-
   return svg;
 }
 
@@ -152,18 +176,19 @@ export function renderCurriculumView({ bundle, store }) {
     el(
       'div',
       { class: 'graph-wrap' },
-      buildPrerequisiteSvg(),
+      buildPrerequisiteSvg(bundle, store),
       el(
         'div',
         { class: 'graph-legend' },
-        el('span', { text: 'Solid teal border: Full v0.2 content ready (S01–S06).' }),
-        el('span', { text: 'Dashed border: Outlined with Odin links; full lessons scheduled for v0.7 (S07–S14).' }),
-        el('span', { text: 'Click any node to jump straight to that stage.' }),
+        el('span', { class: 'graph-legend-item', text: 'Solid teal arrow: required foundation (guides order, never locks navigation).' }),
+        el('span', { class: 'graph-legend-item', text: 'Dashed amber arrow: recommended background; useful but optional.' }),
+        el('span', { class: 'graph-legend-item', text: 'Green node (✓): all authored lessons completed. Teal solid: available (S01–S06). Dashed: outline only (S07–S14).' }),
+        el('span', { class: 'graph-legend-item', text: 'Select any node to open its stage.' }),
       ),
     ),
     el('p', {
       class: 'loading-muted',
-      text: 'Full matrix including Git thread, sub-skill chains, and optional edges lives in docs/PREREQUISITES.md. BuildLab never locks lessons behind prerequisite checkboxes.',
+      text: 'Required edges come from the curriculum prerequisites; recommended edges are shown separately. These guide learning order only: BuildLab never blocks navigation or disables a lesson.',
     }),
   );
 
@@ -175,9 +200,29 @@ export function renderCurriculumView({ bundle, store }) {
       'div',
       { class: 'stage-grid' },
       (bundle.manifest.stages || []).map((s) => {
-        const data = bundle.loadedStages.get(s.id);
+        const data = bundle.loadedStages.get(s.id) || (bundle.outlines || []).find((item) => item.id === s.id);
         const lessonIds = (data?.lessons || []).map((l) => l.id);
         const done = lessonIds.filter((id) => store.getLessonStatus(id) === 'completed').length;
+        const started = lessonIds.filter((id) => {
+          const st = store.getLessonStatus(id);
+          return st === 'started' || st === 'practised';
+        }).length;
+        const stageComplete = s.ready && lessonIds.length > 0 && done === lessonIds.length;
+        const badgeText = !s.ready
+          ? 'Outline only'
+          : stageComplete
+            ? `Completed · ${done}/${lessonIds.length}`
+            : started > 0
+              ? `In progress · ${done}/${lessonIds.length}`
+              : `Available · ${done}/${lessonIds.length} complete`;
+        const badgeClass = !s.ready
+          ? 'badge badge-optional'
+          : stageComplete
+            ? 'badge badge-ready'
+            : started > 0
+              ? 'badge badge-progress'
+              : 'badge badge-core';
+        const prerequisites = getStagePrerequisites(s, bundle);
         return el(
           'a',
           { class: 'stage-card', href: `#/stage/${s.id}` },
@@ -186,8 +231,8 @@ export function renderCurriculumView({ bundle, store }) {
             { class: 'stage-card-top' },
             el('span', { class: 'stage-id', text: s.id }),
             el('span', {
-              class: s.ready ? 'badge badge-ready' : 'badge badge-optional',
-              text: s.ready ? `Ready · ${done}/${lessonIds.length}` : 'Outline',
+              class: badgeClass,
+              text: badgeText,
             }),
           ),
           el('h3', { text: s.title }),
@@ -195,7 +240,10 @@ export function renderCurriculumView({ bundle, store }) {
           el(
             'div',
             { class: 'stage-card-meta' },
-            el('span', { text: s.prereqs.length ? `Prereqs: ${s.prereqs.join(', ')}` : 'Prereqs: None' }),
+            el('span', { text: prerequisites.required.length ? `Required: ${prerequisites.required.join(', ')}` : 'Required: None' }),
+            prerequisites.recommended.length
+              ? el('span', { class: 'recommended-meta', text: `Recommended: ${prerequisites.recommended.join(', ')}` })
+              : null,
           ),
         );
       }),
@@ -246,7 +294,7 @@ export function renderCurriculumView({ bundle, store }) {
                   text: t.environment,
                 }),
               ),
-              el('td', { text: t.prereqs.join(', ') }),
+              el('td', { text: t.prereqs.length ? `Recommended: ${t.prereqs.join(', ')}` : 'None listed' }),
             ),
           ),
         ),
@@ -287,7 +335,7 @@ export function renderExtendedView({ bundle, trackId }) {
         el(
           'div',
           { class: 'prereq-bar' },
-          el('span', { class: 'prereq-label', text: 'Recommended Prereqs:' }),
+          el('span', { class: 'prereq-label', text: 'Recommended background:' }),
           track.prereqs.map((pid) =>
             el('a', {
               class: 'prereq-chip',
@@ -368,7 +416,7 @@ export function renderExtendedView({ bundle, trackId }) {
           ),
           el('h3', { text: t.title }),
           el('p', { text: t.summary }),
-          el('div', { class: 'stage-card-meta' }, el('span', { text: `Prereqs: ${t.prereqs.join(', ')}` })),
+          el('div', { class: 'stage-card-meta' }, el('span', { text: `Recommended background: ${t.prereqs.join(', ')}` })),
         ),
       ),
     ),
