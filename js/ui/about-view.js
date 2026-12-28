@@ -1,6 +1,7 @@
 // BuildLab — About, Licensing, Local Setup & Honest Roadmap View (MIT License)
 
 import { el, externalLink } from '../utils/dom.js';
+import { listAllPlaygrounds } from '../playgrounds.js';
 import { renderBreadcrumbs } from './nav.js';
 
 export function renderAboutView() {
@@ -87,6 +88,37 @@ export function renderAboutView() {
           ['./docs/CONTENT-LICENSING.md', 'Detailed licensing policy'],
           ['./docs/MVP-ACCEPTANCE-CRITERIA.md', 'Pass/fail acceptance criteria'],
         ].map(([href, label]) => el('li', null, el('a', { href, text: `${href.replace('./', '')} — ${label}` }))),
+      ),
+    ),
+    el(
+      'section',
+      { class: 'section-block' },
+      el('h2', { text: 'Online Practice Environments (Verified 2026-12-19)' }),
+      el('p', {
+        class: 'loading-muted',
+        text: 'BuildLab v0.3 uses an isolated opaque-origin sandbox iframe (sandbox="allow-scripts" only, external network blocked) for small experiments, plus direct outbound links below — zero undocumented third-party embeds.',
+      }),
+      el(
+        'div',
+        { class: 'table-wrap' },
+        el(
+          'table',
+          { class: 'data-table' },
+          el('thead', null, el('tr', null,
+            el('th', { text: 'Environment' }),
+            el('th', { text: 'Multi-File' }),
+            el('th', { text: 'Best For' }),
+            el('th', { text: 'Key Limits' }),
+          )),
+          el('tbody', null, listAllPlaygrounds().map((pg) =>
+            el('tr', null,
+              el('td', null, externalLink(pg.label, pg.url)),
+              el('td', { text: pg.multiFile }),
+              el('td', { text: pg.bestFor }),
+              el('td', { text: pg.limits }),
+            ),
+          )),
+        ),
       ),
     ),
     el(

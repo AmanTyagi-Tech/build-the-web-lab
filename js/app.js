@@ -170,6 +170,7 @@ async function init() {
   wireSearch({ input: searchInput, panel: searchPanel, getEntries: () => searchEntries });
 
   let currentRoute = null;
+  let activeCleanup = null;
 
   function refreshSidebar() {
     if (!currentRoute) return;
@@ -182,6 +183,10 @@ async function init() {
   }
 
   function renderRoute(route) {
+    if (typeof activeCleanup === 'function') {
+      activeCleanup();
+      activeCleanup = null;
+    }
     currentRoute = route;
     clear(mainEl);
 
@@ -208,12 +213,16 @@ async function init() {
       });
       pageTitle = `${route.id} — BuildLab`;
     } else if (route.view === 'lesson') {
-      viewNode = renderLessonView({
+      const rendered = renderLessonView({
         lessonId: route.id,
         bundle,
         store,
         onProgressChange: refreshSidebar,
       });
+      if (rendered) {
+        viewNode = rendered.node;
+        activeCleanup = rendered.dispose;
+      }
       pageTitle = `${route.id} — BuildLab`;
     } else if (route.view === 'projects') {
       viewNode = renderProjectsView({ bundle });

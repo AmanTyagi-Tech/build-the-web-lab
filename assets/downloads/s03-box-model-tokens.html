@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Box Model & Design Tokens</title>
+    <style>
+*, *::before, *::after { box-sizing: border-box; }
+:root { --bg: #f6f4ee; --card: #fffdf8; --ink: #1a1916; --accent: #0f5966; }
+body { background: var(--bg); color: var(--ink); font-family: ui-sans-serif, system-ui, sans-serif; }
+.note-card { width: 300px; max-width: 100%; padding: 20px; background: var(--card); border: 4px solid #dcd6c9; border-left: 4px solid var(--accent); }
+    </style>
+  </head>
+  <body>
+<article class="note-card"><h2>Design Tokens Demo</h2><p>Swap border-box for content-box and reload.</p></article>
+  </body>
+</html>

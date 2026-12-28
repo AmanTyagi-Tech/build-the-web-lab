@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>S05-L02 Pure Functions</title>
+  </head>
+  <body>
+<p>Open DevTools Console to see return-value test output.</p>
+    <script>
+function formatCompletion(done, total) {
+  if (total <= 0) return 'No lessons yet';
+  if (done < 0 || done > total) return 'Invalid count';
+  return `${done}/${total} (${Math.round((done / total) * 100)}%)`;
+}
+console.log(formatCompletion(3, 6));
+    </script>
+  </body>
+</html>

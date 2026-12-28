@@ -162,7 +162,34 @@ def main():
     if outline_ids != expected_outlines:
         fail(f"Outlines mismatch: expected {sorted(expected_outlines)}, got {sorted(outline_ids)}")
 
+    # 6. Validate v0.3 data/examples.json and downloadable starter files
+    examples = load_json("data/examples.json")
+    sandbox_count = 0
+    download_count = 0
+    if examples:
+        by_lesson = examples.get("byLesson", {})
+        for lid, cfg in by_lesson.items():
+            if lid not in seen_lesson_ids:
+                fail(f"examples.json references unknown lesson ID: {lid}")
+            if cfg.get("sandbox"):
+                sandbox_count += 1
+                sb = cfg["sandbox"]
+                for req_key in ("id", "title", "html", "css", "js"):
+                    if req_key not in sb:
+                        fail(f"Sandbox config for {lid} missing key: {req_key}")
+            for dl in cfg.get("downloads", []):
+                download_count += 1
+                href = dl.get("href", "")
+                if not href.startswith("./assets/downloads/"):
+                    fail(f"Starter download path must use ./assets/downloads/: {href}")
+                elif not (ROOT / href.lstrip("./")).exists():
+                    fail(f"Missing starter download file: {href}")
+        # Verify S05-L01 console-only lesson does not link to Playcode
+        if "playcode" in by_lesson.get("S05-L01", {}).get("playgroundIds", []):
+            fail("S05-L01 console-only lesson must not recommend Playcode")
+
     print(f"Checked: 14 stages, {authored_count} authored lessons (S01–S06), "
+          f"{sandbox_count} sandboxes, {download_count} starter downloads, "
           f"{len(seen_odin_ids)} Odin catalog items, {len(seen_prj_ids)} projects, "
           f"{len(ext_ids)} extended tracks, {len(js_files)} JS modules.")
     report()

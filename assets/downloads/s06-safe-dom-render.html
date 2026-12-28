@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>S06-L01 Safe DOM Rendering</title>
+  </head>
+  <body>
+<h1>Study Notes</h1><ul id="notes-list"></ul>
+    <script>
+const notes = ['Read S02 semantics first', '<img src=x onerror="alert(1)"> — harmless text'];
+const items = notes.map((t) => { const li = document.createElement('li'); li.textContent = t; return li; });
+document.querySelector('#notes-list').replaceChildren(...items);
+    </script>
+  </body>
+</html>

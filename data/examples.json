@@ -1,0 +1,259 @@
+{
+  "schemaVersion": "1.0.0",
+  "note": "BuildLab v0.3 interactive sandbox starters, downloadable local files, and verified external playground mappings (zero copied Odin text).",
+  "byLesson": {
+    "S02-L01": {
+      "sandbox": {
+        "id": "ex-s02-l01",
+        "title": "Semantic study-note page",
+        "description": "Edit headings, landmarks, or links and click Run. Try changing <h2> to <p> and notice how semantic meaning disappears.",
+        "defaultTab": "html",
+        "autoRun": true,
+        "html": "<header>\n  <h1>Web Engineering Notes</h1>\n  <nav aria-label=\"Main\">\n    <ul>\n      <li><a href=\"#notes\">Notes</a></li>\n      <li><a href=\"#checklist\">Checklist</a></li>\n    </ul>\n  </nav>\n</header>\n\n<main>\n  <article id=\"notes\">\n    <h2>Why Semantics Matter</h2>\n    <p>Meaningful tags give you <strong>free keyboard and screen-reader behavior</strong>.</p>\n  </article>\n  <section id=\"checklist\">\n    <h2>Quick Check</h2>\n    <ol>\n      <li>One primary heading per page</li>\n      <li>No skipped heading levels</li>\n    </ol>\n    <button type=\"button\" id=\"demo-btn\">Real button (Tab + Enter)</button>\n  </section>\n</main>\n\n<footer>\n  <p>Written as a plain HTML exercise.</p>\n</footer>",
+        "css": "/* Try adding your own spacing or color rules later */\nbody { font-family: ui-sans-serif, system-ui, sans-serif; line-height: 1.5; }",
+        "js": "document.querySelector('#demo-btn')?.addEventListener('click', () => {\n  console.log('Button clicked \u2014 keyboard Enter/Space works automatically!');\n});"
+      },
+      "downloads": [
+        {
+          "label": "s02-semantic-notes.html",
+          "href": "./assets/downloads/s02-semantic-notes.html",
+          "note": "Standalone zero-CSS semantic starter"
+        }
+      ],
+      "playgroundIds": [
+        "mdn-playground",
+        "codepen"
+      ]
+    },
+    "S02-L02": {
+      "sandbox": null,
+      "sandboxNote": "Multi-folder relative navigation (pages/guide.html \u2192 ../images/diagram.png) cannot be simulated accurately inside a single-document inline sandbox. Download the three starter files below, place them inside Desktop/my-website/ as shown in the Build step, add your own PNG image in images/, and run python3 -m http.server 8000.",
+      "downloads": [
+        {
+          "label": "s02-my-website-index.html",
+          "href": "./assets/downloads/s02-my-website-index.html",
+          "note": "Rename to index.html inside my-website/"
+        },
+        {
+          "label": "s02-my-website-guide.html",
+          "href": "./assets/downloads/s02-my-website-guide.html",
+          "note": "Rename to guide.html inside my-website/pages/"
+        },
+        {
+          "label": "s02-my-website-resources.html",
+          "href": "./assets/downloads/s02-my-website-resources.html",
+          "note": "Rename to resources.html inside my-website/pages/"
+        }
+      ],
+      "playgroundIds": [
+        "codepen"
+      ]
+    },
+    "S03-L01": {
+      "sandbox": {
+        "id": "ex-s03-l01",
+        "title": "Cascade & specificity tie-breaker",
+        "description": "Predict which color wins for the third paragraph before swapping .highlight and .note in the CSS tab.",
+        "defaultTab": "css",
+        "autoRun": true,
+        "html": "<p>Plain paragraph \u2014 element selector (0,0,1)</p>\n<p class=\"highlight\">Has .highlight \u2014 class selector (0,1,0)</p>\n<p class=\"highlight note\">Has .highlight and .note \u2014 later class wins</p>\n<button type=\"button\">Tab here to check :focus-visible</button>",
+        "css": "p {\n  color: #4f4b43;\n}\n\n.highlight {\n  color: #0f5966;\n  font-weight: 600;\n}\n\n.note {\n  color: #8a5610;\n}\n\nbutton {\n  margin-top: 8px;\n  padding: 6px 12px;\n}\n\nbutton:focus-visible {\n  outline: 2px solid #0f5966;\n  outline-offset: 2px;\n}",
+        "js": ""
+      },
+      "downloads": [
+        {
+          "label": "s03-cascade-specificity.html",
+          "href": "./assets/downloads/s03-cascade-specificity.html",
+          "note": "Standalone cascade test"
+        }
+      ],
+      "playgroundIds": [
+        "mdn-playground",
+        "codepen"
+      ]
+    },
+    "S03-L02": {
+      "sandbox": {
+        "id": "ex-s03-l02",
+        "title": "Box model & design tokens",
+        "description": "Change box-sizing from border-box to content-box or swap --accent to see every component update from one token.",
+        "defaultTab": "css",
+        "autoRun": true,
+        "html": "<article class=\"note-card\">\n  <h2>Design Tokens Demo</h2>\n  <p>This card measures 300px wide including padding and border under <code>border-box</code>.</p>\n</article>\n<p id=\"measured\"></p>",
+        "css": "*, *::before, *::after {\n  box-sizing: border-box;\n}\n\n:root {\n  --bg-page: #f6f4ee;\n  --bg-card: #fffdf8;\n  --ink: #1a1916;\n  --accent: #0f5966;\n  --border: #dcd6c9;\n}\n\nbody {\n  background: var(--bg-page);\n  color: var(--ink);\n  margin: 12px;\n}\n\n.note-card {\n  width: 300px;\n  max-width: 100%;\n  padding: 20px;\n  background: var(--bg-card);\n  border: 4px solid var(--border);\n  border-left: 4px solid var(--accent);\n}\n\n.note-card h2 { margin: 0 0 6px; font-size: 1.05rem; }\n.note-card p { margin: 0; font-size: 0.9rem; }",
+        "js": "const card = document.querySelector('.note-card');\nconst rect = card.getBoundingClientRect();\ndocument.querySelector('#measured').textContent = `Rendered width: ${Math.round(rect.width)}px`;\nconsole.log('Computed box width:', Math.round(rect.width) + 'px');"
+      },
+      "downloads": [
+        {
+          "label": "s03-box-model-tokens.html",
+          "href": "./assets/downloads/s03-box-model-tokens.html",
+          "note": "Standalone tokens & box-sizing starter"
+        }
+      ],
+      "playgroundIds": [
+        "codepen",
+        "mdn-playground"
+      ]
+    },
+    "S04-L01": {
+      "sandbox": {
+        "id": "ex-s04-l01",
+        "title": "Flexbox toolbar + auto-fit CSS Grid",
+        "description": "Toggle Preview: 360px above the output pane to watch cards reflow naturally with zero media queries.",
+        "defaultTab": "css",
+        "autoRun": true,
+        "html": "<header class=\"toolbar\">\n  <strong>BuildLab Demo</strong>\n  <nav class=\"links\">\n    <a href=\"#\">Home</a>\n    <a href=\"#\">Stages</a>\n    <a href=\"#\">Projects</a>\n  </nav>\n</header>\n\n<main class=\"card-grid\">\n  <article class=\"card\"><h3>S01</h3><p>Start &amp; CLI</p></article>\n  <article class=\"card\"><h3>S02</h3><p>HTML Semantics</p></article>\n  <article class=\"card\"><h3>S03</h3><p>CSS Fundamentals</p></article>\n  <article class=\"card\"><h3>S04</h3><p>Layout &amp; Responsive</p></article>\n</main>",
+        "css": ".toolbar {\n  display: flex;\n  flex-wrap: wrap;\n  align-items: center;\n  justify-content: space-between;\n  gap: 0.75rem;\n  padding-bottom: 0.75rem;\n  margin-bottom: 0.75rem;\n  border-bottom: 1px solid #dcd6c9;\n}\n.links { display: flex; flex-wrap: wrap; gap: 0.75rem; }\n.links a { color: #0f5966; }\n\n.card-grid {\n  display: grid;\n  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));\n  gap: 0.75rem;\n}\n.card {\n  padding: 0.75rem;\n  background: #f6f4ee;\n  border: 1px solid #dcd6c9;\n  border-radius: 4px;\n}\n.card h3, .card p { margin: 0 0 4px; }",
+        "js": ""
+      },
+      "downloads": [
+        {
+          "label": "s04-flex-grid-shell.html",
+          "href": "./assets/downloads/s04-flex-grid-shell.html",
+          "note": "Responsive Flex + Grid starter"
+        }
+      ],
+      "playgroundIds": [
+        "codepen",
+        "mdn-playground"
+      ]
+    },
+    "S04-L02": {
+      "sandbox": {
+        "id": "ex-s04-l02",
+        "title": "Fluid typography & overflow safety",
+        "description": "Switch between Preview: Full and Preview: 360px and confirm the wide code line scrolls inside <pre>, not the page.",
+        "defaultTab": "css",
+        "autoRun": true,
+        "html": "<div class=\"container\">\n  <h1>Fluid Heading</h1>\n  <p>Resize the preview width to see the heading scale smoothly.</p>\n  <div class=\"code-wrap\">\n    <pre><code>const longExampleLine = 'wide-code-scrolls-inside-this-box-instead-of-breaking-mobile-width';</code></pre>\n  </div>\n</div>",
+        "css": ".container {\n  width: min(100% - 1rem, 42rem);\n  margin-inline: auto;\n}\nh1 {\n  margin: 0 0 0.4rem;\n  font-size: clamp(1.3rem, 1rem + 1.5vw, 2rem);\n}\n.code-wrap {\n  background: #f0ede5;\n  border: 1px solid #c5beaf;\n  border-radius: 4px;\n}\npre {\n  margin: 0;\n  padding: 0.75rem;\n  overflow-x: auto;\n  font-size: 0.8rem;\n}",
+        "js": "const fits = document.documentElement.scrollWidth <= window.innerWidth;\nconsole.log('No horizontal page overflow:', fits);"
+      },
+      "downloads": [
+        {
+          "label": "s04-responsive-fluid.html",
+          "href": "./assets/downloads/s04-responsive-fluid.html",
+          "note": "Fluid container & overflow guard starter"
+        }
+      ],
+      "playgroundIds": [
+        "mdn-playground",
+        "codepen"
+      ]
+    },
+    "S05-L01": {
+      "sandbox": {
+        "id": "ex-s05-l01",
+        "title": "Console basics, strict equality & safe error testing",
+        "description": "Click Run to print output in the sandbox Console below (never touches any external Playcode click-counter project). Try uncommenting one deliberate error line at a time.",
+        "defaultTab": "js",
+        "autoRun": false,
+        "html": "<p><strong>Console-only lesson:</strong> output appears in the Console pane below.</p>",
+        "css": "p { font-size: 0.9rem; color: #4f4b43; }",
+        "js": "const stageId = 'S05';\nconst completedCount = 0;\nconst totalCount = 3;\n\nlet label = 'In progress';\nif (completedCount === 0) {\n  label = 'Not started';\n} else if (completedCount === totalCount) {\n  label = 'Completed';\n}\n\nconsole.log(`${stageId}: ${label} (${completedCount}/${totalCount})`);\nconsole.log('0 === \"\" ->', 0 === '');\nconsole.log('0 ==  \"\" ->', 0 == '');\n\n// Uncomment ONE line below to observe the error in the sandbox Console:\n// console.log(learnerNmae);          // ReferenceError\n// const profile = null; profile.name; // TypeError"
+      },
+      "downloads": [
+        {
+          "label": "s05-console-basics.html",
+          "href": "./assets/downloads/s05-console-basics.html",
+          "note": "Local DevTools Console starter (separate from click-counter)"
+        }
+      ],
+      "playgroundIds": []
+    },
+    "S05-L02": {
+      "sandbox": {
+        "id": "ex-s05-l02",
+        "title": "Pure helper function with early return",
+        "description": "Edit the arguments or add your own test call (such as decideRound) and click Run.",
+        "defaultTab": "js",
+        "autoRun": true,
+        "html": "<p>Check the Console pane below for return values.</p>",
+        "css": "p { font-size: 0.9rem; color: #4f4b43; }",
+        "js": "function formatCompletion(done, total) {\n  if (total <= 0) return 'No lessons yet';\n  if (done < 0 || done > total) return 'Invalid count';\n  const percent = Math.round((done / total) * 100);\n  return `${done}/${total} (${percent}%)`;\n}\n\nconsole.log(formatCompletion(0, 6));\nconsole.log(formatCompletion(3, 6));\nconsole.log(formatCompletion(0, 0));\nconsole.log(formatCompletion(9, 6));"
+      },
+      "downloads": [
+        {
+          "label": "s05-functions-pure.html",
+          "href": "./assets/downloads/s05-functions-pure.html",
+          "note": "Pure function exercise starter"
+        }
+      ],
+      "playgroundIds": [
+        "playcode",
+        "mdn-playground"
+      ]
+    },
+    "S05-L03": {
+      "sandbox": {
+        "id": "ex-s05-l03",
+        "title": "Querying curriculum arrays & objects",
+        "description": "Try adding a new stage object or searching for an ID that does not exist.",
+        "defaultTab": "js",
+        "autoRun": true,
+        "html": "<p>Check the Console pane below for filtered and mapped results.</p>",
+        "css": "p { font-size: 0.9rem; color: #4f4b43; }",
+        "js": "const stages = [\n  { id: 'S01', title: 'Getting Started', completed: true },\n  { id: 'S02', title: 'HTML Semantics', completed: true },\n  { id: 'S03', title: 'CSS Fundamentals', completed: false },\n  { id: 'S04', title: 'Layout & Responsive', completed: false },\n];\n\nconst getStageById = (list, id) => list.find((s) => s.id === id);\nconst getRemaining = (list) => list.filter((s) => !s.completed);\nconst getTitles = (list) => list.map((s) => `${s.id}: ${s.title}`);\n\nconst found = getStageById(stages, 'S03');\nconsole.log('Lookup S03:', found ? found.title : 'Not found');\nconsole.log('Remaining:', getTitles(getRemaining(stages)));\nconsole.log('Missing S99:', getStageById(stages, 'S99'));"
+      },
+      "downloads": [
+        {
+          "label": "s05-arrays-objects.html",
+          "href": "./assets/downloads/s05-arrays-objects.html",
+          "note": "Arrays & objects starter"
+        }
+      ],
+      "playgroundIds": [
+        "playcode",
+        "mdn-playground"
+      ]
+    },
+    "S06-L01": {
+      "sandbox": {
+        "id": "ex-s06-l01",
+        "title": "Safe DOM rendering with textContent (XSS test)",
+        "description": "Notice the <img> injection payload renders harmlessly as plain text instead of executing.",
+        "defaultTab": "js",
+        "autoRun": true,
+        "html": "<h3>Study Notes</h3>\n<ul id=\"notes-list\"></ul>",
+        "css": "ul { padding-left: 1.25rem; }\nli { margin-bottom: 0.4rem; }",
+        "js": "const notes = [\n  'Read S02 semantics first',\n  '<img src=x onerror=\"alert(1)\"> \u2014 treated as harmless literal text!',\n];\n\nfunction renderNotes(container, list) {\n  const items = list.map((noteText) => {\n    const li = document.createElement('li');\n    li.textContent = noteText; // SAFE: never parses HTML\n    return li;\n  });\n  container.replaceChildren(...items);\n}\n\nconst ul = document.querySelector('#notes-list');\nif (ul) {\n  renderNotes(ul, notes);\n  console.log('Rendered', notes.length, 'items safely using textContent.');\n}"
+      },
+      "downloads": [
+        {
+          "label": "s06-safe-dom-render.html",
+          "href": "./assets/downloads/s06-safe-dom-render.html",
+          "note": "Safe DOM createElement/textContent starter"
+        }
+      ],
+      "playgroundIds": [
+        "mdn-playground",
+        "codepen",
+        "stackblitz"
+      ]
+    },
+    "S06-L02": {
+      "sandbox": {
+        "id": "ex-s06-l02",
+        "title": "Delegated checklist widget (single listener)",
+        "description": "Click items (or use Tab + Enter/Space) to toggle state and watch the live counter re-render from JS state.",
+        "defaultTab": "js",
+        "autoRun": true,
+        "html": "<p id=\"summary\"></p>\n<ul id=\"task-list\"></ul>",
+        "css": "ul { list-style: none; padding: 0; display: grid; gap: 6px; }\nbutton { padding: 6px 10px; border: 1px solid #c5beaf; border-radius: 4px; background: #f6f4ee; cursor: pointer; }\nbutton[aria-pressed=\"true\"] { background: #e4f1ea; border-color: #1f6a44; color: #1f6a44; font-weight: 600; }",
+        "js": "const items = [\n  { id: 't1', label: 'Practice querySelector', done: false },\n  { id: 't2', label: 'Use event delegation', done: false },\n  { id: 't3', label: 'Keep state separate from DOM', done: false },\n];\n\nconst listEl = document.querySelector('#task-list');\nconst summaryEl = document.querySelector('#summary');\n\nfunction render() {\n  const doneCount = items.filter((i) => i.done).length;\n  summaryEl.textContent = `${doneCount} of ${items.length} done`;\n  const nodes = items.map((item) => {\n    const li = document.createElement('li');\n    const btn = document.createElement('button');\n    btn.type = 'button';\n    btn.dataset.id = item.id;\n    btn.setAttribute('aria-pressed', String(item.done));\n    btn.textContent = `${item.done ? '\u2713' : '\u25cb'} ${item.label}`;\n    li.appendChild(btn);\n    return li;\n  });\n  listEl.replaceChildren(...nodes);\n}\n\nlistEl.addEventListener('click', (event) => {\n  const btn = event.target.closest('button[data-id]');\n  if (!btn || !listEl.contains(btn)) return;\n  const item = items.find((entry) => entry.id === btn.dataset.id);\n  if (!item) return;\n  item.done = !item.done;\n  console.log('Toggled', item.id, '->', item.done);\n  render();\n});\n\nrender();"
+      },
+      "downloads": [
+        {
+          "label": "s06-event-delegation.html",
+          "href": "./assets/downloads/s06-event-delegation.html",
+          "note": "Single-listener delegated widget starter"
+        }
+      ],
+      "playgroundIds": [
+        "mdn-playground",
+        "codepen",
+        "stackblitz"
+      ]
+    }
+  }
+}

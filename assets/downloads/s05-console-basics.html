@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>S05-L01 Console Basics</title>
+  </head>
+  <body>
+<p>Open DevTools Console (Option+Cmd+J on macOS, Ctrl+Shift+J on Windows/Linux) to view output.</p>
+    <script>
+const stageId = 'S05';
+const completedCount = 0;
+const totalCount = 3;
+let label = 'In progress';
+if (completedCount === 0) label = 'Not started';
+else if (completedCount === totalCount) label = 'Completed';
+console.log(`${stageId}: ${label} (${completedCount}/${totalCount})`);
+console.log('0 === "" ->', 0 === '');
+console.log('0 ==  "" ->', 0 == '');
+    </script>
+  </body>
+</html>

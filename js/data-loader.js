@@ -20,12 +20,13 @@ export function createDataLoader(basePath = './data') {
   return {
     fetchJson,
     async loadCoreBundle() {
-      const [manifest, odinCatalog, projectsData, extendedData, outlinesData] = await Promise.all([
+      const [manifest, odinCatalog, projectsData, extendedData, outlinesData, examplesData] = await Promise.all([
         fetchJson('manifest.json'),
         fetchJson('odin-catalog.json'),
         fetchJson('projects.json'),
         fetchJson('extended.json'),
         fetchJson('stages/outlines.json'),
+        fetchJson('examples.json'),
       ]);
 
       const loadedStages = new Map();
@@ -44,6 +45,7 @@ export function createDataLoader(basePath = './data') {
         optionalCourses: projectsData.optionalCourses || [],
         extended: extendedData.tracks || [],
         outlines: outlinesData.stages || [],
+        examples: examplesData.byLesson || {},
         loadedStages,
       };
     },

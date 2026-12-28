@@ -4,7 +4,7 @@
 
 **BuildLab** (`build-the-web-lab`) is a local-first, static, project-based web development and software engineering learning platform designed for a self-directed beginner learning HTML, CSS, JavaScript, Browser APIs, Git/GitHub, testing, debugging, software engineering fundamentals, and responsible AI-assisted development.
 
-- **Current Status:** `v0.2` — **Core Static Learning Environment & S01–S06 Authored Lessons** (zero backend, zero build step; `v0.3` sandbox iframe & starter downloads come next).
+- **Current Status:** `v0.3` — **Interactive Examples, Sandboxed Preview & Playground Integration** (branch `v0.3` in sibling folder `build-the-web-lab-v03/`; `main` stays `v0.2` intact at `a9fcbfe`).
 - **Local Location:** `~/Documents/Projects Created with AI/build-the-web-lab/`
 - **Repository Name:** `build-the-web-lab`
 - **External Curriculum Companion:** [The Odin Project](https://www.theodinproject.com/) (external resource; see licensing note below).
@@ -40,15 +40,21 @@
 
 ---
 
-## Run Locally (`v0.2`)
+## Run Locally (`v0.3`)
 
-No build step, npm install, or backend is required. Serve the repository over HTTP so native ES modules and `fetch()` load cleanly:
+No build step, npm install, or backend is required. Serve this folder over HTTP so native ES modules and `fetch()` load cleanly:
 
 ```bash
 python3 -m http.server 8000
 ```
 
 Then open `http://localhost:8000/` in your browser.
+
+### What Was Added in `v0.3`
+- **Isolated inline sandbox (`js/sandbox.js`, `css/sandbox.css`):** Editable HTML/CSS/JS tabs, **Run / Stop / Reset**, **Copy active tab**, **Download .html**, **Preview: Full / 360px** toggle, and live **Console** output inside an opaque-origin `<iframe sandbox="allow-scripts">` (never `allow-same-origin`, strict inner CSP blocking external network requests, validated `postMessage` bridge with `event.source`, `event.origin === 'null'`, and per-run `sessionId`, rendered with `textContent` only).
+- **10 runnable inline examples** (`S02-L01`, `S03-L01`–`S06-L02`) plus honest local-files explanation on multi-folder `S02-L02`.
+- **13 downloadable starter files** under `assets/downloads/` matching the authored lessons (including all three `my-website/` pages for `S02-L02`).
+- **Verified external playground guides (`js/playgrounds.js`):** Stage-matched outbound links to MDN Playground, CodePen, Playcode, and StackBlitz with honest account/file limits (zero undocumented third-party iframe embeds; `S05-L01` stays Console-only).
 
 ### Automated Checks
 
@@ -71,4 +77,4 @@ BuildLab is an **independent learning project** and is not affiliated with or en
 
 ## Next Milestone
 
-After verifying `v0.2`, the next planned release is `v0.3`: inline sandboxed `iframe` previews, downloadable starter files, and expanded playground workflows. See [docs/ROADMAP.md](docs/ROADMAP.md).
+After reviewing and merging `v0.3`, the next planned release is `v0.4`: interactive Build-the-Platform curriculum (`BTP-01`–`BTP-20`). See [docs/ROADMAP.md](docs/ROADMAP.md).

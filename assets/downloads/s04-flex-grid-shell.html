@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Flexbox + CSS Grid Layout</title>
+    <style>
+.toolbar { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.75rem; padding-bottom: 0.75rem; border-bottom: 1px solid #dcd6c9; }
+.links { display: flex; gap: 0.75rem; }
+.card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 0.75rem; margin-top: 1rem; }
+.card { padding: 0.75rem; background: #f6f4ee; border: 1px solid #dcd6c9; }
+    </style>
+  </head>
+  <body>
+<header class="toolbar"><strong>BuildLab Demo</strong><nav class="links"><a href="#">Home</a><a href="#">Stages</a></nav></header><main class="card-grid"><article class="card"><h3>S01</h3><p>Start &amp; CLI</p></article><article class="card"><h3>S02</h3><p>HTML Semantics</p></article><article class="card"><h3>S03</h3><p>CSS Fundamentals</p></article><article class="card"><h3>S04</h3><p>Layout</p></article></main>
+  </body>
+</html>

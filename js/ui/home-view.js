@@ -73,7 +73,7 @@ export function renderHomeView({ bundle, store }) {
       el('p', { class: 'resume-kicker', text: 'Local progress (saved in this browser only)' }),
       el('p', {
         class: 'resume-title',
-        text: `${completedCount} of ${orderedLessons.length} authored v0.2 lessons completed${inProgressCount ? ` · ${inProgressCount} in progress` : ''}`,
+        text: `${completedCount} of ${orderedLessons.length} authored lessons completed${inProgressCount ? ` · ${inProgressCount} in progress` : ''}`,
       }),
       el('p', {
         class: 'loading-muted',
@@ -186,8 +186,8 @@ export function renderHomeView({ bundle, store }) {
 
   // Honest scope matrix (zero fake buttons or pretend-completed features)
   const statusRows = [
-    ['v0.2 (Live now)', 'Core shell, responsive navigation, S01–S06 authored 5-step lessons, S07–S14 & E01–E07 outlines, verified Odin catalogue, search & filters, local lesson status & checklist persistence.'],
-    ['v0.3 (Planned)', 'Inline sandboxed iframe runner, starter file downloads, and expanded playground workflows.'],
+    ['v0.2 (Live)', 'Core shell, responsive navigation, S01–S06 authored 5-step lessons, S07–S14 & E01–E07 outlines, verified Odin catalogue, search & filters, local lesson status & checklist persistence.'],
+    ['v0.3 (Live now)', 'Isolated sandboxed iframe runner (Run/Stop/Reset, Console capture, 360px preview toggle), 13 downloadable HTML starter files, and verified external playground guides.'],
     ['v0.4 (Planned)', 'Interactive Build-the-Platform (BTP-01–BTP-20) browser view (blueprint ready in docs/BUILD-THE-PLATFORM.md).'],
     ['v0.5 (Planned)', 'Interactive AI-Assisted Engineering Academy & editable prompt workbench (blueprint ready in docs/AI-ASSISTED-ENGINEERING.md).'],
     ['v0.6 (Planned)', 'Full project tracker, confidence ratings, personal notes, bookmarks, and validated JSON export/import.'],

@@ -2,30 +2,9 @@
 
 import { el, externalLink, announce } from '../utils/dom.js';
 import { copyText } from '../utils/copy.js';
+import { createSandboxWidget } from '../sandbox.js';
+import { getPlaygroundsByIds } from '../playgrounds.js';
 import { renderBreadcrumbs } from './nav.js';
-
-const PLAYGROUND_LINKS = {
-  'mdn-playground': {
-    label: 'MDN Playground',
-    url: 'https://developer.mozilla.org/en-US/play',
-    note: 'Best for quick HTML/CSS/JS checks & Console (no signup to run).',
-  },
-  codepen: {
-    label: 'CodePen',
-    url: 'https://codepen.io/pen/',
-    note: 'Useful for a small self-contained HTML/CSS experiment; it does not reproduce normal navigation between your local folders.',
-  },
-  playcode: {
-    label: 'Playcode',
-    url: 'https://playcode.io/javascript',
-    note: 'Use a new blank JavaScript workspace for a separate experiment; do not overwrite an existing click-counter project. For console-only snippets, DevTools is simpler.',
-  },
-  stackblitz: {
-    label: 'StackBlitz',
-    url: 'https://stackblitz.com/',
-    note: 'Full multi-file projects & ES modules (GitHub sign-in to save).',
-  },
-};
 
 function getPrerequisiteData(stage, meta = null) {
   const source = stage?.prerequisites || {};
@@ -473,7 +452,63 @@ export function renderLessonView({ lessonId, bundle, store, onProgressChange }) 
   );
 
   // 2. EXPERIMENT
-  const pgInfo = PLAYGROUND_LINKS[lesson.experiment?.recommendedPlayground];
+  const exConfig = bundle.examples?.[lesson.id] || null;
+  let sandboxInstance = null;
+  if (exConfig?.sandbox) {
+    sandboxInstance = createSandboxWidget(exConfig.sandbox);
+  }
+
+  const playgroundCards = getPlaygroundsByIds(
+    exConfig ? exConfig.playgroundIds : (lesson.experiment?.recommendedPlayground ? [lesson.experiment.recommendedPlayground] : []),
+  );
+
+  const downloadsPanel = exConfig?.downloads?.length
+    ? el(
+        'div',
+        { class: 'downloads-panel' },
+        el('h3', { text: 'Downloadable Starter Files (Local Practice)' }),
+        el(
+          'ul',
+          { class: 'downloads-list' },
+          exConfig.downloads.map((file) =>
+            el(
+              'li',
+              { class: 'downloads-item' },
+              el('span', { class: 'loading-muted', text: file.note || '' }),
+              el('a', {
+                class: 'btn btn-sm',
+                href: file.href,
+                download: file.label,
+                text: `Download ${file.label}`,
+              }),
+            ),
+          ),
+        ),
+      )
+    : null;
+
+  const playgroundGrid = playgroundCards.length
+    ? el(
+        'div',
+        null,
+        el('h3', { text: 'External Playgrounds (Optional)' }),
+        el(
+          'div',
+          { class: 'playground-grid' },
+          playgroundCards.map((pg) =>
+            el(
+              'div',
+              { class: 'playground-card' },
+              el('strong', { text: pg.label }),
+              el('p', { text: pg.bestFor }),
+              el('p', { class: 'loading-muted', text: `${pg.multiFile} · ${pg.limits}` }),
+              externalLink(`Open ${pg.label}`, pg.url, 'btn btn-sm'),
+            ),
+          ),
+        ),
+      )
+    : null;
+
   const experiment = el(
     'section',
     { id: 'step-experiment', class: 'step-section', tabindex: '-1' },
@@ -485,32 +520,27 @@ export function renderLessonView({ lessonId, bundle, store, onProgressChange }) 
     ),
     el('p', { text: lesson.experiment?.intro || 'Copy and modify this working example in your editor or browser console.' }),
     renderInstructionGuide(lesson.experiment?.executionGuide, 'callout callout-note execution-guide'),
-    (lesson.experiment?.examples || []).map((ex) => renderCodeExample(ex)),
-    renderPathTrace(lesson.experiment?.pathTrace, lesson.experiment?.pathTracePrompt),
-    pgInfo
+    sandboxInstance ? sandboxInstance.node : null,
+    exConfig?.sandboxNote
       ? el(
           'div',
-          { class: 'playground-row' },
-          el('span', { class: 'playground-label', text: 'Try externally:' }),
-          externalLink(`Open ${pgInfo.label}`, pgInfo.url, 'btn btn-sm'),
-          el('span', { class: 'loading-muted', text: pgInfo.note }),
+          { class: 'callout callout-note' },
+          el('p', { class: 'callout-title', text: 'Why this exercise uses local files instead of the inline sandbox' }),
+          el('p', { text: exConfig.sandboxNote }),
         )
       : null,
+    (lesson.experiment?.examples || []).map((ex) => renderCodeExample(ex)),
+    renderPathTrace(lesson.experiment?.pathTrace, lesson.experiment?.pathTracePrompt),
+    downloadsPanel,
+    playgroundGrid,
     lesson.experiment?.kind === 'console'
       ? el(
           'div',
           { class: 'callout callout-note' },
           el('p', { class: 'callout-title', text: 'Console experiment ≠ interactive browser project' }),
-          el('p', { text: 'A console experiment runs JavaScript and prints messages in DevTools. An interactive browser project combines HTML, CSS, and JavaScript to create or update visible page content and respond to events. This lesson uses the Console; the click-counter project is a separate project and should be left untouched.' }),
+          el('p', { text: 'A console experiment runs JavaScript and prints messages in DevTools (or the isolated sandbox Console above). An interactive browser project combines HTML, CSS, and JavaScript to update visible page content and respond to events. The click-counter project is separate and should be left untouched.' }),
         )
-      : el(
-          'div',
-          { class: 'callout callout-note' },
-          el('p', { class: 'callout-title', text: 'In-browser sandbox status' }),
-          el('p', {
-            text: 'Built-in isolated iframe previews and downloadable starter bundles are scheduled for v0.3. In v0.2, use Copy code with your local editor, browser DevTools, or the external playground above. For multi-file folder navigation, use a local project and HTTP server.',
-          }),
-        ),
+      : null,
   );
 
   // 3. BUILD
@@ -715,5 +745,11 @@ export function renderLessonView({ lessonId, bundle, store, onProgressChange }) 
         ),
   );
 
-  return el('article', null, header, flowStrip, understand, experiment, build, verify, reflect, pager);
+  const article = el('article', null, header, flowStrip, understand, experiment, build, verify, reflect, pager);
+  return {
+    node: article,
+    dispose: () => {
+      if (sandboxInstance) sandboxInstance.dispose();
+    },
+  };
 }

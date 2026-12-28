@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>S06-L02 Event Delegation</title>
+    <style>
+ul { list-style: none; padding: 0; display: grid; gap: 6px; }
+button { padding: 6px 10px; }
+    </style>
+  </head>
+  <body>
+<p id="summary"></p><ul id="task-list"></ul>
+    <script>
+const items = [{ id: 't1', label: 'Practice querySelector', done: false }, { id: 't2', label: 'Use event delegation', done: false }];
+const listEl = document.querySelector('#task-list');
+const summaryEl = document.querySelector('#summary');
+function render() { summaryEl.textContent = `${items.filter((i) => i.done).length} of ${items.length} done`; listEl.replaceChildren(...items.map((item) => { const li = document.createElement('li'); const btn = document.createElement('button'); btn.type = 'button'; btn.dataset.id = item.id; btn.setAttribute('aria-pressed', String(item.done)); btn.textContent = `${item.done ? '✓' : '○'} ${item.label}`; li.appendChild(btn); return li; })); }
+listEl.addEventListener('click', (e) => { const btn = e.target.closest('button[data-id]'); if (!btn) return; const it = items.find((x) => x.id === btn.dataset.id); if (it) { it.done = !it.done; render(); } });
+render();
+    </script>
+  </body>
+</html>

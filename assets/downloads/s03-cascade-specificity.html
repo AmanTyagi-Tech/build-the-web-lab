@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>CSS Cascade & Specificity</title>
+    <style>
+p { color: #4f4b43; }
+.highlight { color: #0f5966; font-weight: 600; }
+.note { color: #8a5610; }
+button:focus-visible { outline: 2px solid #0f5966; outline-offset: 2px; }
+    </style>
+  </head>
+  <body>
+<p>Plain paragraph (0,0,1)</p>
+<p class="highlight">Has .highlight (0,1,0)</p>
+<p class="highlight note">Has .highlight and .note</p>
+<button type="button">Check focus-visible</button>
+  </body>
+</html>

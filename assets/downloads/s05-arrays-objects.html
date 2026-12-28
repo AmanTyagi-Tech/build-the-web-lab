@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>S05-L03 Arrays & Objects</title>
+  </head>
+  <body>
+<p>Open DevTools Console to see array method output.</p>
+    <script>
+const stages = [{ id: 'S01', title: 'Getting Started', completed: true }, { id: 'S03', title: 'CSS Fundamentals', completed: false }];
+console.log('Remaining:', stages.filter((s) => !s.completed).map((s) => s.id));
+    </script>
+  </body>
+</html>
